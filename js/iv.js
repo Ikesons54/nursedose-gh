@@ -57,6 +57,9 @@
     }
     if (mode === 'drops' && !positive(factor)) errors.push('Choose the drop factor (drops per ml) from the giving set packet.');
     if (mode === 'time' && !positive(rate)) errors.push('Enter the flow rate in ml per hour as a number above 0.');
+    var startRaw = input && typeof input.start === 'string' ? input.start.trim() : '';
+    var startMatch = startRaw ? startRaw.match(/^([01]?\d|2[0-3]):([0-5]\d)$/) : null;
+    if (mode === 'time' && startRaw && !startMatch) errors.push('Enter the start time as hours and minutes, for example 08:00.');
 
     if (errors.length) return { ok: false, errors: errors };
 
@@ -134,11 +137,27 @@
         'The part after the decimal point is part of an hour. Multiply it by 60 to get minutes.'));
     }
     steps.push(step('Answer', tText, 'This is how long the fluid will take to run in.'));
+    var extra = null;
+    if (startMatch) {
+      var startMin = Number(startMatch[1]) * 60 + Number(startMatch[2]);
+      var endTotal = startMin + tMin;
+      var days = Math.floor(endTotal / 1440);
+      var endMin = endTotal % 1440;
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      var startText = pad(Number(startMatch[1])) + ':' + startMatch[2];
+      var endText = pad(Math.floor(endMin / 60)) + ':' + pad(endMin % 60);
+      var dayText = days === 0 ? '' : (days === 1 ? ' (the next day)' : ' (' + days + ' days later)');
+      steps.push(step('Find the finish time', startText + ' + ' + tText + ' = ' + endText + dayText,
+        'Add the infusion time to the start time. Use the 24-hour clock, so 14:40 is 2:40 pm. If you pass 24:00, it is the next day.'));
+      extra = 'Finishes at ' + endText + dayText;
+    }
     steps.push(step('Check it makes sense',
       fmt(rate) + ' ml/hr \u00D7 ' + fmt(tMin / 60) + ' hours = ' + fmt(rate * tMin / 60) + ' ml.',
       'Work backwards. The total should be close to the volume in the bag.'));
     if (Math.abs(tHours * 60 - tMin) > 1e-6) warnings.push('The time is rounded to the nearest minute.');
-    return { ok: true, mode: mode, label: 'Time to finish', answer: Number(tHours.toFixed(2)), answerText: tText, steps: steps, warnings: warnings };
+    var out = { ok: true, mode: mode, label: 'Time to finish', answer: Number(tHours.toFixed(2)), answerText: tText, steps: steps, warnings: warnings };
+    if (extra) out.extra = extra;
+    return out;
   }
 
   return { calculateIV: calculateIV, timeLabel: timeLabel };
