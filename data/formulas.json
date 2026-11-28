@@ -70,7 +70,8 @@
         }
       ],
       "tip": "Check the weight is in kg, not pounds or grams.",
-      "status": "draft"
+      "status": "draft",
+      "link": "weight"
     },
     {
       "id": "f04",
@@ -99,7 +100,7 @@
       ],
       "tip": "Going the other way: 500 mcg ÷ 1000 = 0.5 mg.",
       "status": "draft",
-      "link": "calculator"
+      "link": "convert"
     },
     {
       "id": "f05",
@@ -122,7 +123,8 @@
         }
       ],
       "tip": "Going the other way: 250 ml ÷ 1000 = 0.25 L.",
-      "status": "draft"
+      "status": "draft",
+      "link": "convert"
     },
     {
       "id": "f06",
@@ -349,6 +351,172 @@
       ],
       "tip": "Change grams to mg first, then divide.",
       "status": "draft"
+    },
+    {
+      "id": "f15",
+      "category": "Doses",
+      "title": "Daily dose shared into doses",
+      "formula": "Dose each time = (Dose per kg per day × Weight in kg) ÷ Number of doses",
+      "meaning": "When the order is per kg per day, work out the daily total first, then share it between the doses.",
+      "keywords": "weight per day divided doses bd tds qid mg/kg/day",
+      "example": {
+        "question": "Ordered 40 mg per kg per day in 3 doses. The child weighs 15 kg.",
+        "steps": [
+          "40 × 15 = 600 mg per day",
+          "600 ÷ 3 = 200"
+        ],
+        "answer": "200 mg each time"
+      },
+      "checks": [
+        {
+          "expr": "40*15",
+          "result": 600
+        },
+        {
+          "expr": "600/3",
+          "result": 200
+        }
+      ],
+      "tip": "Check the answer by working backwards: 200 × 3 ÷ 15 = 40 mg per kg per day.",
+      "status": "draft",
+      "link": "weight"
+    },
+    {
+      "id": "f16",
+      "category": "Strengths",
+      "title": "mg to ml (using the strength)",
+      "formula": "ml = Dose (mg) ÷ Strength (mg per ml)",
+      "meaning": "mg measures weight and ml measures volume. You cannot change one into the other without the strength of the medicine.",
+      "keywords": "convert mg to ml milligram millilitre concentration strength volume",
+      "example": {
+        "question": "Order 150 mg. The strength is 250 mg in 5 ml.",
+        "steps": [
+          "Strength in 1 ml: 250 ÷ 5 = 50 mg per ml",
+          "150 ÷ 50 = 3"
+        ],
+        "answer": "3 ml"
+      },
+      "checks": [
+        {
+          "expr": "250/5",
+          "result": 50
+        },
+        {
+          "expr": "150/50",
+          "result": 3
+        }
+      ],
+      "tip": "Always find the strength in 1 ml first.",
+      "status": "draft",
+      "link": "convert"
+    },
+    {
+      "id": "f17",
+      "category": "Strengths",
+      "title": "ml to mg (using the strength)",
+      "formula": "Amount (mg) = Volume (ml) × Strength (mg per ml)",
+      "meaning": "Works out how much medicine is in a given volume.",
+      "keywords": "convert ml to mg amount in volume concentration strength",
+      "example": {
+        "question": "How many mg are in 4 ml of a 25 mg per ml solution?",
+        "steps": [
+          "4 × 25 = 100"
+        ],
+        "answer": "100 mg"
+      },
+      "checks": [
+        {
+          "expr": "4*25",
+          "result": 100
+        }
+      ],
+      "tip": "Check backwards: 100 ÷ 25 = 4 ml.",
+      "status": "draft",
+      "link": "convert"
+    },
+    {
+      "id": "f18",
+      "category": "Strengths",
+      "title": "Percentage to mg per ml",
+      "formula": "mg per ml = Percentage × 10",
+      "meaning": "A percentage means grams in 100 ml. Changing to mg and dividing by 100 gives mg per ml.",
+      "keywords": "percent percentage % mg per ml lignocaine lidocaine solution strength",
+      "example": {
+        "question": "A solution is 2%. How many mg are in each ml?",
+        "steps": [
+          "2% means 2 g in 100 ml",
+          "2 g = 2000 mg",
+          "2000 ÷ 100 = 20"
+        ],
+        "answer": "20 mg per ml"
+      },
+      "checks": [
+        {
+          "expr": "2*1000",
+          "result": 2000
+        },
+        {
+          "expr": "2000/100",
+          "result": 20
+        },
+        {
+          "expr": "2*10",
+          "result": 20
+        }
+      ],
+      "tip": "So 1% is 10 mg per ml.",
+      "status": "draft",
+      "link": "convert"
+    },
+    {
+      "id": "f19",
+      "category": "IV fluids",
+      "title": "Finish time of an infusion",
+      "formula": "Finish time = Start time + Infusion time",
+      "meaning": "Add the infusion time to the start time on the 24-hour clock. If you pass 24:00, it is the next day.",
+      "keywords": "infusion finish time completion time start time clock hours",
+      "example": {
+        "question": "A bag starts at 08:00 and will run for 6 hours 40 minutes.",
+        "steps": [
+          "08:00 + 6 hours = 14:00",
+          "14:00 + 40 minutes = 14:40"
+        ],
+        "answer": "14:40"
+      },
+      "checks": [
+        {
+          "expr": "8+6",
+          "result": 14
+        }
+      ],
+      "tip": "Write the time in 24-hour form, so 14:40 is 2:40 pm.",
+      "status": "draft",
+      "link": "iv"
+    },
+    {
+      "id": "f20",
+      "category": "Units",
+      "title": "Decimal hours to hours and minutes",
+      "formula": "Minutes = Decimal part × 60",
+      "meaning": "The part after the decimal point is part of an hour, not minutes. Multiply it by 60.",
+      "keywords": "decimal hours minutes convert time 6.75 infusion time",
+      "example": {
+        "question": "Change 6.75 hours to hours and minutes.",
+        "steps": [
+          "The whole hours are 6",
+          "0.75 × 60 = 45 minutes"
+        ],
+        "answer": "6 hours 45 minutes"
+      },
+      "checks": [
+        {
+          "expr": "0.75*60",
+          "result": 45
+        }
+      ],
+      "tip": "Going the other way: 20 minutes ÷ 60 = 0.33 hour.",
+      "status": "draft",
+      "link": "convert"
     }
   ]
 }
