@@ -7,9 +7,11 @@
 
   var ITEMS = [
     { id: 'calculator', label: 'Calculator', view: 'calculator' },
+    { id: 'weight', label: 'Weight-based dose', view: 'weight', highlight: true },
+    { id: 'convert', label: 'Convert units', view: 'convert', highlight: true },
     { id: 'iv', label: 'IV fluids', view: 'iv' },
     { id: 'practice-mode', label: 'Practice mode', view: 'practice-mode', modes: ['student'] },
-    { id: 'exam', label: 'Exam mode', view: 'exam', modes: ['student'], highlight: true },
+    { id: 'exam', label: 'Exam mode', view: 'exam', modes: ['student'] },
     { id: 'practice', label: 'Question bank', view: 'practice', filter: 'all', modes: ['student'], children: [
       { id: 'practice-tablets', label: 'Tablets', view: 'practice', filter: 'tablets' },
       { id: 'practice-syrups', label: 'Syrups', view: 'practice', filter: 'syrups' },
