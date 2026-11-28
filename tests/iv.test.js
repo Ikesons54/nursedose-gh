@@ -93,4 +93,28 @@ test('Bad input is rejected with a message', () => {
   });
 });
 
+test('Finish time: 500 ml at 75 ml/hr starting 08:00 -> 6 h 40 min -> 14:40', () => {
+  const r = calculateIV({ mode: 'time', volume: 500, rate: 75, start: '08:00' });
+  assert.strictEqual(r.answerText, '6 hours 40 minutes');
+  assert.strictEqual(r.extra, 'Finishes at 14:40');
+  assert.ok(r.steps.some(s => s.title === 'Find the finish time'));
+});
+
+test('Finish time passes midnight: 22:30 + 4 hours = 02:30 the next day', () => {
+  const r = calculateIV({ mode: 'time', volume: 500, rate: 125, start: '22:30' });
+  assert.strictEqual(r.extra, 'Finishes at 02:30 (the next day)');
+});
+
+test('Finish time: 400 ml at 75 ml/hr from 00:00 = 05:20 (source example 5 h 20 min)', () => {
+  const r = calculateIV({ mode: 'time', volume: 400, rate: 75, start: '0:00' });
+  assert.strictEqual(r.answerText, '5 hours 20 minutes');
+  assert.strictEqual(r.extra, 'Finishes at 05:20');
+});
+
+test('No start time means no finish time; bad start time is rejected', () => {
+  assert.strictEqual(calculateIV({ mode: 'time', volume: 500, rate: 125 }).extra, undefined);
+  assert.strictEqual(calculateIV({ mode: 'time', volume: 500, rate: 125, start: '25:00' }).ok, false);
+  assert.strictEqual(calculateIV({ mode: 'time', volume: 500, rate: 125, start: 'abc' }).ok, false);
+});
+
 console.log('\n' + passed + ' passed');
