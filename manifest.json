@@ -1,14 +1,22 @@
 {
   "name": "NurseDose GH",
   "short_name": "NurseDose",
-  "description": "Understand drug calculations. Don’t cram them.",
+  "description": "A mobile-first nursing education platform for Ghanaian nursing and midwifery students.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F7F9F8",
   "theme_color": "#0F5C4D",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
