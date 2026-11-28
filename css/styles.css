@@ -372,3 +372,26 @@ html.no-splash .splash { display: none; }
   .ex-qbtn.done { background: rgba(15, 92, 77, .14); }
   @media (prefers-color-scheme: dark) { .ex-qbtn.done { background: rgba(92, 201, 174, .16); } }
 }
+
+/* ---------- Student-requested tools: weight dose, converters, finish time ---------- */
+.give-extra { margin-top: .2rem; font-weight: 700; color: var(--ink); }
+.wt-per { margin: .35rem 0 0; }
+details.opt { margin: 0 0 1.1rem; padding: .25rem 1rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--paper); }
+details.opt summary { cursor: pointer; font-weight: 700; color: var(--green); min-height: 2.75rem; display: flex; align-items: center; }
+details.opt[open] summary { margin-bottom: .5rem; }
+.time-input, .plain-input { width: 100%; min-height: 3rem; padding: .5rem .75rem; font: inherit; font-size: 1.1rem; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: .6rem; }
+.time-input:focus, .plain-input:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--green); }
+.cv-in { display: block; margin: .6rem 0 .4rem; font-size: .9rem; font-weight: 600; }
+#cv-tabs { margin-top: 1rem; }
+#cv-tabs .seg { margin-bottom: 0; }
+.calc[hidden] { display: none; }
+.philosophy { border-left: .4rem solid var(--gold); }
+.philosophy h2 { font-size: 1.15rem; }
+details.coming summary { cursor: pointer; font-weight: 800; color: var(--green); min-height: 2.75rem; display: flex; align-items: center; }
+details.coming[open] summary { margin-bottom: .5rem; }
+/* home shortcuts: two columns so six cards stay compact */
+.shortcuts { grid-template-columns: 1fr 1fr; gap: .6rem; }
+.shortcuts .shortcut { padding: .8rem .9rem; }
+.shortcuts .shortcut strong { font-size: .95rem; }
+.shortcuts .shortcut span:not(.new) { font-size: .8rem; line-height: 1.3; }
+@media (max-width: 340px) { .shortcuts { grid-template-columns: 1fr; } }
