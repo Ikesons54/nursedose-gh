@@ -54,11 +54,17 @@
     d.appendChild(el('p', 'fl-tip', 'Remember: ' + f.tip));
     if (f.status === 'draft') d.appendChild(el('p', 'q-draft', 'Draft: waiting for tutor review'));
 
-    if (f.link === 'calculator' || f.link === 'iv') {
-      var b = el('button', 'ghost fl-go', f.link === 'iv' ? 'Open the IV calculator' : 'Open the calculator');
+    var LINKS = {
+      calculator: ['Open the calculator', 'calculator'],
+      iv: ['Open the IV calculator', 'iv'],
+      weight: ['Open the weight-based calculator', 'weight'],
+      convert: ['Open the converter', 'convert']
+    };
+    if (f.link && LINKS[f.link]) {
+      var b = el('button', 'ghost fl-go', LINKS[f.link][0]);
       b.type = 'button';
       b.addEventListener('click', function () {
-        if (window.NurseDose.nav) window.NurseDose.nav.go(f.link);
+        if (window.NurseDose.nav) window.NurseDose.nav.go(LINKS[f.link][1]);
       });
       d.appendChild(b);
     }
