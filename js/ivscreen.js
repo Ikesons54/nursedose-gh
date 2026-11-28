@@ -9,6 +9,7 @@
   var timeRow = document.getElementById('iv-time-row');
   var rateRow = document.getElementById('iv-rate-row');
   var dropRow = document.getElementById('iv-drop-row');
+  var startRow = document.getElementById('iv-start-row');
 
   var HINTS = {
     rate: 'Find how many ml must run every hour.',
@@ -23,6 +24,7 @@
     timeRow.hidden = m === 'time';
     dropRow.hidden = m !== 'drops';
     rateRow.hidden = m !== 'time';
+    startRow.hidden = m !== 'time';
     hintEl.textContent = HINTS[m];
     resultEl.textContent = '';
   }
@@ -37,7 +39,8 @@
       hours: num('iv-hours'),
       minutes: num('iv-minutes'),
       rate: num('iv-rate'),
-      dropFactor: num('iv-drop')
+      dropFactor: num('iv-drop'),
+      start: document.getElementById('iv-start').value
     });
     ui.renderResult(resultEl, r);
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
