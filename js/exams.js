@@ -12,7 +12,10 @@
     { key: 'all', label: 'Mixed', count: 20 },
     { key: 'tablets', label: 'Tablets', count: 10 },
     { key: 'syrups', label: 'Syrups', count: 10 },
-    { key: 'injections', label: 'Injections', count: 10 }
+    { key: 'injections', label: 'Injections', count: 10 },
+    { key: 'weight', label: 'Weight-based', count: 8 },
+    { key: 'mgml', label: 'mg and ml', count: 8 },
+    { key: 'iv', label: 'IV and time', count: 8 }
   ];
 
   var setupEl = document.getElementById('ex-setup');
@@ -50,16 +53,7 @@
     b.addEventListener('click', onClick);
     return b;
   }
-  function questionText(q) {
-    var f = calc.fmt;
-    if (q.form === 'tablet') {
-      return 'The order is ' + f(q.ordered) + ' ' + q.orderedUnit + ' of ' + q.drug.toLowerCase() +
-        '. The stock is ' + f(q.stock) + ' ' + q.stockUnit + ' tablets. How many tablets do you give?';
-    }
-    return 'The order is ' + f(q.ordered) + ' ' + q.orderedUnit + ' of ' + q.drug.toLowerCase() +
-      '. The stock is ' + f(q.stock) + ' ' + q.stockUnit + ' in ' + f(q.volume) +
-      ' ml. How many ml do you give?';
-  }
+  function questionText(q) { return NS.qkinds.text(q); }
   function minutesText(sec) {
     var m = Math.round(sec / 60);
     return m + (m === 1 ? ' minute' : ' minutes');
@@ -260,7 +254,7 @@
       drawGrid();
     });
     pair.appendChild(input);
-    pair.appendChild(el('span', 'suffix', q.form === 'tablet' ? 'tablets' : 'ml'));
+    pair.appendChild(el('span', 'suffix', NS.qkinds.unit(q)));
     card.appendChild(pair);
 
     var btns = quizEl.querySelectorAll('.ex-nav button');
@@ -338,7 +332,7 @@
     if (types.length > 1) {
       resultsEl.appendChild(el('h2', 'pm-label', 'By type'));
       var dl = el('dl', 'steps');
-      var names = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections' };
+      var names = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time' };
       types.forEach(function (k) {
         var row = el('div');
         row.appendChild(el('dt', null, names[k] || k));
@@ -373,7 +367,7 @@
       sum.appendChild(el('span', 'ex-badge ' + x.status, x.status === 'correct' ? 'Correct' : x.status === 'blank' ? 'No answer' : 'Wrong'));
       d.appendChild(sum);
       d.appendChild(el('p', 'q-text', questionText(x.q)));
-      var solution = calc.calculateDose(x.q);
+      var solution = NS.qkinds.solve(x.q);
       d.appendChild(el('p', 'ex-yours', x.status === 'blank' ? 'You did not answer. The answer is ' + solution.answerText + '.'
         : 'You typed ' + x.typed + '. The answer is ' + solution.answerText + '.'));
       if (x.status === 'wrong') d.appendChild(el('p', 'ex-hint', x.message));
