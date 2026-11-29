@@ -41,12 +41,20 @@
       return { status: 'correct', reason: null, title: 'Correct', message: 'Well done. Your answer matches.', value: value };
     }
 
+    // Common wrong answers that come with their own hint (written into the question data)
+    var traps = q.traps || [];
+    for (var ti = 0; ti < traps.length; ti++) {
+      if (Math.abs(value - traps[ti].value) <= (traps[ti].tol || TOLERANCE)) {
+        return { status: 'wrong', reason: traps[ti].reason || 'other', title: 'Not quite', message: traps[ti].hint, value: value };
+      }
+    }
+
     var isLiquid = q.form !== 'tablet';
     var volume = isLiquid ? q.volume : 1;
 
     // Close, but not rounded the way the app rounds (2 decimal places)
     if (Math.abs(value - expected) <= Math.max(0.05, expected * 0.005)) {
-      return { status: 'close', reason: 'rounding', title: 'Very close', message: 'Check your rounding. Answers here are rounded to 2 decimal places.', value: value };
+      return { status: 'close', reason: 'rounding', title: 'Very close', message: 'Check your rounding. Follow the rounding the question asks for.', value: value };
     }
 
     // Common mistakes, most specific first
