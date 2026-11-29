@@ -270,7 +270,15 @@
   // Used by Exam mode: practise a given list of questions.
   function startWith(list, cat) { begin(cat || 'all', list); }
 
-  window.NurseDose.practice = { onShow: onShow, startWith: startWith };
+  // Used by Lessons: open Practice mode with a topic already chosen.
+  function selectCategory(cat) {
+    var ok = CATS.some(function (c) { return c.key === cat; });
+    if (!ok) return;
+    category = cat;
+    if (!session) renderSetup();
+  }
+
+  window.NurseDose.practice = { onShow: onShow, startWith: startWith, selectCategory: selectCategory };
 
   renderSetup();
   showPanel('setup');
