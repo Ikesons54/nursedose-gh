@@ -8,9 +8,12 @@
     { key: 'all', label: 'All' },
     { key: 'tablets', label: 'Tablets' },
     { key: 'syrups', label: 'Syrups' },
-    { key: 'injections', label: 'Injections' }
+    { key: 'injections', label: 'Injections' },
+    { key: 'weight', label: 'Weight-based' },
+    { key: 'mgml', label: 'mg and ml' },
+    { key: 'iv', label: 'IV and time' }
   ];
-  var FILES = ['tablets', 'syrups', 'injections'];
+  var FILES = ['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv'];
 
   var chipsEl = document.getElementById('chips');
   var listEl = document.getElementById('qlist');
@@ -21,15 +24,7 @@
 
   function fmt(n) { return calc.fmt(n); }
 
-  function questionText(q) {
-    if (q.form === 'tablet') {
-      return 'The order is ' + fmt(q.ordered) + ' ' + q.orderedUnit + ' of ' + q.drug.toLowerCase() +
-        '. The stock is ' + fmt(q.stock) + ' ' + q.stockUnit + ' tablets. How many tablets do you give?';
-    }
-    return 'The order is ' + fmt(q.ordered) + ' ' + q.orderedUnit + ' of ' + q.drug.toLowerCase() +
-      '. The stock is ' + fmt(q.stock) + ' ' + q.stockUnit + ' in ' + fmt(q.volume) +
-      ' ml. How many ml do you give?';
-  }
+  function questionText(q) { return window.NurseDose.qkinds.text(q); }
 
   function buildCard(q) {
     var d = el('details', 'q');
@@ -46,7 +41,8 @@
     var actions = el('div', 'q-actions');
     var showBtn = el('button', 'ghost', 'Show worked answer');
     showBtn.type = 'button';
-    var tryBtn = el('button', 'ghost', 'Open in calculator');
+    var isDose = window.NurseDose.qkinds.kindOf(q) === 'dose';
+    var tryBtn = el('button', 'ghost', isDose ? 'Open in calculator' : 'Open the tool');
     tryBtn.type = 'button';
     actions.appendChild(showBtn);
     actions.appendChild(tryBtn);
@@ -58,7 +54,7 @@
 
     showBtn.addEventListener('click', function () {
       if (solution.hidden) {
-        ui.renderResult(solution, calc.calculateDose(q));
+        ui.renderResult(solution, window.NurseDose.qkinds.solve(q));
         solution.hidden = false;
         showBtn.textContent = 'Hide worked answer';
       } else {
@@ -66,7 +62,10 @@
         showBtn.textContent = 'Show worked answer';
       }
     });
-    tryBtn.addEventListener('click', function () { ui.fillCalculator(q); });
+    tryBtn.addEventListener('click', function () {
+      if (isDose) ui.fillCalculator(q);
+      else if (window.NurseDose.nav) window.NurseDose.nav.go(window.NurseDose.qkinds.tool(q));
+    });
     return d;
   }
 
