@@ -15,7 +15,10 @@
     { id: 'practice', label: 'Question bank', view: 'practice', filter: 'all', modes: ['student'], children: [
       { id: 'practice-tablets', label: 'Tablets', view: 'practice', filter: 'tablets' },
       { id: 'practice-syrups', label: 'Syrups', view: 'practice', filter: 'syrups' },
-      { id: 'practice-injections', label: 'Injections', view: 'practice', filter: 'injections' }
+      { id: 'practice-injections', label: 'Injections', view: 'practice', filter: 'injections' },
+      { id: 'practice-weight', label: 'Weight-based', view: 'practice', filter: 'weight' },
+      { id: 'practice-mgml', label: 'mg and ml', view: 'practice', filter: 'mgml' },
+      { id: 'practice-iv', label: 'IV and time', view: 'practice', filter: 'iv' }
     ] },
     { id: 'formulas', label: 'Formula library', view: 'formulas' },
     { id: 'reference', label: 'Quick reference', view: 'reference' },
