@@ -7,8 +7,9 @@
 
   var ITEMS = [
     { id: 'calculator', label: 'Calculator', view: 'calculator' },
-    { id: 'weight', label: 'Weight-based dose', view: 'weight', highlight: true },
-    { id: 'convert', label: 'Convert units', view: 'convert', highlight: true },
+    { id: 'lessons', label: 'Lessons', view: 'lessons', modes: ['student'], highlight: true },
+    { id: 'weight', label: 'Weight-based dose', view: 'weight' },
+    { id: 'convert', label: 'Convert units', view: 'convert' },
     { id: 'iv', label: 'IV fluids', view: 'iv' },
     { id: 'practice-mode', label: 'Practice mode', view: 'practice-mode', modes: ['student'] },
     { id: 'exam', label: 'Exam mode', view: 'exam', modes: ['student'] },
@@ -131,6 +132,7 @@
     if (item.filter && window.NurseDose.questions) window.NurseDose.questions.setFilter(item.filter);
     if (item.view === 'practice-mode' && window.NurseDose.practice) window.NurseDose.practice.onShow();
     if (item.view === 'exam' && window.NurseDose.exam) window.NurseDose.exam.onShow();
+    if (item.view === 'lessons' && window.NurseDose.lessons) window.NurseDose.lessons.onShow();
 
     window.scrollTo(0, 0);
     var view = document.querySelector('[data-view="' + item.view + '"]');
