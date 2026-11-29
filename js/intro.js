@@ -102,7 +102,7 @@
     } else if (name === 'inside') {
       title.textContent = 'Everything in one place';
       var ul = el('ul', 'ob-list');
-      ['Dose and IV fluid calculators', 'Formulas with worked examples', 'Practice questions with feedback', 'Works without internet'].forEach(function (t) {
+      ['Dose and IV fluid calculators', 'Short lessons for each calculation', 'Practice questions with feedback', 'Works without internet'].forEach(function (t) {
         ul.appendChild(el('li', null, t));
       });
       panel.appendChild(ul);
