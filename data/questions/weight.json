@@ -1,0 +1,213 @@
+{
+  "category": "weight",
+  "questions": [
+    {
+      "id": "w01",
+      "drug": "Paracetamol",
+      "kind": "weight",
+      "text": "The child weighs 20 kg. The order is paracetamol 15 mg per kg for each dose. How many mg do you give in one dose?",
+      "unit": "mg",
+      "expected": 300,
+      "input": {
+        "weight": 20,
+        "weightUnit": "kg",
+        "dosePerKg": 15,
+        "doseUnit": "mg",
+        "basis": "dose"
+      },
+      "traps": [],
+      "status": "draft"
+    },
+    {
+      "id": "w02",
+      "drug": "Amoxicillin",
+      "kind": "weight",
+      "text": "The child weighs 44 lb. The order is amoxicillin 40 mg per kg per day, in 2 equal doses. How many mg do you give in each dose?",
+      "unit": "mg",
+      "expected": 400,
+      "input": {
+        "weight": 44,
+        "weightUnit": "lb",
+        "dosePerKg": 40,
+        "doseUnit": "mg",
+        "basis": "day",
+        "dosesPerDay": 2
+      },
+      "traps": [
+        {
+          "value": 880,
+          "reason": "weight-unit",
+          "hint": "You may have used 44 as the weight in kg. Change pounds to kg first: 44 ÷ 2.2 = 20 kg."
+        },
+        {
+          "value": 800,
+          "reason": "dose-share",
+          "hint": "800 mg is the whole amount for the day. Divide it between the 2 doses."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "w03",
+      "drug": "Metronidazole suspension",
+      "kind": "weight",
+      "text": "The child weighs 12 kg. The order is metronidazole 7.5 mg per kg for each dose. The stock is 200 mg in 5 ml. How many ml do you give?",
+      "unit": "ml",
+      "expected": 2.25,
+      "input": {
+        "weight": 12,
+        "weightUnit": "kg",
+        "dosePerKg": 7.5,
+        "doseUnit": "mg",
+        "basis": "dose",
+        "stock": {
+          "form": "liquid",
+          "amount": 200,
+          "unit": "mg",
+          "volume": 5
+        }
+      },
+      "traps": [
+        {
+          "value": 90,
+          "reason": "weight-ml",
+          "hint": "90 mg is the dose, but the question asks for ml. Change it to ml using the stock: 90 ÷ 200 × 5."
+        },
+        {
+          "value": 0.19,
+          "reason": "weight-forgot",
+          "hint": "It looks like you did not multiply by the weight. Work out the dose first: 7.5 × 12 kg.",
+          "tol": 0.02
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "w04",
+      "drug": "Quinine",
+      "kind": "weight",
+      "text": "The child weighs 25 kg. The order is quinine 10 mg per kg for each dose. How many mg do you give in one dose?",
+      "unit": "mg",
+      "expected": 250,
+      "input": {
+        "weight": 25,
+        "weightUnit": "kg",
+        "dosePerKg": 10,
+        "doseUnit": "mg",
+        "basis": "dose"
+      },
+      "traps": [],
+      "status": "draft"
+    },
+    {
+      "id": "w05",
+      "drug": "Ceftriaxone",
+      "kind": "weight",
+      "text": "The child weighs 14 kg. The order is ceftriaxone 50 mg per kg per day, given once a day. How many mg do you give?",
+      "unit": "mg",
+      "expected": 700,
+      "input": {
+        "weight": 14,
+        "weightUnit": "kg",
+        "dosePerKg": 50,
+        "doseUnit": "mg",
+        "basis": "day",
+        "dosesPerDay": 1
+      },
+      "traps": [],
+      "status": "draft"
+    },
+    {
+      "id": "w06",
+      "drug": "Gentamicin",
+      "kind": "weight",
+      "text": "A baby weighs 3500 g. The order is gentamicin 5 mg per kg per day, given once a day. The stock is 20 mg in 2 ml. How many ml do you give?",
+      "unit": "ml",
+      "expected": 1.75,
+      "input": {
+        "weight": 3500,
+        "weightUnit": "g",
+        "dosePerKg": 5,
+        "doseUnit": "mg",
+        "basis": "day",
+        "dosesPerDay": 1,
+        "stock": {
+          "form": "liquid",
+          "amount": 20,
+          "unit": "mg",
+          "volume": 2
+        }
+      },
+      "traps": [
+        {
+          "value": 17.5,
+          "reason": "weight-ml",
+          "hint": "17.5 mg is the dose, but the question asks for ml. Change it to ml using the stock: 17.5 ÷ 20 × 2."
+        },
+        {
+          "value": 1750,
+          "reason": "weight-unit",
+          "hint": "You may have used 3500 as the weight in kg. Change grams to kg first: 3500 ÷ 1000 = 3.5 kg."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "w07",
+      "drug": "Ibuprofen",
+      "kind": "weight",
+      "text": "The child weighs 30 kg. The order is ibuprofen 10 mg per kg for each dose. The stock is 200 mg tablets. How many tablets do you give?",
+      "unit": "tablets",
+      "expected": 1.5,
+      "input": {
+        "weight": 30,
+        "weightUnit": "kg",
+        "dosePerKg": 10,
+        "doseUnit": "mg",
+        "basis": "dose",
+        "stock": {
+          "form": "tablet",
+          "amount": 200,
+          "unit": "mg"
+        }
+      },
+      "traps": [
+        {
+          "value": 300,
+          "reason": "weight-ml",
+          "hint": "300 mg is the dose, but the question asks for tablets. Divide by the strength of one tablet: 300 ÷ 200."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "w08",
+      "drug": "Furosemide",
+      "kind": "weight",
+      "text": "The patient weighs 44 lb. The order is furosemide 1 mg per kg for each dose. The stock is 20 mg in 2 ml. How many ml do you give?",
+      "unit": "ml",
+      "expected": 2,
+      "input": {
+        "weight": 44,
+        "weightUnit": "lb",
+        "dosePerKg": 1,
+        "doseUnit": "mg",
+        "basis": "dose",
+        "stock": {
+          "form": "liquid",
+          "amount": 20,
+          "unit": "mg",
+          "volume": 2
+        }
+      },
+      "traps": [
+        {
+          "value": 4.4,
+          "reason": "weight-unit",
+          "hint": "You may have used 44 as the weight in kg. Change pounds to kg first: 44 ÷ 2.2 = 20 kg."
+        }
+      ],
+      "status": "draft"
+    }
+  ]
+}
