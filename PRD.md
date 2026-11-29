@@ -1,0 +1,119 @@
+# NurseDose GH: Product Requirements Document (v3)
+
+**Product line:** Calculate. Understand. Practice. Improve.
+**Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
+**Version:** v3, updated 28 November 2026. App build 0.14, live on GitHub Pages.
+
+> v3 adopts the new product definition and roadmap (V1.5 to V6+), keeps the v2 status tracking, and adds the first student feedback round. Status labels: **Done**, **Partly**, **Not started**.
+
+---
+
+## 1. Product summary
+NurseDose GH is a mobile-first nursing education platform for Ghanaian nursing and midwifery students. It helps them learn, practise and master medication and drug calculations.
+
+It combines step-by-step calculation tools, structured lessons, practice questions, formula references, progress tracking and exam preparation in one accessible experience. It is offline-first and built to grow from a focused medication-calculation tool into a broader nursing education platform.
+
+**Philosophy:** the goal is not simply to give answers, but to help students understand the reasoning behind each calculation and gain confidence through structured practice. *Built for nursing students. Designed to grow into a nursing education ecosystem.*
+
+## 2. Problem statement
+Nursing students in Ghana struggle with drug dosage calculations, unclear explanations, a lack of structured practice, offline learning limits and high failure rates in exams and practicals. Today they rely on PDFs on WhatsApp, data-heavy videos, and foreign apps that do not match Ghana exams.
+
+## 3. Target users
+- **Primary:** nursing students (Level 100 to 400), midwifery students, community health nursing students.
+- **Secondary:** nursing tutors and schools (V5).
+- **Scope note (changed in v3):** the product definition now centres on nursing and midwifery students. A self-declared **Professional mode** was built earlier and stays as it is. **Pharmacy mode** and the wider "whole health sector" vision from v2 move to V6+ (professional development) and are **not being built now**. Verified professional access is a long-term item.
+
+## 4. Core MVP
+| Core MVP item | Status | Notes |
+|---|---|---|
+| Medication dose calculator | **Done** | Ordered ÷ Stock × Volume, with g, mg and mcg conversion. |
+| Tablet, liquid and injection calculations | **Done** | |
+| Step-by-step explanations | **Done** | Every step has a plain-English "why", and a "check it makes sense" step that works backwards. |
+| Unit conversion tools | **Done** | New: Convert units screen with **mg and ml** (needs the strength, including percentages), **units** (kg, g, mg, mcg, lb, L, ml, hours, minutes) and **hours and minutes**. |
+| Medication calculation lessons | **Not started** | Next content block. Short lessons that lead into the calculators and questions. |
+| Practice question bank | **Partly** | **54 questions**: 30 dose questions (tablets, syrups, injections) and 24 for the student-requested topics (weight-based, mg and ml, IV and time). All marked **Draft** until the tutor reviews them. |
+| Formula library | **Done** | 20 formulas in four groups, searchable, each with a worked example. All Draft. |
+| Mistake review | **Partly** | Practice and Exam mode show what was missed, with hints and steps. No saved history yet. |
+| Bookmarks | **Not started** | |
+| Basic learning progress | **Not started** | Exam mode computes weak areas per exam. Saving over time needs storage (see section 10). |
+| Mobile-first responsive interface | **Done** | Tested from 320 px wide, light and dark mode, tap targets at least 44 px. |
+| Offline-capable core learning tools | **Done** | Service worker. Tested with the network off. |
+
+## 5. Roadmap
+| Version | Theme | Items and status |
+|---|---|---|
+| **V1.5** | Learning improvements | Expanded question bank (Not started). Advanced mistake review (Not started). Search and filtering (**Partly**: formula search, question filters). Personalised practice recommendations (Not started; Exam mode weak areas are the first step). |
+| **V2** | Exam preparation | Timed exams (**Done**, built early). Mock examinations (**Partly**: mixed 20-question exam, no official mock papers). Exam readiness score (Not started). Advanced progress analytics (**Partly**: weak areas and common mistakes per exam). Study streaks and achievements (Not started). |
+| **V3** | Intelligent learning | Advanced medication calculations (**Partly**: IV fluids, weight-based doses and finish times built early). AI nursing tutor, AI explanations, question generation, question scanning with user verification (Not started). |
+| **V4** | Nursing education platform | Pharmacology, clinical skills, anatomy and physiology, medical-surgical, community health, maternal and child health, mental health nursing, legally licensed or authorised past-question resources (Not started). |
+| **V5** | Tutor and school platform | Tutor dashboards, student management, assignments, quizzes, class analytics, school dashboards (Not started). |
+| **V6+** | Nursing ecosystem | Study groups, learning communities, career resources, professional development, country-specific curricula, West Africa expansion (Not started). |
+
+## 6. Student feedback round 1 (November 2026)
+A student named three calculation difficulties. Each was researched and built.
+
+| Difficulty | What we found | What was built |
+|---|---|---|
+| **Infusion time and hours** | Time = volume ÷ rate. The common slip is treating the decimal part of an hour as minutes (6.75 h is 6 h 45 min, not 6 h 75 min). Textbooks also teach reporting the finish time. | IV "How long" mode now takes an optional start time and gives the **finish time** on the 24-hour clock, including past midnight. New **hours and minutes converter** both ways, with steps. Formula cards added. |
+| **Converting mg to ml** | There is no direct conversion. mg measures weight, ml measures volume, so the **strength** (mg per ml) is needed. Volume = dose ÷ strength. Percentages convert as x% = x × 10 mg per ml. | New **mg and ml converter** in both directions. Strength from the label (for example 250 mg in 5 ml) or as a percentage. The units converter refuses mg to ml and explains why. Formula cards added. |
+| **Using weight to calculate dose** | Convert weight to kg (lb ÷ 2.2, g ÷ 1000). Dose = dose per kg × kg. For mg/kg/day, divide the daily amount between the doses. Then change mg to ml or tablets with the strength. Comparing with a recommended range or maximum is standard practice. | New **Weight-based dose** screen: weight in kg, lb or g, per dose or per day, optional change to ml or tablets, and an optional **maximum dose that the student types in** (the app does not know drug maximums, so it never suggests one). Warns if the answer exceeds the typed maximum. Formula card added. |
+
+**Research basis:** overseas open teaching materials were used to check method and wording, for example OpenStax Clinical Nursing Skills (Dosing), the Wisconsin Technical College System nursing dosage calculations book, Open RN Nursing Skills (IV Completion Time), BCcampus Nursing Numeracy, the York St John University dosage-per-kg factsheet, the University of Essex drug calculations workbook and the RCN Safety in Numbers pages. The app's formulas are standard arithmetic.
+
+**Still to confirm with a Ghanaian tutor:** whether Ghana exams use 2.2 for pounds to kg, which drop factors are common on Ghana giving sets, and whether exams expect the finish time. **24 practice and exam questions** were drafted for these topics (8 weight-based, 8 mg and ml, 8 IV and time). Each carries hints for the common wrong answers, such as forgetting to change pounds to kg, treating 0.75 hour as 75 minutes, or reading 2% as 2 mg per ml. All are **Draft** and listed in the tutor review addendum.
+
+## 7. Platform features built (beyond the core list)
+| Feature | Status | Notes |
+|---|---|---|
+| IV fluids | **Done** | ml per hour, drops per minute (drop factor 10, 15, 20, 60), time to finish with optional start time. |
+| Practice mode | **Done** | 10 random questions (8 per new topic), hints for common mistakes, results, "practise the ones I missed". Works for every question kind. |
+| Exam mode | **Done** | 90 seconds per question, jump grid, auto-submit, score, weak areas and common mistakes (now including weight, strength and time mistakes), review with steps, resume after reload. |
+| Opening animation, mascot "Dosi", onboarding | **Done** | Original mascot design. Splash shows the product line. Intro can be replayed from About. |
+| Student and Professional modes | **Partly** | Self-declared, no verification. |
+| Sources screen | **Done** | Ghana STG (7th edition, 2017), Essential Medicines List (2017), FDA registry and recalls pages, marked "not yet used in app content". |
+| About screen | **Done** | Product description, philosophy and "what is coming". |
+| Install help | **Done** | iPhone and Android steps, one-tap install on Android. |
+
+## 8. Non-functional requirements
+| Requirement | Status | Notes |
+|---|---|---|
+| Fast on low-end Android | **Partly** | Light page, no web fonts, older-phone fallbacks. Not yet timed on a real low-end phone. |
+| No patient data stored | **Done** | Nothing is collected. Mode choice and an in-progress exam are saved on the device only. |
+| Secure authentication | **Not started** | Needed for progress sync and any paid plan. |
+| Offline-first with graceful errors | **Done** | |
+| Accessibility | **Done** | Keyboard use, focus handling, contrast checked in light and dark. |
+
+## 9. Technical architecture
+| Area | Built | Notes |
+|---|---|---|
+| Frontend | Progressive web app (HTML, CSS, JavaScript) | One build for iPhone and Android. Store apps can wrap it later. |
+| Hosting | GitHub Pages | |
+| Offline | Service worker (cache version 9) | Saves all files and data. |
+| Content | Bundled JSON (`data/`) | Questions, formulas, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
+| Logic | Small tested modules (`js/`) | Calculator, IV, weight, convert, grader, exam logic. Screens are separate from logic. |
+| Backend | **None yet** | Supabase chosen. Schema written but not applied: `docs/supabase/001_accounts.sql`. |
+| Tests | **162 automated checks across nine test files**, plus real-browser tests | |
+
+## 10. Accounts and progress (planned)
+Supabase project (new, named NurseDose), email sign-up, a profile table, a results table for progress, and row-level security so people see only their own data. Progress tracking, bookmarks, mistake history and streaks depend on this. Before public launch, plan for a paid Supabase plan (free projects pause after inactivity). The app stays usable without an account.
+
+## 11. Monetisation
+Unchanged and **not yet implemented**. Free: calculators, formula library and limited practice. Premium: full question bank, exams, progress and offline packs. Suggested 15 to 30 cedis a month. Needs accounts and a payment route first.
+
+## 12. Risks and mitigation
+| Risk | Mitigation | Status |
+|---|---|---|
+| Content accuracy | Tutor review of every question and formula | Review sheet sent, feedback awaited. New content (20 formulas, new tools) to be added to the review. |
+| Clinical safety | Learning-aid wording, backwards check on every answer, the app never suggests doses or maximums | In place |
+| Low adoption | Campus ambassadors, pilot with a few students | Not started |
+| Source and licensing | Show source and edition, link to official pages, use only licensed or authorised past questions in V4 | Started |
+| AI features (V3) | Human verification of scanned or generated questions, clear AI labelling | Not started |
+| Professional access | Verification before any "strictly professional" claim | Deferred |
+
+## 13. Next steps
+1. **Tutor feedback:** apply it, mark approved items, and add the new formulas and tools to the review sheet.
+2. **Tutor review addendum** (24 new questions, 6 new formulas, and the questions for the tutor about Ghana practice) sent back for feedback.
+3. **Medication calculation lessons** (the missing Core MVP item).
+4. **Accounts on Supabase** (create the project, apply the schema), then progress, bookmarks and mistake history.
+5. **V1.5:** bigger question bank, advanced mistake review, personalised practice.
+6. **Pilot** with real students, then measure.
