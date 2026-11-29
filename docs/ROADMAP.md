@@ -32,7 +32,8 @@
 - [x] 24 practice and exam questions drafted for these topics (Draft, tutor review pending)
 
 ## Product roadmap (from the v3 product definition)
-- [ ] Core MVP gaps: calculation lessons, bookmarks, saved progress, saved mistake history
+- [x] Calculation lessons (8 drafted, tutor review pending)
+- [ ] Core MVP gaps: bookmarks, saved scores over time, saved mistake history
 - [ ] V1.5 Learning improvements
 - [x] V2 Timed exams (built early); [ ] readiness score, streaks, mock papers
 - [ ] V3 Intelligent learning (IV and weight-based built early; AI tutor not started)
