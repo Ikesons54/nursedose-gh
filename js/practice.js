@@ -11,7 +11,10 @@
     { key: 'all', label: 'Mixed' },
     { key: 'tablets', label: 'Tablets' },
     { key: 'syrups', label: 'Syrups' },
-    { key: 'injections', label: 'Injections' }
+    { key: 'injections', label: 'Injections' },
+    { key: 'weight', label: 'Weight-based' },
+    { key: 'mgml', label: 'mg and ml' },
+    { key: 'iv', label: 'IV and time' }
   ];
 
   var setupEl = document.getElementById('pm-setup');
@@ -48,16 +51,8 @@
     return b;
   }
 
-  function questionText(q) {
-    var f = calc.fmt;
-    if (q.form === 'tablet') {
-      return 'The order is ' + f(q.ordered) + ' ' + q.orderedUnit + ' of ' + q.drug.toLowerCase() +
-        '. The stock is ' + f(q.stock) + ' ' + q.stockUnit + ' tablets. How many tablets do you give?';
-    }
-    return 'The order is ' + f(q.ordered) + ' ' + q.orderedUnit + ' of ' + q.drug.toLowerCase() +
-      '. The stock is ' + f(q.stock) + ' ' + q.stockUnit + ' in ' + f(q.volume) +
-      ' ml. How many ml do you give?';
-  }
+  function questionText(q) { return NS_kinds().text(q); }
+  function NS_kinds() { return window.NurseDose.qkinds; }
 
   /* ---------- setup ---------- */
   function renderSetup() {
@@ -127,7 +122,7 @@
     input.setAttribute('autocomplete', 'off');
     input.placeholder = 'e.g. 2.5';
     pair.appendChild(input);
-    pair.appendChild(el('span', 'suffix', q.form === 'tablet' ? 'tablets' : 'ml'));
+    pair.appendChild(el('span', 'suffix', NS_kinds().unit(q)));
     form.appendChild(pair);
     var check = el('button', 'primary pm-check', 'Check answer');
     check.type = 'submit';
@@ -169,7 +164,7 @@
 
   function showFeedback(box, q, res) {
     box.textContent = '';
-    var solution = calc.calculateDose(q);
+    var solution = NS_kinds().solve(q);
     var fb = el('div', 'pm-fb ' + res.status);
     fb.setAttribute('tabindex', '-1');
     fb.appendChild(el('strong', null, res.title));
@@ -217,7 +212,7 @@
       c.total++;
       if (r.status === 'correct') c.right++;
     });
-    var names = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections' };
+    var names = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time' };
     var keys = Object.keys(byCat);
     if (keys.length > 1) {
       resultsEl.appendChild(el('h2', 'pm-label', 'By type'));
@@ -238,7 +233,7 @@
       missed.forEach(function (r) {
         var li = el('li');
         li.appendChild(el('strong', null, r.q.drug));
-        li.appendChild(el('span', null, 'You typed ' + r.typed + '. Answer: ' + calc.calculateDose(r.q).answerText + '.'));
+        li.appendChild(el('span', null, 'You typed ' + r.typed + '. Answer: ' + NS_kinds().solve(r.q).answerText + '.'));
         ul.appendChild(li);
       });
       resultsEl.appendChild(ul);
