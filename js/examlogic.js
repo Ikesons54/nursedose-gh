@@ -9,7 +9,7 @@
 }(typeof self !== 'undefined' ? self : this, function (grader) {
 
   var SECONDS_PER_QUESTION = 90;
-  var TYPE_NAMES = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections' };
+  var TYPE_NAMES = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based doses', mgml: 'mg and ml', iv: 'IV and time' };
   var MISTAKE_LABELS = {
     units: 'Forgetting to make the units match',
     inverted: 'Dividing the wrong way round',
@@ -17,6 +17,14 @@
     decimal: 'Decimal point slips',
     conversion: 'g, mg and mcg conversions',
     rounding: 'Rounding',
+    'weight-unit': 'Forgetting to change the weight to kg',
+    'dose-share': 'Forgetting to share a daily dose between the doses',
+    'weight-ml': 'Stopping at mg without changing to ml or tablets',
+    'weight-forgot': 'Forgetting to multiply by the weight',
+    strength: 'Mixing up multiplying and dividing by the strength',
+    percent: 'Percentage strengths (x% = x \u00D7 10 mg per ml)',
+    'time-decimal': 'Mixing up decimal hours and minutes',
+    'time-unit': 'Forgetting to change hours to minutes',
     invalid: 'Answers that were not a number',
     blank: 'Questions left blank',
     other: 'Other mistakes'
