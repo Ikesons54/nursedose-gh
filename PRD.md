@@ -2,7 +2,7 @@
 
 **Product line:** Calculate. Understand. Practice. Improve.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v3, updated 28 November 2026. App build 0.14, live on GitHub Pages.
+**Version:** v3, updated 28 November 2026. App build 0.15, live on GitHub Pages.
 
 > v3 adopts the new product definition and roadmap (V1.5 to V6+), keeps the v2 status tracking, and adds the first student feedback round. Status labels: **Done**, **Partly**, **Not started**.
 
@@ -30,12 +30,12 @@ Nursing students in Ghana struggle with drug dosage calculations, unclear explan
 | Tablet, liquid and injection calculations | **Done** | |
 | Step-by-step explanations | **Done** | Every step has a plain-English "why", and a "check it makes sense" step that works backwards. |
 | Unit conversion tools | **Done** | New: Convert units screen with **mg and ml** (needs the strength, including percentages), **units** (kg, g, mg, mcg, lb, L, ml, hours, minutes) and **hours and minutes**. |
-| Medication calculation lessons | **Not started** | Next content block. Short lessons that lead into the calculators and questions. |
+| Medication calculation lessons | **Done** | **8 short lessons** (48 pages): units, the dose formula, hours and minutes, IV flow rate and time, drops per minute, mg and ml, weight-based doses, and checking an answer. Each has ideas, worked examples, common mistakes, "check yourself" questions, then buttons to try the tool and practise. All Draft. |
 | Practice question bank | **Partly** | **54 questions**: 30 dose questions (tablets, syrups, injections) and 24 for the student-requested topics (weight-based, mg and ml, IV and time). All marked **Draft** until the tutor reviews them. |
 | Formula library | **Done** | 20 formulas in four groups, searchable, each with a worked example. All Draft. |
 | Mistake review | **Partly** | Practice and Exam mode show what was missed, with hints and steps. No saved history yet. |
 | Bookmarks | **Not started** | |
-| Basic learning progress | **Not started** | Exam mode computes weak areas per exam. Saving over time needs storage (see section 10). |
+| Basic learning progress | **Partly** | Finished lessons are ticked and "Next up" is shown, saved on the device only. Exam mode computes weak areas per exam. Saving scores over time and syncing needs accounts (section 10). |
 | Mobile-first responsive interface | **Done** | Tested from 320 px wide, light and dark mode, tap targets at least 44 px. |
 | Offline-capable core learning tools | **Done** | Service worker. Tested with the network off. |
 
@@ -88,11 +88,11 @@ A student named three calculation difficulties. Each was researched and built.
 |---|---|---|
 | Frontend | Progressive web app (HTML, CSS, JavaScript) | One build for iPhone and Android. Store apps can wrap it later. |
 | Hosting | GitHub Pages | |
-| Offline | Service worker (cache version 9) | Saves all files and data. |
-| Content | Bundled JSON (`data/`) | Questions, formulas, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
+| Offline | Service worker (cache version 10) | Saves all files and data. |
+| Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
 | Logic | Small tested modules (`js/`) | Calculator, IV, weight, convert, grader, exam logic. Screens are separate from logic. |
 | Backend | **None yet** | Supabase chosen. Schema written but not applied: `docs/supabase/001_accounts.sql`. |
-| Tests | **162 automated checks across nine test files**, plus real-browser tests | |
+| Tests | **170 automated checks across ten test files** (and 53 lesson calculations re-checked), plus real-browser tests | |
 
 ## 10. Accounts and progress (planned)
 Supabase project (new, named NurseDose), email sign-up, a profile table, a results table for progress, and row-level security so people see only their own data. Progress tracking, bookmarks, mistake history and streaks depend on this. Before public launch, plan for a paid Supabase plan (free projects pause after inactivity). The app stays usable without an account.
@@ -113,7 +113,7 @@ Unchanged and **not yet implemented**. Free: calculators, formula library and li
 ## 13. Next steps
 1. **Tutor feedback:** apply it, mark approved items, and add the new formulas and tools to the review sheet.
 2. **Tutor review addendum** (24 new questions, 6 new formulas, and the questions for the tutor about Ghana practice) sent back for feedback.
-3. **Medication calculation lessons** (the missing Core MVP item).
+3. **Lessons review:** add the 8 lessons to the tutor review, then write the next lessons (for example tablets and syrups, conversions of strengths, and paediatric safety).
 4. **Accounts on Supabase** (create the project, apply the schema), then progress, bookmarks and mistake history.
 5. **V1.5:** bigger question bank, advanced mistake review, personalised practice.
 6. **Pilot** with real students, then measure.
