@@ -5,7 +5,7 @@ const path = require('path');
 const { gradeAnswer, parseAnswer } = require('../js/grader.js');
 
 const bank = {};
-['tablets', 'syrups', 'injections'].forEach(f => {
+['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv'].forEach(f => {
   JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'questions', f + '.json'), 'utf8'))
     .questions.forEach(q => { bank[q.id] = q; });
 });
@@ -92,6 +92,37 @@ test('Every result carries a reason code', () => {
   assert.strictEqual(gradeAnswer(bank.s08, '3330').reason, 'conversion');
   assert.strictEqual(gradeAnswer(bank.s01, '7').reason, 'other');
   assert.strictEqual(gradeAnswer(bank.s01, 'abc').reason, 'invalid');
+});
+
+test('Every trap in the question data returns its own hint', () => {
+  let n = 0;
+  Object.values(bank).forEach(q => (q.traps || []).forEach(t => {
+    const r = gradeAnswer(q, String(t.value));
+    assert.strictEqual(r.status, 'wrong', q.id + ' trap ' + t.value);
+    assert.strictEqual(r.message, t.hint, q.id);
+    assert.strictEqual(r.reason, t.reason, q.id);
+    n++;
+  }));
+  assert.ok(n >= 20, 'expected many traps, got ' + n);
+});
+
+test('Examples: pounds-not-converted, decimal-time and percent mistakes get the right hint', () => {
+  assert.ok(gradeAnswer(bank.w02, '880').message.includes('Change pounds to kg'));
+  assert.ok(gradeAnswer(bank.w02, '800').message.includes('Divide it between'));
+  assert.ok(gradeAnswer(bank.v07, '435').message.includes('part of an hour'));
+  assert.ok(gradeAnswer(bank.m03, '50').message.includes('20 mg per ml'));
+  assert.ok(gradeAnswer(bank.v02, '116.3').message.includes('0.5 hour'));
+  assert.strictEqual(gradeAnswer(bank.v07, '435').reason, 'time-decimal');
+});
+
+test('New kinds still get decimal-point hints when no trap matches', () => {
+  assert.ok(gradeAnswer(bank.w01, '3000').message.includes('10 times too big'));
+  assert.ok(gradeAnswer(bank.m01, '0.3').message.includes('10 times too small'));
+});
+
+test('Rounding: answers close to the stored answer are "very close", not wrong', () => {
+  assert.strictEqual(gradeAnswer(bank.v06, '6.7').status, 'close');
+  assert.strictEqual(gradeAnswer(bank.v08, '2.3').status, 'close');
 });
 
 console.log('\n' + passed + ' passed');
