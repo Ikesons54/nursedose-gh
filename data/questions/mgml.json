@@ -1,0 +1,205 @@
+{
+  "category": "mgml",
+  "questions": [
+    {
+      "id": "m01",
+      "drug": "mg to ml: label strength",
+      "kind": "mgml",
+      "text": "The order is 150 mg. The stock is 250 mg in 5 ml. How many ml do you draw up?",
+      "unit": "ml",
+      "expected": 3,
+      "input": {
+        "direction": "toMl",
+        "amount": 150,
+        "amountUnit": "mg",
+        "strengthType": "label",
+        "strengthAmount": 250,
+        "strengthUnit": "mg",
+        "strengthVolume": 5
+      },
+      "traps": [
+        {
+          "value": 7500,
+          "reason": "strength",
+          "hint": "You multiplied by the strength. To find ml, divide the dose by the strength in mg per ml: 150 ÷ 50."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m02",
+      "drug": "mg to ml: mg per ml",
+      "kind": "mgml",
+      "text": "The order is 75 mg. The stock is 25 mg per ml. How many ml do you give?",
+      "unit": "ml",
+      "expected": 3,
+      "input": {
+        "direction": "toMl",
+        "amount": 75,
+        "amountUnit": "mg",
+        "strengthType": "label",
+        "strengthAmount": 25,
+        "strengthUnit": "mg",
+        "strengthVolume": 1
+      },
+      "traps": [
+        {
+          "value": 1875,
+          "reason": "strength",
+          "hint": "You multiplied by the strength. To find ml, divide the dose by the strength in mg per ml: 75 ÷ 25."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m03",
+      "drug": "mg to ml: percentage",
+      "kind": "mgml",
+      "text": "The order is 100 mg of a 2% solution. How many ml do you give?",
+      "unit": "ml",
+      "expected": 5,
+      "input": {
+        "direction": "toMl",
+        "amount": 100,
+        "amountUnit": "mg",
+        "strengthType": "percent",
+        "percent": 2
+      },
+      "traps": [
+        {
+          "value": 50,
+          "reason": "percent",
+          "hint": "2% is not 2 mg per ml. Per cent means grams in 100 ml: 2 g in 100 ml = 2000 mg ÷ 100 = 20 mg per ml."
+        },
+        {
+          "value": 0.5,
+          "reason": "percent",
+          "hint": "Check the strength. 2% is 20 mg per ml (percentage × 10), so divide 100 by 20."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m04",
+      "drug": "mg to ml: grams ordered",
+      "kind": "mgml",
+      "text": "The order is 0.5 g. The stock is 250 mg in 5 ml. How many ml do you give?",
+      "unit": "ml",
+      "expected": 10,
+      "input": {
+        "direction": "toMl",
+        "amount": 0.5,
+        "amountUnit": "g",
+        "strengthType": "label",
+        "strengthAmount": 250,
+        "strengthUnit": "mg",
+        "strengthVolume": 5
+      },
+      "traps": [
+        {
+          "value": 0.01,
+          "reason": "units",
+          "hint": "You did not change grams to mg first. 0.5 g = 500 mg."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m05",
+      "drug": "mg to ml: micrograms ordered",
+      "kind": "mgml",
+      "text": "The order is 600 mcg. The stock is 0.25 mg in 1 ml. How many ml do you give?",
+      "unit": "ml",
+      "expected": 2.4,
+      "input": {
+        "direction": "toMl",
+        "amount": 600,
+        "amountUnit": "mcg",
+        "strengthType": "label",
+        "strengthAmount": 0.25,
+        "strengthUnit": "mg",
+        "strengthVolume": 1
+      },
+      "traps": [
+        {
+          "value": 2400,
+          "reason": "units",
+          "hint": "You did not change mcg to mg first. 600 mcg = 0.6 mg."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m06",
+      "drug": "ml to mg: label strength",
+      "kind": "mgml",
+      "text": "How many mg are in 4 ml of a solution that has 25 mg per ml?",
+      "unit": "mg",
+      "expected": 100,
+      "input": {
+        "direction": "toMg",
+        "volume": 4,
+        "strengthType": "label",
+        "strengthAmount": 25,
+        "strengthUnit": "mg",
+        "strengthVolume": 1
+      },
+      "traps": [
+        {
+          "value": 0.16,
+          "reason": "strength",
+          "hint": "You divided. To find mg, multiply the ml by the strength in mg per ml: 4 × 25."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m07",
+      "drug": "ml to mg: percentage",
+      "kind": "mgml",
+      "text": "How many mg are in 10 ml of a 1% solution?",
+      "unit": "mg",
+      "expected": 100,
+      "input": {
+        "direction": "toMg",
+        "volume": 10,
+        "strengthType": "percent",
+        "percent": 1
+      },
+      "traps": [
+        {
+          "value": 10,
+          "reason": "percent",
+          "hint": "1% is not 1 mg per ml. It is 10 mg per ml (1 g in 100 ml), so 10 ml has 100 mg."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m08",
+      "drug": "mg to ml: vial",
+      "kind": "mgml",
+      "text": "The order is 400 mg. The vial has 500 mg in 10 ml. How many ml do you give?",
+      "unit": "ml",
+      "expected": 8,
+      "input": {
+        "direction": "toMl",
+        "amount": 400,
+        "amountUnit": "mg",
+        "strengthType": "label",
+        "strengthAmount": 500,
+        "strengthUnit": "mg",
+        "strengthVolume": 10
+      },
+      "traps": [
+        {
+          "value": 0.125,
+          "reason": "inverted",
+          "hint": "You divided the wrong way round. The dose goes on top: 400 ÷ 50.",
+          "tol": 0.011
+        }
+      ],
+      "status": "draft"
+    }
+  ]
+}
