@@ -108,12 +108,16 @@
       </section>
 
       <div class="shortcuts">
+        <a class="shortcut student-only" href="#lessons">
+          <strong>Lessons <span class="new">New</span></strong>
+          <span>Short lessons, one topic at a time</span>
+        </a>
         <a class="shortcut" href="#weight">
-          <strong>Weight-based dose <span class="new">New</span></strong>
+          <strong>Weight-based dose</strong>
           <span>Dose per kg, in ml or tablets</span>
         </a>
         <a class="shortcut" href="#convert">
-          <strong>Convert units <span class="new">New</span></strong>
+          <strong>Convert units</strong>
           <span>mg and ml, kg and lb, hours and minutes</span>
         </a>
         <a class="shortcut" href="#iv">
@@ -198,6 +202,13 @@
         <div id="iv-result" aria-live="polite"></div>
       </section>
       <button id="iv-convert-link" class="ghost install-btn" type="button">Convert hours and minutes</button>
+    </section>
+
+    <!-- Lessons -->
+    <section id="view-lessons" data-view="lessons" hidden>
+      <h1 class="view-title" tabindex="-1">Lessons</h1>
+      <div id="ls-list"></div>
+      <div id="ls-reader" hidden></div>
     </section>
 
     <!-- Weight-based dose -->
@@ -566,7 +577,7 @@
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
       <p class="brand">Powered by FWXplus</p>
-      <p class="muted">Version 0.14 (54 practice questions)</p>
+      <p class="muted">Version 0.15 (Lessons added)</p>
     </section>
   </main>
 
@@ -591,6 +602,7 @@
   <script src="js/ivscreen.js"></script>
   <script src="js/toolscreens.js"></script>
   <script src="js/exam.js"></script>
+  <script src="js/lessons.js"></script>
   <script src="js/formulas.js"></script>
   <script src="js/sources.js"></script>
   <script src="js/menu.js"></script>
