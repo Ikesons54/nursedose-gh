@@ -21,7 +21,9 @@
 - [x] Opening animation, mascot (Dosi, original design), first-time onboarding
 - [x] Mode choice: Student / Professional (self-declared), menu follows the mode
 - [x] Sources screen (Ghana STG 7th ed. 2017, EML 2017, FDA registry and recalls)
-- [ ] Accounts on Supabase, then verified professional access (needs licence checks)
+- [x] Accounts on Supabase (sign-up, sign-in, reset, backup of scores)
+- [ ] Dashboard setup: Site URL, email confirmation, custom email (SMTP)
+- [ ] Verified professional access screen (needs licence checks)
 - [ ] Reviewed, source-cited professional content (starts small)
 - [ ] Pharmacy mode (registered-product and recall lookup)
 
@@ -33,8 +35,21 @@
 
 ## Product roadmap (from the v3 product definition)
 - [x] Calculation lessons (8 drafted, tutor review pending)
-- [ ] Core MVP gaps: bookmarks, saved scores over time, saved mistake history
+- [x] My progress (scores over time, saved and backed up)
+- [ ] Core MVP gaps: bookmarks, saved mistake history
 - [ ] V1.5 Learning improvements
 - [x] V2 Timed exams (built early); [ ] readiness score, streaks, mock papers
 - [ ] V3 Intelligent learning (IV and weight-based built early; AI tutor not started)
 - [ ] V4 Wider nursing education, [ ] V5 Tutor and school platform, [ ] V6+ Ecosystem
+
+## Review round 1 (Dec 2026): tutor and pharmacist
+- [ ] Custom drop factor ("Other") on the IV screen
+- [ ] "Ratio and proportion" view in every step-by-step answer and in the lessons
+- [ ] Question levels: easy, intermediate, difficult
+- [ ] Randomized question templates (new numbers every attempt)
+- [ ] "Practise this lesson" sets after each lesson
+- [ ] Timed challenges per topic
+- [ ] Mastery mode: repeat wrong answers until correct twice
+- [ ] Notation setting: Ordered / Stock / Volume or Desired / Have / Quantity (needs Ghana input)
+- [ ] Ideal body weight and adjusted body weight helpers; weight-based lesson on why and when (needs Ghana input)
+- [ ] Estimated weight helper (needs Ghana input)
