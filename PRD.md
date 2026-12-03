@@ -2,7 +2,7 @@
 
 **Product line:** Calculate. Understand. Practice. Improve.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v3, updated 28 November 2026. App build 0.15, live on GitHub Pages.
+**Version:** v3, updated 28 November 2026. App build 0.17, live on GitHub Pages.
 
 > v3 adopts the new product definition and roadmap (V1.5 to V6+), keeps the v2 status tracking, and adds the first student feedback round. Status labels: **Done**, **Partly**, **Not started**.
 
@@ -35,7 +35,7 @@ Nursing students in Ghana struggle with drug dosage calculations, unclear explan
 | Formula library | **Done** | 20 formulas in four groups, searchable, each with a worked example. All Draft. |
 | Mistake review | **Partly** | Practice and Exam mode show what was missed, with hints and steps. No saved history yet. |
 | Bookmarks | **Not started** | |
-| Basic learning progress | **Partly** | Finished lessons are ticked and "Next up" is shown, saved on the device only. Exam mode computes weak areas per exam. Saving scores over time and syncing needs accounts (section 10). |
+| Basic learning progress | **Done** | **My progress** screen: lessons done, exams and practice rounds with averages, accuracy by topic, most common mistakes, and recent results. Saved on the device, and backed up to the account when signed in. |
 | Mobile-first responsive interface | **Done** | Tested from 320 px wide, light and dark mode, tap targets at least 44 px. |
 | Offline-capable core learning tools | **Done** | Service worker. Tested with the network off. |
 
@@ -62,6 +62,23 @@ A student named three calculation difficulties. Each was researched and built.
 
 **Still to confirm with a Ghanaian tutor:** whether Ghana exams use 2.2 for pounds to kg, which drop factors are common on Ghana giving sets, and whether exams expect the finish time. **24 practice and exam questions** were drafted for these topics (8 weight-based, 8 mg and ml, 8 IV and time). Each carries hints for the common wrong answers, such as forgetting to change pounds to kg, treating 0.75 hour as 75 minutes, or reading 2% as 2 mg per ml. All are **Draft** and listed in the tutor review addendum.
 
+## 6A. Review round 1: tutor and pharmacist (December 2026)
+Three reviews came back. The first two asked for deeper practice and local wording. A practising pharmacist added how these calculations are done in the field in Ghana. All items below are **Planned**. Items marked "needs Ghana input" wait for the materials listed in section 13.
+
+| Feedback | Plan | Needs Ghana input |
+|---|---|---|
+| 3 to 4 questions per lesson is a good start, but students need much more practice after a lesson | A "Practise this lesson" set after every lesson, many more questions per topic | No |
+| Easy, intermediate and more difficult questions | A level on every question. Students choose a level, and the app suggests the next level up | Tutor to confirm what counts as easy or hard |
+| Randomized questions | Question templates with random numbers. Answers and wrong-answer hints are worked out by the calculators, so every attempt is new | No |
+| Timed challenges | Short timed sets per topic, separate from the full Exam mode | No |
+| Repeat wrong answers until mastered | Mastery mode: a missed question comes back until it is answered correctly twice, and mastered topics show in My progress | No |
+| Use the words students are taught in class | A setting for the notation (**Ordered ÷ Stock × Volume** or **Desired ÷ Have × Quantity, D/H × Q**) used across lessons, steps and formula cards | **Yes**: which is taught, and the default |
+| Ratio and proportion is how many students and pharmacists actually solve these | A "Ratio and proportion" view beside the formula in every step-by-step answer and in the lessons | Confirm the layout taught (for example 250 mg : 5 ml = 150 mg : x) |
+| Weight-based dosing is mostly paediatric. Adults often use an estimated weight, sometimes ideal body weight (IBW) | A lesson on why doses depend on weight. Helpers for **ideal body weight** and **adjusted body weight**. An estimated-weight helper once the Ghana method is confirmed | **Yes**: which IBW formula, and how weight is estimated for children and for adults |
+| The drop factor comes from the bag or giving set and varies, but the formula is the same | Add an "Other" drop factor so any value on the packet can be typed | No |
+
+**Ideal body weight (Devine):** male = 50 kg + 2.3 kg for each inch over 5 feet. Female = 45.5 kg + 2.3 kg for each inch over 5 feet. In centimetres, add about 0.91 kg for each cm over 152.4. **Adjusted (dosing) weight** = IBW + 0.4 × (actual weight − IBW), and if the actual weight is below IBW, use the actual weight. The formula is unreliable below 5 feet. Other formulas exist (for example Robinson and Hamwi), so the one used in Ghana must be confirmed.
+
 ## 7. Platform features built (beyond the core list)
 | Feature | Status | Notes |
 |---|---|---|
@@ -72,6 +89,7 @@ A student named three calculation difficulties. Each was researched and built.
 | Student and Professional modes | **Partly** | Self-declared, no verification. |
 | Sources screen | **Done** | Ghana STG (7th edition, 2017), Essential Medicines List (2017), FDA registry and recalls pages, marked "not yet used in app content". |
 | About screen | **Done** | Product description, philosophy and "what is coming". |
+| Navigation | **Done** | Side menu with two drop-down groups (**Calculators**: dose, weight-based, convert units, IV fluids; **Question bank**: all, tablets, syrups, injections, weight-based, mg and ml, IV and time). Toolbar icons for quick links, which follow the mode (Student: calculator, lessons, practice; Professional: calculator, IV fluids, formulas). |
 | Install help | **Done** | iPhone and Android steps, one-tap install on Android. |
 
 ## 8. Non-functional requirements
@@ -88,14 +106,23 @@ A student named three calculation difficulties. Each was researched and built.
 |---|---|---|
 | Frontend | Progressive web app (HTML, CSS, JavaScript) | One build for iPhone and Android. Store apps can wrap it later. |
 | Hosting | GitHub Pages | |
-| Offline | Service worker (cache version 10) | Saves all files and data. |
+| Offline | Service worker (cache version 12) | Saves all files and data. |
 | Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
 | Logic | Small tested modules (`js/`) | Calculator, IV, weight, convert, grader, exam logic. Screens are separate from logic. |
-| Backend | **None yet** | Supabase chosen. Schema written but not applied: `docs/supabase/001_accounts.sql`. |
-| Tests | **170 automated checks across ten test files** (and 53 lesson calculations re-checked), plus real-browser tests | |
+| Backend | **Supabase project "NurseDose"** (London) | Schema applied and security-tested (`docs/supabase/`). The app talks to it over plain web requests with the publishable key only. |
+| Tests | **199 automated checks across twelve test files** (including 53 lesson calculations and a pretend-internet test of every sign-in and backup request), plus real-browser tests with a pretend Supabase | |
 
-## 10. Accounts and progress (planned)
-Supabase project (new, named NurseDose), email sign-up, a profile table, a results table for progress, and row-level security so people see only their own data. Progress tracking, bookmarks, mistake history and streaks depend on this. Before public launch, plan for a paid Supabase plan (free projects pause after inactivity). The app stays usable without an account.
+## 10. Accounts and progress (built, setup pending)
+**Built:** optional accounts on Supabase. Email sign-up and sign-in, password reset, a name and mode saved to the profile, automatic backup of practice and exam scores, and cloud scores merged onto a new phone. The app stays fully usable without an account and offline. Only email, name, mode and scores are stored. No patient data.
+
+**Security (tested):** row-level security on every table. People see only their own rows, cannot change their own plan or verified status, cannot write for others, and signed-out visitors see nothing.
+
+**Still to do before real students sign up:**
+1. In the Supabase dashboard: set the Site URL and Redirect URL to the live app address, choose whether email confirmation is on, and add a custom email (SMTP) provider (see `docs/supabase/README.md`).
+2. Move the project to a paid plan before a public launch (free projects pause when unused).
+3. Take advice on Ghana's Data Protection Act (2012) and publish a short privacy notice.
+4. A button to delete the whole account (needs a small server function).
+5. A professional verification screen (the table exists; approvals are done by hand in the dashboard).
 
 ## 11. Monetisation
 Unchanged and **not yet implemented**. Free: calculators, formula library and limited practice. Premium: full question bank, exams, progress and offline packs. Suggested 15 to 30 cedis a month. Needs accounts and a payment route first.
@@ -111,9 +138,9 @@ Unchanged and **not yet implemented**. Free: calculators, formula library and li
 | Professional access | Verification before any "strictly professional" claim | Deferred |
 
 ## 13. Next steps
-1. **Tutor feedback:** apply it, mark approved items, and add the new formulas and tools to the review sheet.
+1. **Review round 1 received** (tutor and pharmacist, section 6A). Collect the Ghana materials (class notes, past questions, syllabus, ward practice), then apply the changes and mark approved items.
 2. **Tutor review addendum** (24 new questions, 6 new formulas, and the questions for the tutor about Ghana practice) sent back for feedback.
 3. **Lessons review:** add the 8 lessons to the tutor review, then write the next lessons (for example tablets and syrups, conversions of strengths, and paediatric safety).
-4. **Accounts on Supabase** (create the project, apply the schema), then progress, bookmarks and mistake history.
+4. **Supabase dashboard setup** (Site URL, email confirmation, custom email), then bookmarks, saved mistake history and a professional verification screen.
 5. **V1.5:** bigger question bank, advanced mistake review, personalised practice.
 6. **Pilot** with real students, then measure.
