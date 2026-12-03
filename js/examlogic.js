@@ -97,7 +97,10 @@
     return { total: total, correct: correct, percent: Math.round(share * 100), byType: byType, units: units, weak: weak, mistakes: mistakes, message: message };
   }
 
+  function labelFor(reason) { return MISTAKE_LABELS[reason] || reason; }
+
   return {
+    labelFor: labelFor,
     SECONDS_PER_QUESTION: SECONDS_PER_QUESTION,
     totalSeconds: totalSeconds,
     clock: clock,
