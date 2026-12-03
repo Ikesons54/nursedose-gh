@@ -264,7 +264,11 @@
     if (current && !finished) { renderReader(); return; }
     renderList();
   }
-  NS.lessons = { onShow: onShow, open: open };
+  NS.lessons = {
+    onShow: onShow, open: open,
+    doneCount: function () { var d = loadDone(); return lessons.filter(function (l) { return d.indexOf(l.id) !== -1; }).length || (lessons.length ? 0 : d.length); },
+    total: function () { return lessons.length; }
+  };
 
   listEl.textContent = 'Loading lessons\u2026';
   fetch('data/lessons.json').then(function (res) {
