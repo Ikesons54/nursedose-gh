@@ -32,7 +32,8 @@
       </button>
       <span class="mark" aria-hidden="true">Rx</span>
       <span class="name">NurseDose GH</span>
-      <span class="mode-pill" id="modePill" hidden>Professional</span>
+      <span class="mode-pill" id="modePill" hidden><span class="pill-long">Professional</span><span class="pill-short">Pro</span></span>
+      <div class="bar-icons" id="barIcons" role="navigation" aria-label="Quick links"></div>
     </div>
   </header>
 
@@ -202,6 +203,18 @@
         <div id="iv-result" aria-live="polite"></div>
       </section>
       <button id="iv-convert-link" class="ghost install-btn" type="button">Convert hours and minutes</button>
+    </section>
+
+    <!-- My progress -->
+    <section id="view-progress" data-view="progress" hidden>
+      <h1 class="view-title" tabindex="-1">My progress</h1>
+      <div id="pg-root"></div>
+    </section>
+
+    <!-- Account -->
+    <section id="view-account" data-view="account" hidden>
+      <h1 class="view-title" tabindex="-1">Account</h1>
+      <div id="ac-root"></div>
     </section>
 
     <!-- Lessons -->
@@ -577,7 +590,7 @@
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
       <p class="brand">Powered by FWXplus</p>
-      <p class="muted">Version 0.15 (Lessons added)</p>
+      <p class="muted">Version 0.17 (Accounts and My progress)</p>
     </section>
   </main>
 
@@ -587,6 +600,9 @@
   </footer>
 
   <script src="js/mode.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/cloud.js"></script>
   <script src="js/units.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/iv.js"></script>
@@ -605,6 +621,8 @@
   <script src="js/lessons.js"></script>
   <script src="js/formulas.js"></script>
   <script src="js/sources.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/account.js"></script>
   <script src="js/menu.js"></script>
   <script src="js/intro.js"></script>
   <script src="js/pwa.js"></script>
