@@ -295,6 +295,16 @@
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  // Keep the score (not the answers) so it shows under My progress.
+  function saveScore(r) {
+    if (!NS.results) return;
+    var counts = {};
+    r.analysis.mistakes.forEach(function (m) { counts[m.reason] = m.count; });
+    NS.results.add({ kind: 'exam', category: r.category, total: r.analysis.total, correct: r.analysis.correct,
+      usedSeconds: r.usedMs / 1000, allowedSeconds: r.allowedMs / 1000, mistakes: counts });
+    if (NS.cloud) NS.cloud.syncSoon();
+  }
+
   function submit(timeUp) {
     if (!exam || exam.finished) return;
     exam.finished = true;
@@ -309,6 +319,7 @@
       usedMs: Math.min(Date.now(), exam.endAt) - exam.startedAt,
       allowedMs: exam.endAt - exam.startedAt
     };
+    saveScore(lastResults);
     exam = null;
     renderResults();
   }
