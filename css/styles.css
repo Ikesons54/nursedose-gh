@@ -425,3 +425,60 @@ details.coming[open] summary { margin-bottom: .5rem; }
 .ls-finish { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 1rem; }
 .ls-score { font-weight: 700; margin: 0 0 1rem; }
 .ls-finish .pm-actions { width: 100%; }
+
+/* ---------- Toolbar icons and grouped menu ---------- */
+.mode-pill { margin-left: .25rem; }
+.pill-short { display: none; }
+.bar-icons { display: flex; gap: .1rem; margin-left: auto; margin-right: -.5rem; }
+.bar-icon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .6rem; color: var(--ink); text-decoration: none; }
+.bar-icon:hover { background: rgba(15, 92, 77, .1); }
+.bar-icon:focus-visible { outline: 3px solid var(--gold); outline-offset: -2px; }
+.bar-icon[aria-current="page"] { color: var(--green); background: rgba(15, 92, 77, .14); }
+@media (prefers-color-scheme: dark) {
+  .bar-icon:hover { background: rgba(92, 201, 174, .14); }
+  .bar-icon[aria-current="page"] { background: rgba(92, 201, 174, .2); }
+}
+@media (max-width: 419px) { .pill-long { display: none; } .pill-short { display: inline; } }
+@media (max-width: 389px) { .bar .name { display: none; } }
+
+.menu-group { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 3rem; padding: 0 1.25rem; font: inherit; font-weight: 700; text-align: left; color: var(--ink); background: transparent; border: 0; border-left: .3rem solid transparent; border-radius: 0; cursor: pointer; }
+.menu-group:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.menu-group[aria-expanded="true"] { color: var(--green); }
+.chev { width: .55rem; height: .55rem; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg); transition: transform .15s ease; margin-right: .15rem; }
+.menu-group[aria-expanded="true"] .chev { transform: rotate(-135deg); margin-top: .25rem; }
+.menu-list ul.sub[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+/* Professional mode shows a "Pro" tag, so the app name steps aside on phones */
+@media (max-width: 519px) {
+  html[data-mode="professional"] .bar .name { display: none; }
+  .pill-long { display: none; }
+  .pill-short { display: inline; }
+}
+.bar .name { white-space: nowrap; font-size: .95rem; }
+@media (max-width: 389px) { .bar .name { display: none; } }
+
+/* ---------- Account and My progress ---------- */
+.ac-email { font-weight: 800; font-size: 1.05rem; word-break: break-all; }
+.ac-link { width: 100%; margin-top: .75rem; min-height: 2.75rem; font-size: .9rem; }
+.ac-msg:empty { display: none; }
+.ac-msg { margin-top: .75rem; }
+#view-account .seg { margin-top: 1rem; }
+#view-account .calc { margin-top: 1rem; }
+#view-account .install-btn { margin-top: 1rem; }
+.pg-where { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin: .75rem 0 1rem; padding: .6rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: .6rem; font-size: .9rem; }
+.pg-link { min-height: 2.5rem; font-size: .85rem; padding: 0 .9rem; }
+.pg-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.pg-stat { display: flex; flex-direction: column; padding: .85rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; }
+.pg-stat:first-child { grid-column: span 2; }
+.pg-stat-title { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.pg-stat-big { font-size: 1.6rem; font-weight: 800; color: var(--green); line-height: 1.25; }
+.pg-stat-small { font-size: .82rem; color: var(--muted); }
+.pg-row { margin-bottom: .75rem; }
+.pg-row-top { display: flex; justify-content: space-between; margin-bottom: .25rem; }
+.pg-row .pm-bar { margin: 0 0 .2rem; }
+.pg-row-note { font-size: .78rem; color: var(--muted); }
+.pg-recent { list-style: none; margin: 0; padding: 0; }
+.pg-recent li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .65rem 0; border-top: 1px solid var(--line); }
+.pg-r-main { display: flex; flex-direction: column; }
+.pg-r-date { font-size: .8rem; color: var(--muted); }
+.pg-r-score { font-weight: 800; color: var(--green); white-space: nowrap; }
