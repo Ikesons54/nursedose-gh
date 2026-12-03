@@ -53,6 +53,7 @@
 
   function questionText(q) { return NS_kinds().text(q); }
   function NS_kinds() { return window.NurseDose.qkinds; }
+  function NS_results() { return window.NurseDose.results; }
 
   /* ---------- setup ---------- */
   function renderSetup() {
@@ -191,6 +192,11 @@
   /* ---------- results ---------- */
   function renderResults() {
     session.finished = true;
+    if (NS_results() && !session.saved) {
+      session.saved = true;
+      NS_results().add({ kind: 'practice', category: session.category, total: session.items.length, correct: session.score });
+      if (window.NurseDose.cloud) window.NurseDose.cloud.syncSoon();
+    }
     showPanel('results');
     resultsEl.textContent = '';
     var total = session.items.length;
