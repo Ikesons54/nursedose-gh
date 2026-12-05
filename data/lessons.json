@@ -104,7 +104,17 @@
           ]
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "set": {
+        "conversion": true,
+        "categories": [
+          "tablets",
+          "syrups",
+          "injections",
+          "mgml",
+          "iv"
+        ]
+      }
     },
     {
       "id": "l2",
@@ -239,7 +249,14 @@
           ]
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "set": {
+        "categories": [
+          "tablets",
+          "syrups",
+          "injections"
+        ]
+      }
     },
     {
       "id": "l3",
@@ -347,7 +364,13 @@
           ]
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "set": {
+        "kinds": [
+          "unit",
+          "time"
+        ]
+      }
     },
     {
       "id": "l4",
@@ -459,7 +482,16 @@
           ]
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "set": {
+        "categories": [
+          "iv"
+        ],
+        "modes": [
+          "rate",
+          "time"
+        ]
+      }
     },
     {
       "id": "l5",
@@ -565,7 +597,15 @@
           ]
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "set": {
+        "categories": [
+          "iv"
+        ],
+        "modes": [
+          "drops"
+        ]
+      }
     },
     {
       "id": "l6",
@@ -693,7 +733,12 @@
           ]
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "set": {
+        "categories": [
+          "mgml"
+        ]
+      }
     },
     {
       "id": "l7",
@@ -823,7 +868,12 @@
           ]
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "set": {
+        "categories": [
+          "weight"
+        ]
+      }
     },
     {
       "id": "l8",
@@ -921,878 +971,8 @@
           ]
         }
       ],
-      "status": "draft"
-    }
-  ]
-}        },
-        {
-          "type": "example",
-          "title": "Example 1",
-          "question": "Change 0.25 g to mg.",
-          "steps": [
-            "mg is smaller than g, so multiply by 1000",
-            "0.25 × 1000 = 250"
-          ],
-          "answer": "250 mg",
-          "checks": [
-            {
-              "expr": "0.25*1000",
-              "result": 250
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 2",
-          "question": "Change 500 mcg to mg.",
-          "steps": [
-            "mg is bigger than mcg, so divide by 1000",
-            "500 ÷ 1000 = 0.5"
-          ],
-          "answer": "0.5 mg",
-          "checks": [
-            {
-              "expr": "500/1000",
-              "result": 0.5
-            }
-          ]
-        },
-        {
-          "type": "mistakes",
-          "title": "Common mistakes",
-          "items": [
-            "Moving the decimal point the wrong way. Ask yourself: should the number get bigger or smaller?",
-            "Mixing up mg and mcg. mcg is 1000 times smaller than mg.",
-            "Forgetting to write the unit with the answer."
-          ]
-        },
-        {
-          "type": "check",
-          "title": "Check yourself",
-          "items": [
-            {
-              "text": "Change 2.5 g to mg.",
-              "unit": "mg",
-              "expected": 2500,
-              "expr": "2.5*1000",
-              "hint": "g to mg: multiply by 1000."
-            },
-            {
-              "text": "Change 750 mcg to mg.",
-              "unit": "mg",
-              "expected": 0.75,
-              "expr": "750/1000",
-              "hint": "mcg to mg: divide by 1000."
-            },
-            {
-              "text": "Change 1.5 L to ml.",
-              "unit": "ml",
-              "expected": 1500,
-              "expr": "1.5*1000",
-              "hint": "L to ml: multiply by 1000."
-            }
-          ]
-        }
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "l2",
-      "title": "The dose formula",
-      "minutes": 5,
-      "summary": "Work out ml or tablets from the order and the stock.",
-      "try": {
-        "label": "Open the calculator",
-        "route": "calculator"
-      },
-      "practise": {
-        "label": "Practise syrups and injections",
-        "route": "practice-mode",
-        "category": "syrups"
-      },
-      "pages": [
-        {
-          "type": "idea",
-          "title": "What the words mean",
-          "text": "Ordered is what the doctor wants. Stock is what the label says. Volume is the amount of liquid the stock is in.",
-          "formula": "Ordered ÷ Stock × Volume",
-          "points": [
-            "For tablets there is no volume: Ordered ÷ Stock",
-            "Make the units match before you divide"
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example: liquid",
-          "question": "Ordered 500 mg. Stock 1000 mg in 2 ml.",
-          "steps": [
-            "500 ÷ 1000 = 0.5",
-            "0.5 × 2 = 1"
-          ],
-          "answer": "1 ml",
-          "checks": [
-            {
-              "expr": "500/1000*2",
-              "result": 1
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example: tablets",
-          "question": "Ordered 1000 mg. Stock 500 mg tablets.",
-          "steps": [
-            "1000 ÷ 500 = 2"
-          ],
-          "answer": "2 tablets",
-          "checks": [
-            {
-              "expr": "1000/500",
-              "result": 2
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example: units differ",
-          "question": "Ordered 0.5 g. Stock 250 mg in 5 ml.",
-          "steps": [
-            "Change 0.5 g to mg: 0.5 × 1000 = 500 mg",
-            "500 ÷ 250 = 2",
-            "2 × 5 = 10"
-          ],
-          "answer": "10 ml",
-          "checks": [
-            {
-              "expr": "0.5*1000",
-              "result": 500
-            },
-            {
-              "expr": "500/250*5",
-              "result": 10
-            }
-          ]
-        },
-        {
-          "type": "mistakes",
-          "title": "Common mistakes",
-          "items": [
-            "Not making the units match first.",
-            "Dividing the wrong way round. Ordered goes on top.",
-            "Forgetting to multiply by the volume."
-          ]
-        },
-        {
-          "type": "check",
-          "title": "Check yourself",
-          "items": [
-            {
-              "text": "Ordered 250 mg. Stock 125 mg in 5 ml. How many ml?",
-              "unit": "ml",
-              "expected": 10,
-              "expr": "250/125*5",
-              "hint": "Ordered ÷ Stock × Volume: 250 ÷ 125 × 5."
-            },
-            {
-              "text": "Ordered 0.5 g. Stock 250 mg tablets. How many tablets?",
-              "unit": "tablets",
-              "expected": 2,
-              "expr": "500/250",
-              "hint": "Change 0.5 g to 500 mg first, then divide."
-            },
-            {
-              "text": "Ordered 15 mg. Stock 5 mg in 1 ml. How many ml?",
-              "unit": "ml",
-              "expected": 3,
-              "expr": "15/5*1",
-              "hint": "Ordered ÷ Stock × Volume: 15 ÷ 5 × 1."
-            }
-          ]
-        }
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "l3",
-      "title": "Hours and minutes",
-      "minutes": 4,
-      "summary": "Stop mixing up decimal hours and minutes.",
-      "try": {
-        "label": "Open the hours and minutes converter",
-        "route": "convert"
-      },
-      "practise": {
-        "label": "Practise IV and time",
-        "route": "practice-mode",
-        "category": "iv"
-      },
-      "pages": [
-        {
-          "type": "idea",
-          "title": "Decimal hours are not minutes",
-          "text": "In 6.75 hours, the .75 is part of an hour. It is not 75 minutes. One hour has 60 minutes.",
-          "formula": "Minutes = decimal part × 60",
-          "points": [
-            "0.5 hour = 30 minutes",
-            "0.25 hour = 15 minutes",
-            "0.75 hour = 45 minutes"
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 1",
-          "question": "Change 6.75 hours to hours and minutes.",
-          "steps": [
-            "The whole hours are 6",
-            "0.75 × 60 = 45 minutes"
-          ],
-          "answer": "6 hours 45 minutes",
-          "checks": [
-            {
-              "expr": "0.75*60",
-              "result": 45
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 2",
-          "question": "Change 2 hours 20 minutes to hours as a decimal.",
-          "steps": [
-            "20 ÷ 60 = 0.33",
-            "2 + 0.33 = 2.33"
-          ],
-          "answer": "2.33 hours",
-          "checks": [
-            {
-              "expr": "20/60",
-              "result": 0.33
-            },
-            {
-              "expr": "2+20/60",
-              "result": 2.33
-            }
-          ]
-        },
-        {
-          "type": "mistakes",
-          "title": "Common mistakes",
-          "items": [
-            "Writing 2 hours 20 minutes as 2.20 hours. It is 2.33 hours.",
-            "Writing 4 hours 30 minutes as 4.3. It is 4.5 hours (30 ÷ 60).",
-            "Using 100 minutes in an hour. There are 60."
-          ]
-        },
-        {
-          "type": "check",
-          "title": "Check yourself",
-          "items": [
-            {
-              "text": "Change 3.5 hours to minutes.",
-              "unit": "minutes",
-              "expected": 210,
-              "expr": "3.5*60",
-              "hint": "Multiply the hours by 60."
-            },
-            {
-              "text": "Change 45 minutes to hours as a decimal.",
-              "unit": "hours",
-              "expected": 0.75,
-              "expr": "45/60",
-              "hint": "Divide the minutes by 60."
-            },
-            {
-              "text": "Change 1 hour 30 minutes to hours as a decimal.",
-              "unit": "hours",
-              "expected": 1.5,
-              "expr": "1+30/60",
-              "hint": "30 minutes = 30 ÷ 60 = 0.5 hour."
-            },
-            {
-              "text": "Change 0.4 hour to minutes.",
-              "unit": "minutes",
-              "expected": 24,
-              "expr": "0.4*60",
-              "hint": "0.4 hour is not 40 minutes. Multiply by 60."
-            }
-          ]
-        }
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "l4",
-      "title": "IV flow rate and infusion time",
-      "minutes": 5,
-      "summary": "Work out ml per hour, how long a bag takes, and when it finishes.",
-      "try": {
-        "label": "Open IV fluids",
-        "route": "iv"
-      },
-      "practise": {
-        "label": "Practise IV and time",
-        "route": "practice-mode",
-        "category": "iv"
-      },
-      "pages": [
-        {
-          "type": "idea",
-          "title": "Flow rate and time",
-          "text": "Fluid runs at a rate. Rate, volume and time are linked.",
-          "formula": "Rate (ml/hr) = Volume ÷ Time (hours)",
-          "points": [
-            "Time (hours) = Volume ÷ Rate",
-            "Time must be in hours for these two formulas"
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example: flow rate",
-          "question": "1000 ml must run over 8 hours.",
-          "steps": [
-            "1000 ÷ 8 = 125"
-          ],
-          "answer": "125 ml/hr",
-          "checks": [
-            {
-              "expr": "1000/8",
-              "result": 125
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example: how long",
-          "question": "500 ml is running at 125 ml/hr. How long will it take?",
-          "steps": [
-            "500 ÷ 125 = 4"
-          ],
-          "answer": "4 hours",
-          "checks": [
-            {
-              "expr": "500/125",
-              "result": 4
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example: finish time",
-          "question": "A bag starts at 08:00 and runs for 6 hours 40 minutes. When does it finish?",
-          "steps": [
-            "08:00 + 6 hours = 14:00",
-            "14:00 + 40 minutes = 14:40",
-            "Use the 24-hour clock. After 24:00 it is the next day."
-          ],
-          "answer": "14:40",
-          "checks": [
-            {
-              "expr": "8+6",
-              "result": 14
-            }
-          ]
-        },
-        {
-          "type": "mistakes",
-          "title": "Common mistakes",
-          "items": [
-            "Using 4.3 hours for 4 hours 30 minutes. Use 4.5.",
-            "Mixing up the two formulas. Volume is always on top.",
-            "Forgetting that the clock changes day after 24:00."
-          ]
-        },
-        {
-          "type": "check",
-          "title": "Check yourself",
-          "items": [
-            {
-              "text": "750 ml must run over 6 hours. What flow rate in ml/hr?",
-              "unit": "ml/hr",
-              "expected": 125,
-              "expr": "750/6",
-              "hint": "Volume ÷ time in hours."
-            },
-            {
-              "text": "1000 ml is running at 200 ml/hr. How many hours will it take?",
-              "unit": "hours",
-              "expected": 5,
-              "expr": "1000/200",
-              "hint": "Volume ÷ rate."
-            },
-            {
-              "text": "500 ml must run over 4 hours 30 minutes. What flow rate in ml/hr? Round to 1 decimal place.",
-              "unit": "ml/hr",
-              "expected": 111.1,
-              "expr": "500/4.5",
-              "hint": "4 hours 30 minutes = 4.5 hours. Then 500 ÷ 4.5.",
-              "tol": 0.06
-            }
-          ]
-        }
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "l5",
-      "title": "Drops per minute",
-      "minutes": 5,
-      "summary": "Count drops when there is no pump.",
-      "try": {
-        "label": "Open IV fluids",
-        "route": "iv"
-      },
-      "practise": {
-        "label": "Practise IV and time",
-        "route": "practice-mode",
-        "category": "iv"
-      },
-      "pages": [
-        {
-          "type": "idea",
-          "title": "Drop factor",
-          "text": "With no pump, you count drops. The drop factor says how many drops make 1 ml. It is printed on the giving set packet.",
-          "formula": "Drops per minute = Volume × Drop factor ÷ Time (minutes)",
-          "points": [
-            "Common drop factors are 10, 15, 20 and 60 drops per ml. Always read your packet.",
-            "This time the time must be in minutes"
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 1",
-          "question": "1000 ml over 10 hours. Drop factor 15 drops per ml.",
-          "steps": [
-            "10 hours × 60 = 600 minutes",
-            "1000 × 15 ÷ 600 = 25"
-          ],
-          "answer": "25 drops per minute",
-          "checks": [
-            {
-              "expr": "10*60",
-              "result": 600
-            },
-            {
-              "expr": "1000*15/600",
-              "result": 25
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 2",
-          "question": "1000 ml over 8 hours. Drop factor 20 drops per ml.",
-          "steps": [
-            "8 hours × 60 = 480 minutes",
-            "1000 × 20 ÷ 480 = 41.67",
-            "Round to the nearest whole drop: 42"
-          ],
-          "answer": "42 drops per minute",
-          "checks": [
-            {
-              "expr": "8*60",
-              "result": 480
-            },
-            {
-              "expr": "1000*20/480",
-              "result": 41.67
-            }
-          ]
-        },
-        {
-          "type": "mistakes",
-          "title": "Common mistakes",
-          "items": [
-            "Forgetting to change hours to minutes. 10 hours is 600 minutes.",
-            "Not rounding to a whole drop.",
-            "Using the wrong drop factor. Read the giving set packet."
-          ]
-        },
-        {
-          "type": "check",
-          "title": "Check yourself",
-          "items": [
-            {
-              "text": "100 ml over 30 minutes. Drop factor 15. How many drops per minute?",
-              "unit": "drops per minute",
-              "expected": 50,
-              "expr": "100*15/30",
-              "hint": "Volume × drop factor ÷ minutes."
-            },
-            {
-              "text": "500 ml over 5 hours. Drop factor 20. How many drops per minute? Round to the nearest whole drop.",
-              "unit": "drops per minute",
-              "expected": 33,
-              "expr": "500*20/300",
-              "hint": "5 hours = 300 minutes. 500 × 20 ÷ 300 = 33.33, so round to 33.",
-              "tol": 0.4
-            },
-            {
-              "text": "250 ml over 2 hours. Drop factor 60. How many drops per minute?",
-              "unit": "drops per minute",
-              "expected": 125,
-              "expr": "250*60/120",
-              "hint": "2 hours = 120 minutes."
-            }
-          ]
-        }
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "l6",
-      "title": "mg and ml: the strength is the bridge",
-      "minutes": 6,
-      "summary": "Change mg to ml and ml to mg, including percentages.",
-      "try": {
-        "label": "Open the mg and ml converter",
-        "route": "convert"
-      },
-      "practise": {
-        "label": "Practise mg and ml",
-        "route": "practice-mode",
-        "category": "mgml"
-      },
-      "pages": [
-        {
-          "type": "idea",
-          "title": "mg and ml are different",
-          "text": "mg measures weight. ml measures volume. You cannot change mg to ml without the strength of the medicine.",
-          "formula": "Strength = mg in each 1 ml",
-          "points": [
-            "250 mg in 5 ml is 250 ÷ 5 = 50 mg per ml"
-          ]
-        },
-        {
-          "type": "idea",
-          "title": "The formulas",
-          "text": "To find ml, divide the dose by the strength in mg per ml.",
-          "formula": "ml = Dose (mg) ÷ Strength (mg per ml)",
-          "points": [
-            "To find mg: Amount (mg) = ml × strength (mg per ml)"
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example: mg to ml",
-          "question": "Order 150 mg. Stock 250 mg in 5 ml.",
-          "steps": [
-            "Strength in 1 ml: 250 ÷ 5 = 50 mg per ml",
-            "150 ÷ 50 = 3"
-          ],
-          "answer": "3 ml",
-          "checks": [
-            {
-              "expr": "250/5",
-              "result": 50
-            },
-            {
-              "expr": "150/50",
-              "result": 3
-            }
-          ]
-        },
-        {
-          "type": "idea",
-          "title": "Percentages",
-          "text": "Per cent means grams in 100 ml. 2% is 2 g in 100 ml, which is 2000 mg in 100 ml, which is 20 mg per ml.",
-          "formula": "mg per ml = percentage × 10",
-          "points": [
-            "1% = 10 mg per ml"
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example: percentage",
-          "question": "Order 100 mg of a 2% solution.",
-          "steps": [
-            "2% = 20 mg per ml",
-            "100 ÷ 20 = 5"
-          ],
-          "answer": "5 ml",
-          "checks": [
-            {
-              "expr": "2*10",
-              "result": 20
-            },
-            {
-              "expr": "100/20",
-              "result": 5
-            }
-          ]
-        },
-        {
-          "type": "mistakes",
-          "title": "Common mistakes",
-          "items": [
-            "Multiplying by the strength when you should divide.",
-            "Reading 2% as 2 mg per ml.",
-            "Forgetting to change g or mcg to mg first."
-          ]
-        },
-        {
-          "type": "check",
-          "title": "Check yourself",
-          "items": [
-            {
-              "text": "Order 75 mg. Strength 25 mg per ml. How many ml?",
-              "unit": "ml",
-              "expected": 3,
-              "expr": "75/25",
-              "hint": "ml = dose ÷ strength."
-            },
-            {
-              "text": "How many mg are in 4 ml of a solution with 25 mg per ml?",
-              "unit": "mg",
-              "expected": 100,
-              "expr": "4*25",
-              "hint": "mg = ml × strength."
-            },
-            {
-              "text": "A solution is 5%. How many mg are in each ml?",
-              "unit": "mg per ml",
-              "expected": 50,
-              "expr": "5*10",
-              "hint": "Percentage × 10."
-            },
-            {
-              "text": "Order 0.5 g. Strength 250 mg in 5 ml. How many ml?",
-              "unit": "ml",
-              "expected": 10,
-              "expr": "500/250*5",
-              "hint": "Change 0.5 g to 500 mg first."
-            }
-          ]
-        }
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "l7",
-      "title": "Weight-based doses",
-      "minutes": 6,
-      "summary": "Use the patient's weight to work out the dose.",
-      "try": {
-        "label": "Open the weight-based dose",
-        "route": "weight"
-      },
-      "practise": {
-        "label": "Practise weight-based doses",
-        "route": "practice-mode",
-        "category": "weight"
-      },
-      "pages": [
-        {
-          "type": "idea",
-          "title": "Orders per kg",
-          "text": "Some doses depend on how much the patient weighs. The order says how many mg for each kg.",
-          "formula": "Dose = Dose per kg × Weight (kg)",
-          "points": [
-            "The weight must be in kg."
-          ]
-        },
-        {
-          "type": "idea",
-          "title": "Weight in kg",
-          "text": "Change the weight to kg first.",
-          "formula": "lb ÷ 2.2 = kg  ·  g ÷ 1000 = kg",
-          "points": [
-            "44 lb ÷ 2.2 = 20 kg",
-            "3500 g ÷ 1000 = 3.5 kg"
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 1",
-          "question": "A child weighs 20 kg. The order is 15 mg per kg for each dose.",
-          "steps": [
-            "15 × 20 = 300"
-          ],
-          "answer": "300 mg",
-          "checks": [
-            {
-              "expr": "15*20",
-              "result": 300
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 2",
-          "question": "A child weighs 44 lb. The order is 40 mg per kg per day, in 2 doses.",
-          "steps": [
-            "44 ÷ 2.2 = 20 kg",
-            "40 × 20 = 800 mg per day",
-            "800 ÷ 2 = 400 mg in each dose"
-          ],
-          "answer": "400 mg each dose",
-          "checks": [
-            {
-              "expr": "44/2.2",
-              "result": 20
-            },
-            {
-              "expr": "40*20",
-              "result": 800
-            },
-            {
-              "expr": "800/2",
-              "result": 400
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 3",
-          "question": "The dose is 90 mg. The stock is 200 mg in 5 ml. How many ml?",
-          "steps": [
-            "90 ÷ 200 = 0.45",
-            "0.45 × 5 = 2.25"
-          ],
-          "answer": "2.25 ml",
-          "checks": [
-            {
-              "expr": "90/200*5",
-              "result": 2.25
-            }
-          ]
-        },
-        {
-          "type": "mistakes",
-          "title": "Common mistakes",
-          "items": [
-            "Using pounds as if they were kg.",
-            "Forgetting to share a daily dose between the doses.",
-            "Stopping at mg when the question asks for ml or tablets.",
-            "Not comparing with the maximum dose in your drug reference. This app does not know it."
-          ]
-        },
-        {
-          "type": "check",
-          "title": "Check yourself",
-          "items": [
-            {
-              "text": "A child weighs 18 kg. The order is 5 mg per kg for each dose. How many mg?",
-              "unit": "mg",
-              "expected": 90,
-              "expr": "5*18",
-              "hint": "5 × 18."
-            },
-            {
-              "text": "A baby weighs 3000 g. The order is 10 mg per kg for each dose. How many mg?",
-              "unit": "mg",
-              "expected": 30,
-              "expr": "10*3",
-              "hint": "3000 g = 3 kg. Then 10 × 3."
-            },
-            {
-              "text": "A child weighs 22 lb. The order is 30 mg per kg per day, in 2 doses. How many mg in each dose?",
-              "unit": "mg",
-              "expected": 150,
-              "expr": "30*10/2",
-              "hint": "22 lb ÷ 2.2 = 10 kg. 30 × 10 = 300 mg a day. 300 ÷ 2 = 150."
-            }
-          ]
-        }
-      ],
-      "status": "draft"
-    },
-    {
-      "id": "l8",
-      "title": "Does the answer make sense?",
-      "minutes": 3,
-      "summary": "Build the habit of checking every answer.",
-      "try": {
-        "label": "Open the calculator",
-        "route": "calculator"
-      },
-      "practise": {
-        "label": "Try an exam",
-        "route": "exam"
-      },
-      "pages": [
-        {
-          "type": "idea",
-          "title": "Always stop and ask",
-          "text": "A calculation can be done right and still give an answer that is not safe. Always ask whether the answer makes sense.",
-          "points": [
-            "Compare with the stock: if the order is less than the stock, you give less than one tablet or less than the full volume",
-            "Work backwards: does your answer times the strength give the order?",
-            "Look for decimal point slips: an answer 10 times too big or too small",
-            "Write the unit with the answer"
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 1",
-          "question": "Ordered 50 mg. Stock 100 mg tablets.",
-          "steps": [
-            "50 ÷ 100 = 0.5 tablet",
-            "The order is less than the stock, so less than 1 tablet makes sense"
-          ],
-          "answer": "0.5 tablet",
-          "checks": [
-            {
-              "expr": "50/100",
-              "result": 0.5
-            }
-          ]
-        },
-        {
-          "type": "example",
-          "title": "Example 2",
-          "question": "Ordered 400 mg. Stock 500 mg in 10 ml.",
-          "steps": [
-            "400 ÷ 500 × 10 = 8 ml",
-            "Check backwards: 8 ml × 50 mg per ml = 400 mg"
-          ],
-          "answer": "8 ml",
-          "checks": [
-            {
-              "expr": "400/500*10",
-              "result": 8
-            },
-            {
-              "expr": "8*50",
-              "result": 400
-            }
-          ]
-        },
-        {
-          "type": "mistakes",
-          "title": "Common mistakes",
-          "items": [
-            "Trusting a number without checking it.",
-            "Rounding too early.",
-            "Skipping the unit."
-          ]
-        },
-        {
-          "type": "idea",
-          "title": "Safety habits",
-          "text": "This app is a learning aid. In practice, always follow the prescriber's order and your hospital's protocol. If a result looks unusual, stop and ask a senior colleague or your tutor."
-        },
-        {
-          "type": "check",
-          "title": "Check yourself",
-          "items": [
-            {
-              "text": "Ordered 25 mg. Stock 50 mg tablets. How many tablets?",
-              "unit": "tablets",
-              "expected": 0.5,
-              "expr": "25/50",
-              "hint": "25 ÷ 50."
-            },
-            {
-              "text": "Ordered 2 g. Stock 500 mg tablets. How many tablets?",
-              "unit": "tablets",
-              "expected": 4,
-              "expr": "2000/500",
-              "hint": "2 g = 2000 mg first."
-            }
-          ]
-        }
-      ],
-      "status": "draft"
+      "status": "draft",
+      "set": {}
     }
   ]
 }
