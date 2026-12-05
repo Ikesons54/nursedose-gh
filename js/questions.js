@@ -30,7 +30,9 @@
     var d = el('details', 'q');
     var sum = el('summary');
     sum.appendChild(el('span', 'q-drug', q.drug));
-    if (q.orderedUnit !== q.stockUnit) sum.appendChild(el('span', 'q-tag', 'Unit conversion'));
+    var drills = window.NurseDose.drills;
+    if (drills) { var lv = drills.levelOf(q); sum.appendChild(el('span', 'lv-tag lv-' + lv, drills.LEVEL_NAMES[lv])); }
+    if (q.orderedUnit && q.orderedUnit !== q.stockUnit) sum.appendChild(el('span', 'q-tag', 'Unit conversion'));
     d.appendChild(sum);
 
     d.appendChild(el('p', 'q-text', questionText(q)));
