@@ -1,5 +1,5 @@
 # NurseDose GH: to-do list
-Updated 5 December 2026. App build 0.19. Detail and status live in `docs/PRD.md`.
+Updated 5 December 2026. App build 0.20. Detail and status live in `docs/PRD.md`.
 
 ## Done
 - Core: dose calculator (tablets, liquids, injections), step-by-step tutor with "why" and a backwards check, formula library (20), offline mode, install help
@@ -7,16 +7,17 @@ Updated 5 December 2026. App build 0.19. Detail and status live in `docs/PRD.md`
 - Learn: 8 lessons, ratio and proportion shown beside the formula
 - Practice: 54 draft questions, Practice mode with hints, Exam mode with weak areas, My progress
 - Practice 0.19: Easy / Intermediate / Difficult levels on every question, fresh-number questions, "Practise this lesson" (5 questions after each lesson), Mastery mode, timed challenges per topic with best scores
+- 0.20: "Another way: ratio and proportion" step in every calculator answer (dose, IV rate, drops, time, weight, mg and ml); Saved items (star lessons, formulas, questions); My mistakes list (from Practice and Exam, leaves when mastered); mastered count per topic
 - Fix 0.19: page no longer shows two calculators if index.html was pasted twice; menu closes when you change screen
 - Platform: opening animation, mascot, onboarding, Student and Professional modes, Sources screen, accounts and backup on Supabase (schema applied and security-tested)
 - Navigation: bottom tabs, chips under the header, Me settings screen, Browse side menu
 - Tutor and pharmacist review round 1 received
 
 ## Next up (nothing blocking)
-1. Ratio and proportion step in the IV, weight-based and converter answers
-2. Saved items (star on lessons, formulas and questions)
-3. Saved mistake history (review what you got wrong), and mastered topics in My progress
-4. Levels and fresh numbers in Exam mode
+1. Levels and fresh numbers in Exam mode
+2. Study streaks and a simple exam readiness score in My progress
+3. Back up saved items and mistakes to the account (they stay on the phone for now)
+4. Saved formulas and Saved screen for Professional mode
 
 ## Needs Ghana input (waiting for tutors, pharmacist and materials)
 - Tutor to check the automatic levels (what counts as easy, intermediate, difficult); a level can be set by hand per question
