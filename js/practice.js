@@ -277,6 +277,7 @@
       check.disabled = true;
       if (res.status === 'correct') session.score++;
       session.results.push({ q: q, typed: input.value.trim(), status: res.status });
+      if (res.status !== 'correct' && NS.saved) NS.saved.addMistake(q, questionText(q), input.value.trim(), kinds().solve(q).answerText);
       if (session.style === 'timed') { timedFeedback(fbBox, q, res); return; }
       showFeedback(fbBox, q, res);
     });
@@ -303,10 +304,13 @@
     ui.renderResult(holder, solution);
     det.appendChild(holder);
     box.appendChild(det);
+    if (NS.star) box.appendChild(NS.star('questions', { id: q.id, title: q.drug, data: q.generated ? q : null }));
 
     var last;
     if (session.style === 'mastery') {
+      var before = session.m.done.length;
       drills.masteryAnswer(session.m, right);
+      if (session.m.done.length > before && NS.saved) NS.saved.markMastered(q, questionText(q));
       last = drills.masteryFinished(session.m);
     } else {
       last = session.i === session.items.length - 1;
