@@ -192,6 +192,7 @@
     var title = el('h2', 'ls-title', current.title);
     title.tabIndex = -1;
     readerEl.appendChild(title);
+    if (NS.star) readerEl.appendChild(NS.star('lessons', { id: current.id, title: current.title }));
 
     var top = el('div', 'pm-top');
     top.appendChild(el('span', 'pm-count', 'Page ' + (pageIdx + 1) + ' of ' + total));
