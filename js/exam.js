@@ -320,6 +320,9 @@
       allowedMs: exam.endAt - exam.startedAt
     };
     saveScore(lastResults);
+    if (NS.saved) results.forEach(function (x) {
+      if (x.status !== 'correct') NS.saved.addMistake(x.q, NS.qkinds.text(x.q), x.typed, NS.qkinds.solve(x.q).answerText);
+    });
     exam = null;
     renderResults();
   }
