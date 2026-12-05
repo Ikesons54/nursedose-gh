@@ -391,7 +391,7 @@
     var missed = r.results.filter(function (x) { return x.status !== 'correct'; });
     var actions = el('div', 'pm-actions');
     if (missed.length && NS.practice && NS.practice.startWith) {
-      actions.appendChild(button('Practise the ones I missed', 'primary', function () {
+      actions.appendChild(button('Master the ones I missed', 'primary', function () {
         if (NS.nav) NS.nav.go('practice-mode');
         NS.practice.startWith(missed.map(function (x) { return x.q; }), r.category);
       }));
