@@ -1,55 +1,53 @@
-# NurseDose GH - 8-day MVP roadmap
+# NurseDose GH: to-do list
+Updated 4 December 2026. App build 0.18. Detail and status live in `docs/PRD.md`.
 
-- [x] Day 1: Repo, starter page, GitHub Pages live
-- [x] Day 2: Calculator logic (`js/units.js`, `js/calculator.js`) with tests
-- [x] Day 3: Calculator screen (inputs and result)
-- [x] Day 4: Tutor steps shown clearly in simple English
-- [x] Day 5: Question JSON (tablets, syrups, injections) and question list screen
-- [x] Day 6: Side menu, screens, PWA (service worker), offline test
-- [x] Day 7: Polish, learning-only notes, install button, older-phone fallbacks, mobile tests
-- [ ] Day 8: Tutor review of all questions, low-end Android test, share with pilot students
+## Done
+- Core: dose calculator (tablets, liquids, injections), step-by-step tutor with "why" and a backwards check, formula library (20), offline mode, install help
+- Tools: IV fluids (ml/hr, drops per minute with any drop factor, time and finish time), weight-based dose, unit converters (mg and ml, units, hours and minutes)
+- Learn: 8 lessons, ratio and proportion shown beside the formula
+- Practice: 54 draft questions, Practice mode with hints, Exam mode with weak areas, My progress
+- Platform: opening animation, mascot, onboarding, Student and Professional modes, Sources screen, accounts and backup on Supabase (schema applied and security-tested)
+- Navigation: bottom tabs, chips under the header, Me settings screen, Browse side menu
+- Tutor and pharmacist review round 1 received
 
-## Release 2.0 (from the PRD)
-- [x] Practice mode: random questions, type your answer, instant feedback and steps
-- [x] Formula library (searchable)
-- [x] IV fluids calculator (ml/hr, drops per minute, time). IV practice questions still to do
-- [ ] Weight-based doses (mg/kg)
-- [x] Exam mode (timed, auto-graded, score summary, weak areas)
-- [ ] Free / Premium split (needs accounts)
+## Next up (nothing blocking)
+1. Question levels: easy, intermediate, difficult
+2. Randomized question templates (new numbers every attempt; answers and hints worked out by the calculators)
+3. "Practise this lesson" set after each lesson, at the chosen level
+4. Mastery mode: a missed question comes back until answered correctly twice
+5. Timed challenges per topic
+6. Ratio and proportion step in the IV, weight-based and converter answers
+7. Saved items (star on lessons, formulas and questions)
+8. Saved mistake history (review what you got wrong)
 
-## Platform (added Nov 2026)
-- [x] Opening animation, mascot (Dosi, original design), first-time onboarding
-- [x] Mode choice: Student / Professional (self-declared), menu follows the mode
-- [x] Sources screen (Ghana STG 7th ed. 2017, EML 2017, FDA registry and recalls)
-- [x] Accounts on Supabase (sign-up, sign-in, reset, backup of scores)
-- [ ] Dashboard setup: Site URL, email confirmation, custom email (SMTP)
-- [ ] Verified professional access screen (needs licence checks)
-- [ ] Reviewed, source-cited professional content (starts small)
-- [ ] Pharmacy mode (registered-product and recall lookup)
+## Needs Ghana input (waiting for tutors, pharmacist and materials)
+- Confirm the main wording: Ordered / Stock / Volume or Desired / Have / Quantity
+- Ideal body weight and adjusted body weight helpers (formula to confirm), and the estimated-weight method for children and adults
+- Tutor review: change Draft to approved (30 dose questions, 24 topic questions, 20 formulas, 8 lessons)
+- Match question style, level and lesson order to Ghana class tests and the syllabus
+- Common drop factors and the drugs and strengths used on the wards
+- Midwifery calculators (for example expected delivery date), only if tutors want them
+- Short reference cards from the Ghana STG and Essential Medicines List, after clinician review and a check of the reuse rules
+- A "Formula, notes and source" panel on each calculator, once real Ghana sources are chosen
 
-## Student feedback round 1 (Nov 2026)
-- [x] Infusion time: finish time from a start time, hours and minutes converter
-- [x] mg to ml converter (label strength and percentage), units converter
-- [x] Weight-based dose (kg, lb, g; per dose or per day; ml or tablets; typed maximum)
-- [x] 24 practice and exam questions drafted for these topics (Draft, tutor review pending)
+## You do (Supabase dashboard, see `docs/supabase/README.md`)
+- Set the Site URL and Redirect URL to the live app address
+- Decide on email confirmation, and add a custom email (SMTP) provider
+- Move to a paid plan before a public launch
 
-## Product roadmap (from the v3 product definition)
-- [x] Calculation lessons (8 drafted, tutor review pending)
-- [x] My progress (scores over time, saved and backed up)
-- [ ] Core MVP gaps: bookmarks, saved mistake history
-- [ ] V1.5 Learning improvements
-- [x] V2 Timed exams (built early); [ ] readiness score, streaks, mock papers
-- [ ] V3 Intelligent learning (IV and weight-based built early; AI tutor not started)
-- [ ] V4 Wider nursing education, [ ] V5 Tutor and school platform, [ ] V6+ Ecosystem
+## Later
+- Sign-up profile (profession, school or workplace, level) to personalise the home
+- Professional verification screen (council registration, approved by hand)
+- Delete-my-account button (needs a small server function)
+- Privacy notice and data-protection advice for Ghana
+- Premium plan and payments
+- Pilot with a few real students, then measure
+- V3 and beyond: AI tutor, more nursing subjects, tutor and school tools, community
 
-## Review round 1 (Dec 2026): tutor and pharmacist
-- [ ] Custom drop factor ("Other") on the IV screen
-- [ ] "Ratio and proportion" view in every step-by-step answer and in the lessons
-- [ ] Question levels: easy, intermediate, difficult
-- [ ] Randomized question templates (new numbers every attempt)
-- [ ] "Practise this lesson" sets after each lesson
-- [ ] Timed challenges per topic
-- [ ] Mastery mode: repeat wrong answers until correct twice
-- [ ] Notation setting: Ordered / Stock / Volume or Desired / Have / Quantity (needs Ghana input)
-- [ ] Ideal body weight and adjusted body weight helpers; weight-based lesson on why and when (needs Ghana input)
-- [ ] Estimated weight helper (needs Ghana input)
+## Removed (decided not needed)
+- A separate notation setting: replaced by showing both names everywhere
+- A calculators hub page: replaced by the Calculate tab with chips
+- Top toolbar icons and a profile pop-up: replaced by bottom tabs and the Me screen
+- Home-screen shortcut cards: they repeated the tabs
+- Drug interaction checker and pill identifier: they need large licensed datasets and carry real patient risk
+- Copying any Medscape content: it is commercial, and based on US FDA approvals
