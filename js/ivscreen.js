@@ -23,6 +23,7 @@
     var m = mode();
     timeRow.hidden = m === 'time';
     dropRow.hidden = m !== 'drops';
+    document.getElementById('iv-drop-custom-row').hidden = m !== 'drops' || document.getElementById('iv-drop').value !== 'other';
     rateRow.hidden = m !== 'time';
     startRow.hidden = m !== 'time';
     hintEl.textContent = HINTS[m];
@@ -35,6 +36,30 @@
     e.preventDefault();
     var r = iv.calculateIV({
       mode: mode(),
+      volume: num('iv-volume'),
+      hours: num('iv-hours'),
+      minutes: num('iv-minutes'),
+      rate: num('iv-rate'),
+      dropFactor: document.getElementById('iv-drop').value === 'other' ? num('iv-drop-custom') : num('iv-drop'),
+      start: document.getElementById('iv-start').value
+    });
+    ui.renderResult(resultEl, r);
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  Array.prototype.forEach.call(form.elements['ivmode'], function (radio) {
+    radio.addEventListener('change', update);
+  });
+
+  document.getElementById('iv-drop').addEventListener('change', update);
+  document.getElementById('iv-clear').addEventListener('click', function () {
+    form.reset();
+    update();
+    document.getElementById('iv-volume').focus();
+  });
+
+  update();
+})();      mode: mode(),
       volume: num('iv-volume'),
       hours: num('iv-hours'),
       minutes: num('iv-minutes'),
