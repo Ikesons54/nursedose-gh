@@ -44,7 +44,9 @@
     { id: 'practice-mgml', view: 'practice', tab: 'practice', filter: 'mgml', chipOf: 'practice', modes: ['student'] },
     { id: 'practice-iv', view: 'practice', tab: 'practice', filter: 'iv', chipOf: 'practice', modes: ['student'] },
 
-    { id: 'progress', view: 'progress', tab: 'progress', modes: ['student'] },
+    { id: 'progress', chip: 'Progress', view: 'progress', tab: 'progress', modes: ['student'] },
+    { id: 'saved', chip: 'Saved', view: 'saved', tab: 'progress', modes: ['student'] },
+    { id: 'mistakes', chip: 'Mistakes', view: 'mistakes', tab: 'progress', modes: ['student'] },
 
     { id: 'me', view: 'me', tab: 'me' },
     { id: 'account', view: 'account', tab: 'me', sub: true },
@@ -222,7 +224,7 @@
   }
 
   /* ---------- showing a screen ---------- */
-  var HOOKS = { 'practice-mode': 'practice', exam: 'exam', lessons: 'lessons', progress: 'progress', account: 'account', me: 'me' };
+  var HOOKS = { 'practice-mode': 'practice', exam: 'exam', lessons: 'lessons', progress: 'progress', saved: 'savedScreen', mistakes: 'mistakesScreen', account: 'account', me: 'me' };
 
   function showRoute(id, force) {
     var r = routes[id] || routes.calculator;
