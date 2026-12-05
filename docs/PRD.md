@@ -2,7 +2,7 @@
 
 **Product line:** Calculate. Understand. Practice. Improve.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v3, updated 5 December 2026. App build 0.19, live on GitHub Pages.
+**Version:** v3, updated 5 December 2026. App build 0.20, live on GitHub Pages.
 
 > v3 adopts the new product definition and roadmap (V1.5 to V6+), keeps the v2 status tracking, and adds the first student feedback round. Status labels: **Done**, **Partly**, **Not started**.
 
@@ -71,9 +71,9 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | Easy, intermediate and more difficult questions | **Done (0.19):** every question has a level, worked out from what makes it harder (unit conversion, decimals, per-day doses, pounds or grams, drops, minutes). A tutor can set a level by hand. Students choose a level, and after a strong score the app offers the next level up | Tutor to confirm what counts as easy or hard |
 | Randomized questions | **Done (0.19):** "Fresh numbers" makes new questions from the bank. The medicine, its stock strength and its dose per kg stay the same; only the ordered amount, weight, volume or time changes, so the app never invents a dose rule. Answers are worked out by the calculators and kept to sensible numbers (whole or half tablets, at most 2 decimal places) | No |
 | Timed challenges | **Done (0.19):** timed challenge per topic and level (2 to 3 minutes), as many as you can with fresh numbers, best score kept on the phone | No |
-| Repeat wrong answers until mastered | **Done (0.19):** Mastery mode: a missed question comes back two questions later and must be answered right twice. Exam and practice results offer "Master the ones I missed". To come: mastered topics in My progress | No |
+| Repeat wrong answers until mastered | **Done (0.19):** Mastery mode: a missed question comes back two questions later and must be answered right twice. Exam and practice results offer "Master the ones I missed". The Mistakes screen shows how many questions are mastered in each topic (0.20) | No |
 | Use the words students are taught in class | **Done for now:** both names are shown (Ordered ÷ Stock × Volume, also written Desired ÷ Have × Quantity, D/H × Q) in the calculator steps, lesson 2 and the formula cards. A separate setting was dropped as unnecessary | **Yes**: which is taught, so the main wording can match |
-| Ratio and proportion is how many students and pharmacists actually solve these | **Started:** an "Another way: ratio and proportion" step in the dose calculator and a worked example in lesson 2. To come: IV, weight-based and converter answers | Confirm the layout taught (for example 250 mg : 5 ml = 150 mg : x) |
+| Ratio and proportion is how many students and pharmacists actually solve these | **Done (0.20):** an "Another way: ratio and proportion" step in every calculator answer (dose, IV rate, drops per minute, time, weight-based, mg and ml) and a worked example in lesson 2 | Confirm the layout taught (for example 250 mg : 5 ml = 150 mg : x) |
 | Weight-based dosing is mostly paediatric. Adults often use an estimated weight, sometimes ideal body weight (IBW) | A lesson on why doses depend on weight. Helpers for **ideal body weight** and **adjusted body weight**. An estimated-weight helper once the Ghana method is confirmed | **Yes**: which IBW formula, and how weight is estimated for children and for adults |
 | The drop factor comes from the bag or giving set and varies, but the formula is the same | **Done:** an "Other" drop factor so any value on the packet can be typed | No |
 
@@ -89,7 +89,9 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | Student and Professional modes | **Partly** | Self-declared, no verification. |
 | Sources screen | **Done** | Ghana STG (7th edition, 2017), Essential Medicines List (2017), FDA registry and recalls pages, marked "not yet used in app content". |
 | About screen | **Done** | Product description, philosophy and "what is coming". |
-| Navigation | **Done** | Chat-app style layout. **Bottom tabs**: Calculate, Learn, Practice, Progress, Me (Professional mode: Calculate, Reference, Me). **Chips under the header** switch screens inside a tab (Calculate: Dose, Weight, IV, Convert. Learn: Lessons, Formulas, Reference. Practice: Practice, Exam, Questions). **Me** is a settings-style list: profile card, Mode, Account, Backup, Install, Sources, About, Replay the intro. The **side menu is a Browse index**: jump straight to a lesson, a question topic or a formula group. The tab bar hides while the keyboard is open. |
+| Navigation | **Done** | Chat-app style layout. **Bottom tabs**: Calculate, Learn, Practice, Progress, Me (Professional mode: Calculate, Reference, Me). **Chips under the header** switch screens inside a tab (Calculate: Dose, Weight, IV, Convert. Learn: Lessons, Formulas, Reference. Practice: Practice, Exam, Questions. Progress: Progress, Saved, Mistakes). **Me** is a settings-style list: profile card, Mode, Account, Backup, Install, Sources, About, Replay the intro. The **side menu is a Browse index**: jump straight to a lesson, a question topic or a formula group. The tab bar hides while the keyboard is open. |
+| Saved items | **Done (0.20)** | Star a lesson, formula or question. The Saved screen (Progress tab) opens them again offline and can practise saved questions. Kept on the phone, not yet backed up to the account. |
+| Mistake history | **Done (0.20)** | Every wrong answer in Practice and Exam mode goes to My mistakes, with what you typed, the answer and the steps. "Master my mistakes" runs Mastery mode; a question leaves the list once it is right twice. |
 | Install help | **Done** | iPhone and Android steps, one-tap install on Android. |
 
 ## 8. Non-functional requirements
@@ -110,7 +112,7 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
 | Logic | Small tested modules (`js/`) | Calculator, IV, weight, convert, grader, exam logic. Screens are separate from logic. |
 | Backend | **Supabase project "NurseDose"** (London) | Schema applied and security-tested (`docs/supabase/`). The app talks to it over plain web requests with the publishable key only. |
-| Tests | **207 automated checks across thirteen test files** (the new drills test makes and checks over 3,000 fresh-number questions) (including 53 lesson calculations and a pretend-internet test of every sign-in and backup request), plus real-browser tests with a pretend Supabase | |
+| Tests | **216 automated checks across fourteen test files** (the new drills test makes and checks over 3,000 fresh-number questions) (including 53 lesson calculations and a pretend-internet test of every sign-in and backup request), plus real-browser tests with a pretend Supabase | |
 
 ## 10. Accounts and progress (built, setup pending)
 **Built:** optional accounts on Supabase. Email sign-up and sign-in, password reset, a name and mode saved to the profile, automatic backup of practice and exam scores, and cloud scores merged onto a new phone. The app stays fully usable without an account and offline. Only email, name, mode and scores are stored. No patient data.
