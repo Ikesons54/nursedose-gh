@@ -1,26 +1,25 @@
 # NurseDose GH: to-do list
-Updated 4 December 2026. App build 0.18. Detail and status live in `docs/PRD.md`.
+Updated 5 December 2026. App build 0.19. Detail and status live in `docs/PRD.md`.
 
 ## Done
 - Core: dose calculator (tablets, liquids, injections), step-by-step tutor with "why" and a backwards check, formula library (20), offline mode, install help
 - Tools: IV fluids (ml/hr, drops per minute with any drop factor, time and finish time), weight-based dose, unit converters (mg and ml, units, hours and minutes)
 - Learn: 8 lessons, ratio and proportion shown beside the formula
 - Practice: 54 draft questions, Practice mode with hints, Exam mode with weak areas, My progress
+- Practice 0.19: Easy / Intermediate / Difficult levels on every question, fresh-number questions, "Practise this lesson" (5 questions after each lesson), Mastery mode, timed challenges per topic with best scores
+- Fix 0.19: page no longer shows two calculators if index.html was pasted twice; menu closes when you change screen
 - Platform: opening animation, mascot, onboarding, Student and Professional modes, Sources screen, accounts and backup on Supabase (schema applied and security-tested)
 - Navigation: bottom tabs, chips under the header, Me settings screen, Browse side menu
 - Tutor and pharmacist review round 1 received
 
 ## Next up (nothing blocking)
-1. Question levels: easy, intermediate, difficult
-2. Randomized question templates (new numbers every attempt; answers and hints worked out by the calculators)
-3. "Practise this lesson" set after each lesson, at the chosen level
-4. Mastery mode: a missed question comes back until answered correctly twice
-5. Timed challenges per topic
-6. Ratio and proportion step in the IV, weight-based and converter answers
-7. Saved items (star on lessons, formulas and questions)
-8. Saved mistake history (review what you got wrong)
+1. Ratio and proportion step in the IV, weight-based and converter answers
+2. Saved items (star on lessons, formulas and questions)
+3. Saved mistake history (review what you got wrong), and mastered topics in My progress
+4. Levels and fresh numbers in Exam mode
 
 ## Needs Ghana input (waiting for tutors, pharmacist and materials)
+- Tutor to check the automatic levels (what counts as easy, intermediate, difficult); a level can be set by hand per question
 - Confirm the main wording: Ordered / Stock / Volume or Desired / Have / Quantity
 - Ideal body weight and adjusted body weight helpers (formula to confirm), and the estimated-weight method for children and adults
 - Tutor review: change Draft to approved (30 dose questions, 24 topic questions, 20 formulas, 8 lessons)
