@@ -5,8 +5,8 @@
       "category": "Doses",
       "title": "Liquid and injection dose",
       "formula": "Ordered ÷ Stock × Volume",
-      "meaning": "Works out how many ml to give when the medicine comes as a liquid or an injection.",
-      "keywords": "syrup suspension injection ml volume dose",
+      "meaning": "Works out how many ml to give when the medicine comes as a liquid or an injection. Also written Desired ÷ Have × Quantity (D/H × Q). Ratio and proportion gives the same answer.",
+      "keywords": "syrup suspension injection ml volume dose desired have quantity dh q ratio proportion",
       "example": {
         "question": "Ordered 500 mg. Stock 1000 mg in 2 ml.",
         "steps": [
@@ -30,11 +30,496 @@
       "category": "Doses",
       "title": "Tablet dose",
       "formula": "Ordered ÷ Stock",
-      "meaning": "Works out how many tablets to give.",
+      "meaning": "Works out how many tablets to give. Also written Desired ÷ Have (D/H).",
       "keywords": "tablet capsule oral number of tablets",
       "example": {
         "question": "Ordered 1000 mg. Stock 500 mg tablets.",
         "steps": [
+          "1000 ÷ 500 = 2"
+        ],
+        "answer": "2 tablets"
+      },
+      "checks": [
+        {
+          "expr": "1000/500",
+          "result": 2
+        }
+      ],
+      "tip": "Tablets are usually given whole or as a half. If you get something else, check again.",
+      "status": "draft",
+      "link": "calculator"
+    },
+    {
+      "id": "f03",
+      "category": "Doses",
+      "title": "Weight-based dose",
+      "formula": "Dose (mg) = mg per kg × Weight (kg)",
+      "meaning": "Some doses depend on how much the patient weighs. The order is written as mg per kg.",
+      "keywords": "weight kg mg/kg child paediatric pediatric body weight",
+      "example": {
+        "question": "Ordered 15 mg per kg. The patient weighs 20 kg.",
+        "steps": [
+          "15 × 20 = 300"
+        ],
+        "answer": "300 mg"
+      },
+      "checks": [
+        {
+          "expr": "15*20",
+          "result": 300
+        }
+      ],
+      "tip": "Check the weight is in kg, not pounds or grams.",
+      "status": "draft",
+      "link": "weight"
+    },
+    {
+      "id": "f04",
+      "category": "Units",
+      "title": "Weight units: kg, g, mg, mcg",
+      "formula": "1 kg = 1000 g,  1 g = 1000 mg,  1 mg = 1000 mcg",
+      "meaning": "To go to a smaller unit, multiply by 1000. To go to a bigger unit, divide by 1000.",
+      "keywords": "convert conversion gram milligram microgram kilogram mcg mg g kg",
+      "example": {
+        "question": "Change 0.25 g to mg.",
+        "steps": [
+          "g to mg is a smaller unit, so multiply by 1000",
+          "0.25 × 1000 = 250"
+        ],
+        "answer": "250 mg"
+      },
+      "checks": [
+        {
+          "expr": "0.25*1000",
+          "result": 250
+        },
+        {
+          "expr": "500/1000",
+          "result": 0.5
+        }
+      ],
+      "tip": "Going the other way: 500 mcg ÷ 1000 = 0.5 mg.",
+      "status": "draft",
+      "link": "convert"
+    },
+    {
+      "id": "f05",
+      "category": "Units",
+      "title": "Volume units: litres and ml",
+      "formula": "1 L = 1000 ml",
+      "meaning": "To change litres to ml, multiply by 1000. To change ml to litres, divide by 1000.",
+      "keywords": "convert conversion litre liter ml millilitre volume",
+      "example": {
+        "question": "Change 1.5 L to ml.",
+        "steps": [
+          "1.5 × 1000 = 1500"
+        ],
+        "answer": "1500 ml"
+      },
+      "checks": [
+        {
+          "expr": "1.5*1000",
+          "result": 1500
+        }
+      ],
+      "tip": "Going the other way: 250 ml ÷ 1000 = 0.25 L.",
+      "status": "draft",
+      "link": "convert"
+    },
+    {
+      "id": "f06",
+      "category": "Units",
+      "title": "Pounds to kilograms",
+      "formula": "kg = lb ÷ 2.2",
+      "meaning": "Dose calculations need kg. 1 kg is about 2.2 lb.",
+      "keywords": "pounds lb kg weight convert",
+      "example": {
+        "question": "A patient weighs 132 lb. How many kg?",
+        "steps": [
+          "132 ÷ 2.2 = 60"
+        ],
+        "answer": "60 kg"
+      },
+      "checks": [
+        {
+          "expr": "132/2.2",
+          "result": 60
+        }
+      ],
+      "tip": "Always write the unit next to your answer.",
+      "status": "draft"
+    },
+    {
+      "id": "f07",
+      "category": "Units",
+      "title": "Hours and minutes",
+      "formula": "1 hour = 60 minutes",
+      "meaning": "Drip rate formulas often need time in minutes. Multiply hours by 60.",
+      "keywords": "time hours minutes convert drip",
+      "example": {
+        "question": "Change 2.5 hours to minutes.",
+        "steps": [
+          "2.5 × 60 = 150"
+        ],
+        "answer": "150 minutes"
+      },
+      "checks": [
+        {
+          "expr": "2.5*60",
+          "result": 150
+        }
+      ],
+      "tip": "Going the other way: 90 minutes ÷ 60 = 1.5 hours.",
+      "status": "draft"
+    },
+    {
+      "id": "f08",
+      "category": "IV fluids",
+      "title": "Flow rate in ml per hour",
+      "formula": "Rate (ml/hr) = Volume (ml) ÷ Time (hours)",
+      "meaning": "Works out how fast a drip or pump must run to give the fluid in the time ordered.",
+      "keywords": "iv drip rate infusion ml per hour fluids pump",
+      "example": {
+        "question": "1000 ml to run over 8 hours.",
+        "steps": [
+          "1000 ÷ 8 = 125"
+        ],
+        "answer": "125 ml/hr"
+      },
+      "checks": [
+        {
+          "expr": "1000/8",
+          "result": 125
+        }
+      ],
+      "tip": "Check the time is in hours.",
+      "status": "draft",
+      "link": "iv"
+    },
+    {
+      "id": "f09",
+      "category": "IV fluids",
+      "title": "Time for an infusion",
+      "formula": "Time (hours) = Volume (ml) ÷ Rate (ml/hr)",
+      "meaning": "Works out how long a bag will take to finish at a given rate.",
+      "keywords": "iv infusion duration how long finish time fluids",
+      "example": {
+        "question": "500 ml running at 125 ml/hr.",
+        "steps": [
+          "500 ÷ 125 = 4"
+        ],
+        "answer": "4 hours"
+      },
+      "checks": [
+        {
+          "expr": "500/125",
+          "result": 4
+        }
+      ],
+      "tip": "Change the answer to hours and minutes if it is not a whole number.",
+      "status": "draft",
+      "link": "iv"
+    },
+    {
+      "id": "f10",
+      "category": "IV fluids",
+      "title": "Drops per minute",
+      "formula": "Drops per minute = Volume (ml) × Drop factor ÷ Time (minutes)",
+      "meaning": "The drop factor is how many drops make 1 ml. It is printed on the giving set packet.",
+      "keywords": "iv drip drops per minute gtt drop factor giving set fluids",
+      "example": {
+        "question": "1000 ml over 10 hours. Drop factor 15 drops per ml.",
+        "steps": [
+          "10 hours × 60 = 600 minutes",
+          "1000 × 15 ÷ 600 = 25"
+        ],
+        "answer": "25 drops per minute"
+      },
+      "checks": [
+        {
+          "expr": "10*60",
+          "result": 600
+        },
+        {
+          "expr": "1000*15/600",
+          "result": 25
+        }
+      ],
+      "tip": "Use time in minutes. Round to the nearest whole drop.",
+      "status": "draft",
+      "link": "iv"
+    },
+    {
+      "id": "f11",
+      "category": "IV fluids",
+      "title": "Drops per minute from ml per hour",
+      "formula": "Drops per minute = ml per hour × Drop factor ÷ 60",
+      "meaning": "A shortcut when you already know the flow rate in ml/hr.",
+      "keywords": "iv drip drops per minute gtt drop factor ml per hour fluids",
+      "example": {
+        "question": "Rate 120 ml/hr. Drop factor 20 drops per ml.",
+        "steps": [
+          "120 × 20 = 2400",
+          "2400 ÷ 60 = 40"
+        ],
+        "answer": "40 drops per minute"
+      },
+      "checks": [
+        {
+          "expr": "120*20/60",
+          "result": 40
+        }
+      ],
+      "tip": "Check the drop factor on the giving set packet.",
+      "status": "draft"
+    },
+    {
+      "id": "f12",
+      "category": "Strengths",
+      "title": "Concentration",
+      "formula": "Concentration = Amount ÷ Volume",
+      "meaning": "Tells you how much medicine is in each ml.",
+      "keywords": "concentration strength mg per ml amount volume",
+      "example": {
+        "question": "500 mg in 10 ml. How many mg in each ml?",
+        "steps": [
+          "500 ÷ 10 = 50"
+        ],
+        "answer": "50 mg per ml"
+      },
+      "checks": [
+        {
+          "expr": "500/10",
+          "result": 50
+        },
+        {
+          "expr": "200/50",
+          "result": 4
+        }
+      ],
+      "tip": "You can also find the dose: ordered ÷ concentration. For 200 mg: 200 ÷ 50 = 4 ml.",
+      "status": "draft"
+    },
+    {
+      "id": "f13",
+      "category": "Strengths",
+      "title": "Percentage strength",
+      "formula": "x% means x g in 100 ml",
+      "meaning": "A percentage on a fluid label tells you how many grams are in 100 ml.",
+      "keywords": "percentage percent % solution strength saline dextrose",
+      "example": {
+        "question": "Sodium chloride 0.9%. How many mg in 100 ml?",
+        "steps": [
+          "0.9% means 0.9 g in 100 ml",
+          "0.9 × 1000 = 900"
+        ],
+        "answer": "900 mg in 100 ml"
+      },
+      "checks": [
+        {
+          "expr": "0.9*1000",
+          "result": 900
+        },
+        {
+          "expr": "0.9*10",
+          "result": 9
+        }
+      ],
+      "tip": "So 1 litre of 0.9% has 9 g, because 1 litre is 10 times 100 ml.",
+      "status": "draft"
+    },
+    {
+      "id": "f14",
+      "category": "Strengths",
+      "title": "Ratio strength",
+      "formula": "1 in 1000 means 1 g in 1000 ml",
+      "meaning": "A ratio like 1:1000 means 1 g of medicine in that many ml.",
+      "keywords": "ratio 1:1000 1 in 1000 strength",
+      "example": {
+        "question": "A solution is 1:1000. How many mg in each ml?",
+        "steps": [
+          "1 g = 1000 mg, so 1000 mg in 1000 ml",
+          "1000 ÷ 1000 = 1"
+        ],
+        "answer": "1 mg per ml"
+      },
+      "checks": [
+        {
+          "expr": "1000/1000",
+          "result": 1
+        }
+      ],
+      "tip": "Change grams to mg first, then divide.",
+      "status": "draft"
+    },
+    {
+      "id": "f15",
+      "category": "Doses",
+      "title": "Daily dose shared into doses",
+      "formula": "Dose each time = (Dose per kg per day × Weight in kg) ÷ Number of doses",
+      "meaning": "When the order is per kg per day, work out the daily total first, then share it between the doses.",
+      "keywords": "weight per day divided doses bd tds qid mg/kg/day",
+      "example": {
+        "question": "Ordered 40 mg per kg per day in 3 doses. The child weighs 15 kg.",
+        "steps": [
+          "40 × 15 = 600 mg per day",
+          "600 ÷ 3 = 200"
+        ],
+        "answer": "200 mg each time"
+      },
+      "checks": [
+        {
+          "expr": "40*15",
+          "result": 600
+        },
+        {
+          "expr": "600/3",
+          "result": 200
+        }
+      ],
+      "tip": "Check the answer by working backwards: 200 × 3 ÷ 15 = 40 mg per kg per day.",
+      "status": "draft",
+      "link": "weight"
+    },
+    {
+      "id": "f16",
+      "category": "Strengths",
+      "title": "mg to ml (using the strength)",
+      "formula": "ml = Dose (mg) ÷ Strength (mg per ml)",
+      "meaning": "mg measures weight and ml measures volume. You cannot change one into the other without the strength of the medicine.",
+      "keywords": "convert mg to ml milligram millilitre concentration strength volume",
+      "example": {
+        "question": "Order 150 mg. The strength is 250 mg in 5 ml.",
+        "steps": [
+          "Strength in 1 ml: 250 ÷ 5 = 50 mg per ml",
+          "150 ÷ 50 = 3"
+        ],
+        "answer": "3 ml"
+      },
+      "checks": [
+        {
+          "expr": "250/5",
+          "result": 50
+        },
+        {
+          "expr": "150/50",
+          "result": 3
+        }
+      ],
+      "tip": "Always find the strength in 1 ml first.",
+      "status": "draft",
+      "link": "convert"
+    },
+    {
+      "id": "f17",
+      "category": "Strengths",
+      "title": "ml to mg (using the strength)",
+      "formula": "Amount (mg) = Volume (ml) × Strength (mg per ml)",
+      "meaning": "Works out how much medicine is in a given volume.",
+      "keywords": "convert ml to mg amount in volume concentration strength",
+      "example": {
+        "question": "How many mg are in 4 ml of a 25 mg per ml solution?",
+        "steps": [
+          "4 × 25 = 100"
+        ],
+        "answer": "100 mg"
+      },
+      "checks": [
+        {
+          "expr": "4*25",
+          "result": 100
+        }
+      ],
+      "tip": "Check backwards: 100 ÷ 25 = 4 ml.",
+      "status": "draft",
+      "link": "convert"
+    },
+    {
+      "id": "f18",
+      "category": "Strengths",
+      "title": "Percentage to mg per ml",
+      "formula": "mg per ml = Percentage × 10",
+      "meaning": "A percentage means grams in 100 ml. Changing to mg and dividing by 100 gives mg per ml.",
+      "keywords": "percent percentage % mg per ml lignocaine lidocaine solution strength",
+      "example": {
+        "question": "A solution is 2%. How many mg are in each ml?",
+        "steps": [
+          "2% means 2 g in 100 ml",
+          "2 g = 2000 mg",
+          "2000 ÷ 100 = 20"
+        ],
+        "answer": "20 mg per ml"
+      },
+      "checks": [
+        {
+          "expr": "2*1000",
+          "result": 2000
+        },
+        {
+          "expr": "2000/100",
+          "result": 20
+        },
+        {
+          "expr": "2*10",
+          "result": 20
+        }
+      ],
+      "tip": "So 1% is 10 mg per ml.",
+      "status": "draft",
+      "link": "convert"
+    },
+    {
+      "id": "f19",
+      "category": "IV fluids",
+      "title": "Finish time of an infusion",
+      "formula": "Finish time = Start time + Infusion time",
+      "meaning": "Add the infusion time to the start time on the 24-hour clock. If you pass 24:00, it is the next day.",
+      "keywords": "infusion finish time completion time start time clock hours",
+      "example": {
+        "question": "A bag starts at 08:00 and will run for 6 hours 40 minutes.",
+        "steps": [
+          "08:00 + 6 hours = 14:00",
+          "14:00 + 40 minutes = 14:40"
+        ],
+        "answer": "14:40"
+      },
+      "checks": [
+        {
+          "expr": "8+6",
+          "result": 14
+        }
+      ],
+      "tip": "Write the time in 24-hour form, so 14:40 is 2:40 pm.",
+      "status": "draft",
+      "link": "iv"
+    },
+    {
+      "id": "f20",
+      "category": "Units",
+      "title": "Decimal hours to hours and minutes",
+      "formula": "Minutes = Decimal part × 60",
+      "meaning": "The part after the decimal point is part of an hour, not minutes. Multiply it by 60.",
+      "keywords": "decimal hours minutes convert time 6.75 infusion time",
+      "example": {
+        "question": "Change 6.75 hours to hours and minutes.",
+        "steps": [
+          "The whole hours are 6",
+          "0.75 × 60 = 45 minutes"
+        ],
+        "answer": "6 hours 45 minutes"
+      },
+      "checks": [
+        {
+          "expr": "0.75*60",
+          "result": 45
+        }
+      ],
+      "tip": "Going the other way: 20 minutes ÷ 60 = 0.33 hour.",
+      "status": "draft",
+      "link": "convert"
+    }
+  ]
+}        "steps": [
           "1000 ÷ 500 = 2"
         ],
         "answer": "2 tablets"
