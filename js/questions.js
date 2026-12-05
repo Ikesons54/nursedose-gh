@@ -48,6 +48,7 @@
     tryBtn.type = 'button';
     actions.appendChild(showBtn);
     actions.appendChild(tryBtn);
+    if (window.NurseDose.star) actions.appendChild(window.NurseDose.star('questions', { id: q.id, title: q.drug, data: q.generated ? q : null }));
     d.appendChild(actions);
 
     var solution = el('div', 'q-solution');
@@ -120,6 +121,7 @@
   window.NurseDose.questions = {
     setFilter: setFilter,
     getAll: function () { return all.slice(); },
+    card: buildCard,
     whenLoaded: loaded
   };
 })();
