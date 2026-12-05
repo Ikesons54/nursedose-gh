@@ -550,3 +550,14 @@ summary .lv-tag { margin-left: .4rem; }
 .pm-again { margin: .4rem 0; padding: .4rem .7rem; border-radius: .6rem; background: rgba(212, 160, 23, .15); font-weight: 600; font-size: .92rem; }
 .pm-session-title { margin: .5rem 0 0; font-weight: 700; color: var(--green); }
 .brand .build { font-weight: 400; opacity: .7; }
+
+/* ---------- Saved items and mistakes (0.20) ---------- */
+.star-btn { min-height: 2.5rem; padding: 0 .9rem; font-size: .9rem; }
+.star-btn[aria-pressed="true"] { color: #8A5A00; border-color: var(--gold); background: rgba(212, 160, 23, .12); }
+@media (prefers-color-scheme: dark) { .star-btn[aria-pressed="true"] { color: #E7B84A; } }
+.ls-title + .star-btn { margin: -.25rem 0 .5rem; }
+.fl-card > .star-btn, .pm-feedback > .star-btn { margin-top: .6rem; }
+.sv-list { display: grid; gap: .5rem; }
+.sv-row { display: flex; gap: .5rem; align-items: center; }
+.sv-open { flex: 1 1 auto; text-align: left; justify-content: flex-start; }
+.sv-clear { margin-top: 1rem; }
