@@ -100,7 +100,7 @@ test('Sense check: order less than stock', () => {
 test('Sense check: order equals stock (tablet)', () => {
   const r = calculateDose({ form: 'tablet', ordered: 500, orderedUnit: 'mg', stock: 500, stockUnit: 'mg' });
   const c = r.steps.find(s => s.title === 'Check it makes sense');
-  assert.ok(c.text.includes('same as the stock'));
+  assert.ok(c.text.includes('same as the dose on hand'));
   assert.ok(c.text.includes('one tablet'));
 });
 

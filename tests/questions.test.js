@@ -7,7 +7,7 @@ const path = require('path');
 const kinds = require('../js/qkinds.js');
 
 const dir = path.join(__dirname, '..', 'data', 'questions');
-const files = ['tablets.json', 'syrups.json', 'injections.json', 'weight.json', 'mgml.json', 'iv.json'];
+const files = ['tablets.json', 'syrups.json', 'injections.json', 'weight.json', 'mgml.json', 'iv.json', 'child.json'];
 const ids = new Set();
 let count = 0, failed = 0;
 
@@ -21,7 +21,7 @@ files.forEach(f => {
       ids.add(q.id);
       assert.ok(['draft', 'approved'].includes(q.status), 'bad status');
       const kind = kinds.kindOf(q);
-      assert.ok(['dose', 'weight', 'mgml', 'unit', 'time', 'iv'].includes(kind), 'bad kind ' + kind);
+      assert.ok(['dose', 'weight', 'mgml', 'unit', 'time', 'iv', 'child', 'safe', 'drip'].includes(kind), 'bad kind ' + kind);
       if (kind === 'dose') {
         assert.ok(q.form === 'tablet' || q.form === 'liquid', 'bad form');
         if (q.form === 'liquid') assert.ok(q.volume > 0, 'volume needed');

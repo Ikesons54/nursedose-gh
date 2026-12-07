@@ -5,7 +5,7 @@ const path = require('path');
 const { gradeAnswer, parseAnswer } = require('../js/grader.js');
 
 const bank = {};
-['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv'].forEach(f => {
+['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'].forEach(f => {
   JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'questions', f + '.json'), 'utf8'))
     .questions.forEach(q => { bank[q.id] = q; });
 });
@@ -43,7 +43,7 @@ test('Invalid answers are not marked', () => {
 test('Close answer (rounding): 3.3 for 3.33', () => {
   assert.strictEqual(gradeAnswer(bank.s08, '3.33').status, 'correct');
   assert.strictEqual(gradeAnswer(bank.s08, '3.333').status, 'correct');
-  const r = gradeAnswer(bank.s08, '3.3');
+  const r = gradeAnswer(bank.s08, '3.31');
   assert.strictEqual(r.status, 'close');
   assert.ok(r.message.includes('rounding'));
 });
@@ -84,7 +84,7 @@ test('Other wrong answers get a general message', () => {
 
 test('Every result carries a reason code', () => {
   assert.strictEqual(gradeAnswer(bank.s01, '10').reason, null);
-  assert.strictEqual(gradeAnswer(bank.s08, '3.3').reason, 'rounding');
+  assert.strictEqual(gradeAnswer(bank.s08, '3.31').reason, 'rounding');
   assert.strictEqual(gradeAnswer(bank.i01, '15').reason, 'decimal');
   assert.strictEqual(gradeAnswer(bank.i02, '5000').reason, 'units');
   assert.strictEqual(gradeAnswer(bank.s01, '2.5').reason, 'inverted');
@@ -121,8 +121,14 @@ test('New kinds still get decimal-point hints when no trap matches', () => {
 });
 
 test('Rounding: answers close to the stored answer are "very close", not wrong', () => {
-  assert.strictEqual(gradeAnswer(bank.v06, '6.7').status, 'close');
-  assert.strictEqual(gradeAnswer(bank.v08, '2.3').status, 'close');
+  assert.strictEqual(gradeAnswer(bank.v06, '6.64').status, 'close');
+  assert.strictEqual(gradeAnswer(bank.v08, '2.3').status, 'correct');   // nearest tenth
+});
+
+test('Study guide rule: an answer rounded to the nearest tenth is correct (3.3 for 3.33)', () => {
+  const r = gradeAnswer(bank.s08, '3.3');
+  assert.strictEqual(r.status, 'correct');
+  assert.ok(r.message.includes('nearest tenth'));
 });
 
 console.log('\n' + passed + ' passed');

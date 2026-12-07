@@ -39,7 +39,7 @@ test('Marks correct, wrong, blank; unnumbered and non-number answers are wrong',
 });
 
 test('"Very close" counts as wrong in an exam but says why', () => {
-  const res = L.gradeExam([bank.s08], ['3.3']);
+  const res = L.gradeExam([bank.s08], ['3.31']);
   assert.strictEqual(res[0].status, 'wrong');
   assert.strictEqual(res[0].reason, 'rounding');
 });

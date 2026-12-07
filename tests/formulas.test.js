@@ -18,8 +18,8 @@ data.formulas.forEach(f => {
     assert.ok(f.example && f.example.question && f.example.steps.length && f.example.answer, 'bad example');
     assert.ok(f.checks && f.checks.length, 'needs at least one arithmetic check');
     f.checks.forEach(c => {
-      assert.ok(/^[0-9+\-*\/(). ]+$/.test(c.expr), 'unsafe expression ' + c.expr);
-      const v = Function('"use strict"; return (' + c.expr + ')')();
+      assert.ok(/^(?:[0-9+\-*\/(). ]|sqrt)+$/.test(c.expr), 'unsafe expression ' + c.expr);
+      const v = Function('"use strict"; return (' + c.expr.replace(/sqrt\(/g, 'Math.sqrt(') + ')')();
       assert.ok(Math.abs(v - c.result) < 0.01, c.expr + ' gave ' + v + ', expected ' + c.result);
     });
     ok++;
