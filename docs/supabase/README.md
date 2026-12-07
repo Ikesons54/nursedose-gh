@@ -31,3 +31,12 @@ Give someone Premium until a date:
 ```sql
 update public.profiles set plan = 'premium', premium_until = '2027-12-31' where id = '<user id>';
 ```
+
+## 002_study_items.sql (applied 6 December 2026)
+
+- Adds a `topics` column to `results` (topic scores from mixed practice and exams, used by Exam readiness).
+- Adds `study_items`: one row per student with saved lessons, formulas and questions, the mistakes list and mastered counts. Row level security: each student can only read and change their own row. The row is deleted with the account.
+
+## 003_child_category.sql (applied 6 December 2026)
+
+- Lets saved scores use the new `child` topic (Young's and Clark's rules).
