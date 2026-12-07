@@ -2,7 +2,7 @@
    Saves the app on the phone so it works without internet.
    Serves the saved copy straight away, then quietly updates it when online.
    To force everyone onto new files, change VERSION. */
-var VERSION = 'nursedose-v16';
+var VERSION = 'nursedose-v21';
 var ASSETS = [
   './',
   'index.html',
@@ -14,7 +14,7 @@ var ASSETS = [
   'js/cloud.js',
   'js/units.js',
   'js/calculator.js',
-  'js/iv.js',
+  'js/iv.js', 'js/childdose.js', 'js/safedose.js', 'js/drip.js',
   'js/weight.js',
   'js/convert.js',
   'js/qkinds.js', 'js/drills.js',
@@ -26,7 +26,7 @@ var ASSETS = [
   'js/practice.js',
   'js/formulas.js',
   'js/ivscreen.js',
-  'js/toolscreens.js',
+  'js/toolscreens.js', 'js/childscreen.js', 'js/safescreen.js',
   'js/exam.js',
   'js/lessons.js',
   'js/sources.js',
@@ -45,14 +45,21 @@ var ASSETS = [
   'data/questions/weight.json',
   'data/questions/mgml.json',
   'data/questions/iv.json',
+  'data/questions/child.json',
   'icons/icon-192.png',
   'icons/icon-512.png'
 ];
 
+// Install: cache each file on its own, so one missing file cannot stop the update.
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(VERSION).then(function (cache) { return cache.addAll(ASSETS); })
-      .then(function () { return self.skipWaiting(); })
+    caches.open(VERSION).then(function (cache) {
+      return Promise.all(ASSETS.map(function (url) {
+        return fetch(url, { cache: 'reload' }).then(function (res) {
+          if (res && res.ok) return cache.put(url, res);
+        }).catch(function () { /* skip this file; it is fetched again later */ });
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
@@ -65,27 +72,50 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+// The page, scripts, styles and data: always try the internet first, so every file is
+// the same version. The saved copy is used only when offline (or after 4 seconds).
+// Icons and pictures: saved copy first.
+function isAppFile(url, req) {
+  return req.mode === 'navigate' || /\.(html|js|css|json)$/.test(url.pathname) || url.pathname.slice(-1) === '/';
+}
+function fromNetwork(req) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('slow')); } }, 4000);
+    fetch(req, { cache: 'no-cache' }).then(function (res) {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(VERSION).then(function (cache) { cache.put(req, copy); });
+      }
+      resolve(res);
+    }).catch(function (e) { if (!done) { done = true; clearTimeout(timer); reject(e); } });
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  var url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  if (isAppFile(url, req)) {
+    event.respondWith(
+      fromNetwork(req).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (cached) {
+          if (cached) return cached;
+          return req.mode === 'navigate' ? caches.match('index.html') : Response.error();
+        });
+      })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (cached) {
-      var network = fetch(req).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(VERSION).then(function (cache) { cache.put(req, copy); });
-        }
+      return cached || fetch(req).then(function (res) {
+        if (res && res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
         return res;
-      }).catch(function () { return null; });
-
-      if (cached) {
-        event.waitUntil(network);
-        return cached;
-      }
-      return network.then(function (res) {
-        if (res) return res;
-        return req.mode === 'navigate' ? caches.match('index.html') : Response.error();
       });
     })
   );
