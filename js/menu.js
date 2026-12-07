@@ -26,6 +26,7 @@
   // chipOf = a hidden route that lights up another route's chip. sub = a screen inside Me.
   var ROUTES = [
     { id: 'calculator', chip: 'Dose', view: 'calculator', tab: 'calc' },
+    { id: 'finder', chip: 'Which formula?', view: 'finder', tab: 'calc' },
     { id: 'weight', chip: 'Weight', view: 'weight', tab: 'calc' },
     { id: 'child', chip: 'Child', view: 'child', tab: 'calc' },
     { id: 'iv', chip: 'IV', view: 'iv', tab: 'calc' },
@@ -226,7 +227,7 @@
   }
 
   /* ---------- showing a screen ---------- */
-  var HOOKS = { 'practice-mode': 'practice', exam: 'exam', lessons: 'lessons', progress: 'progress', saved: 'savedScreen', mistakes: 'mistakesScreen', account: 'account', me: 'me' };
+  var HOOKS = { 'practice-mode': 'practice', exam: 'exam', lessons: 'lessons', finder: 'finderScreen', progress: 'progress', saved: 'savedScreen', mistakes: 'mistakesScreen', account: 'account', me: 'me' };
 
   function showRoute(id, force) {
     var r = routes[id] || routes.calculator;

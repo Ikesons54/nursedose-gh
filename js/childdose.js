@@ -22,7 +22,7 @@
 
   var LB_PER_KG = 2.2;
   var UNITS = ['mg', 'mcg', 'g', 'ml', 'units'];
-  var WARD_NOTE = 'Young’s, Fried’s and Clark’s rules are taught for class and exams. On the ward, a child’s dose usually comes from the dose per kg in the drug reference. Follow your tutor and hospital protocol.';
+  var WARD_NOTE = 'Young’s, Fried’s and Clark’s rules are taught for class and exams. On the ward, follow the dose per kg in Ghana’s Standard Treatment Guidelines or your drug reference, and your hospital protocol.';
 
   function fmt(n) { return String(Number(n.toFixed(2))); }
   function fmt4(n) { return String(Number(n.toFixed(4))); }
