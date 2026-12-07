@@ -2,7 +2,7 @@
 
 **Product line:** Calculate. Understand. Practice. Improve.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v3, updated 7 December 2026. App build 0.25. Hosted on GitHub Pages: the 0.21–0.25 files were uploaded on 7 December 2026 (the live site had been on 0.20).
+**Version:** v3, updated 7 December 2026. App build 0.26. Hosted on GitHub Pages (0.25 live on 7 December 2026).
 
 > v3 adopts the new product definition and roadmap (V1.5 to V6+), keeps the v2 status tracking, and adds the first student feedback round. Status labels: **Done**, **Partly**, **Not started**.
 
@@ -44,7 +44,7 @@ Nursing students in Ghana struggle with drug dosage calculations, unclear explan
 |---|---|---|
 | **V1.5** | Learning improvements | Expanded question bank (**Done**: 100 questions plus fresh numbers). Advanced mistake review (**Done**: mistake history and Mastery mode). Search and filtering (**Partly**: formula search, question filters by topic and level). Personalised practice recommendations (**Partly**: readiness points to the weakest topic; Exam mode shows weak areas). |
 | **V2** | Exam preparation | Timed exams (**Done**). Timed challenges per topic (**Done**). Mock examinations (**Partly**: mixed exam with levels; no official mock papers). Exam readiness score (**Done**). Advanced progress analytics (**Partly**). Study streaks (**Done**); achievements (Not started). |
-| **V3** | Intelligent learning | Advanced medication calculations (**Done**: IV fluids, drug drips, weight-based, safe dose, child dose rules and BSA). "Which formula do I use?" helper (Next up). AI nursing tutor, AI explanations, AI question generation, question scanning with user verification (Not started). |
+| **V3** | Intelligent learning | Advanced medication calculations (**Done**: IV fluids, drug drips, weight-based, safe dose, child dose rules and BSA). "Which formula do I use?" helper (**Done**, 0.26). AI nursing tutor, AI explanations, AI question generation, question scanning with user verification (Not started). |
 | **V4** | Nursing education platform | Pharmacology, clinical skills, anatomy and physiology, medical-surgical, community health, maternal and child health, mental health nursing, legally licensed or authorised past-question resources (Not started). |
 | **V5** | Tutor and school platform | Tutor dashboards, student management, assignments, quizzes, class analytics, school dashboards (Not started). |
 | **V6+** | Nursing ecosystem | Study groups, learning communities, career resources, professional development, country-specific curricula, West Africa expansion (Not started). |
@@ -105,6 +105,8 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | More IV jobs and drug drips | **Done (0.25)** | IV screen: drops per minute from ml per hour (× drop factor ÷ 60), volume given from ml per hour or from drops per minute, time from drops per minute. Drug drips part: pump rate in ml per hour from a dose in units, mg or mcg, per hour or per minute, per kg or not; and the dose being given from a pump rate, with per kg per hour. Rounded to the nearest tenth for pumps. |
 | Units from the conversion table | **Done (0.25)** | Grains (1 grain = 60 mg; 15 grains = 1 g, with a note that the two rules differ), cc, microlitres, teaspoons, tablespoons, ounces, cups, with a reminder to use an oral syringe. |
 | Rounding rules | **Done (0.25)** | The guide's rules are taught in lesson 13 (nearest tenth, whole drops, a zero before the point, no trailing zeros, commas from 1,000, always the unit). Practice and Exam mark an answer rounded to the nearest tenth as correct. |
+| Which formula do I use? | **Done (0.26)** | Problem solver on the Calculate tab (chip and a shortcut on the dose calculator). Step 1: what the question asks (8 choices). Step 2: what it gives. Result: the formula in full words, why it fits, a "watch out", an example, and buttons to open the right calculator already set to the job and to read the lesson. A search box finds the tool from words such as heparin, pounds or months. 22 paths, all tested. |
+| Clark’s rule check | **Done (7 Dec)** | Both versions are published: pounds ÷ 150 and kg ÷ 68 (StatPearls). Ghana’s Standard Treatment Guidelines (7th edition, 2017) do not use Clark’s rule; they give children’s doses per kg, with a weight-for-age table. The app teaches both versions for exams and points to the STG for ward practice. |
 | Install help | **Done** | iPhone and Android steps, one-tap install on Android. |
 
 ## 8. Non-functional requirements
@@ -125,7 +127,7 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv, child, safe, drip), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
 | Logic | Small tested modules (`js/`) | Calculator, IV, drip, weight, safe dose, child dose (Young, Fried, Clark, BSA), convert, grader, exam logic, drills (levels, fresh numbers, mastery), results, saved items. Screens are separate from logic. |
 | Backend | **Supabase project "NurseDose"** (London) | Database updates 001 (accounts), 002 (saved items, mistakes, topic scores) and 003 (child topic) applied and security-checked (`docs/supabase/`). The app talks to it over plain web requests with the publishable key only. |
-| Tests | **Over 320 automated checks across sixteen test files**: every study-guide and textbook worked example, 86 lesson calculations, over 3,000 fresh-number questions, and a pretend-internet test of every sign-in and backup request. Plus real-browser tests at phone sizes with a pretend Supabase. | |
+| Tests | **Over 320 automated checks across seventeen test files**: every study-guide and textbook worked example, 86 lesson calculations, over 3,000 fresh-number questions, and a pretend-internet test of every sign-in and backup request. Plus real-browser tests at phone sizes with a pretend Supabase. | |
 
 ## 10. Accounts and progress (built, setup pending)
 **Built:** optional accounts on Supabase. Email sign-up and sign-in, password reset, a name and mode saved to the profile, automatic backup of scores (with topic scores), saved items, mistakes and mastered counts, all merged onto a new phone. The app stays fully usable without an account and offline. No patient data.
@@ -156,6 +158,6 @@ Unchanged and **not yet implemented**. Free: calculators, formula library and li
 ## 13. Next steps
 1. **Check the live site shows v0.25** after the 7 December upload, and test it on a real phone (iPhone Safari and an Android phone).
 2. **Tutor review round 2:** the 31 Draft questions (list in `docs/ROADMAP.md`), the automatic levels, Clark’s rule with kg (÷ 68 or pounds ÷ 150) and the two grain rules.
-3. **Next build:** "Which formula do I use?" helper, multi-step study-guide questions, half-life and temperature.
+3. **Next build:** multi-step study-guide questions, half-life and temperature.
 4. **Supabase dashboard setup** (Site URL, email confirmation, custom email), then a delete-my-account button.
 5. **Pilot** with a few real students, then measure.
