@@ -1485,6 +1485,127 @@
       ]
     },
     {
+      "id": "l14",
+      "title": "Half-life, temperature and multi-step questions",
+      "minutes": 5,
+      "summary": "How much drug is left, °C and °F, and how to break a long question into parts.",
+      "try": {
+        "label": "Open the converter",
+        "route": "convert"
+      },
+      "practise": {
+        "label": "Practise mixed questions",
+        "route": "practice-mode",
+        "category": "all"
+      },
+      "set": {
+        "kinds": [
+          "halflife",
+          "unit"
+        ],
+        "categories": [
+          "mgml"
+        ]
+      },
+      "status": "approved",
+      "pages": [
+        {
+          "type": "idea",
+          "title": "Half-life",
+          "text": "The half-life of a drug is the time it takes for half of it to leave the body. After each half-life, half of what was there is left.",
+          "formula": "Number of half-lives = Time ÷ Half-life",
+          "points": [
+            "Then halve the dose once for each half-life",
+            "500 mg after 3 half-lives: 500 → 250 → 125 → 62.5",
+            "Put the half-life and the time in the same unit first"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: half-life",
+          "question": "500 mg of drug A is given. The half-life is 5 hours. How much is left after 4 half-lives?",
+          "steps": [
+            "4 half-lives = 4 × 5 = 20 hours",
+            "500 → 250 → 125 → 62.5 → 31.25"
+          ],
+          "answer": "31.25 mg",
+          "checks": [
+            {
+              "expr": "500/2/2/2/2",
+              "result": 31.25
+            }
+          ]
+        },
+        {
+          "type": "idea",
+          "title": "Temperature",
+          "text": "Body temperature may be written in °C or °F. The scales start at different points, so there is an add or take-away step as well as a multiply.",
+          "formula": "°F = (°C × 9 ÷ 5) + 32",
+          "points": [
+            "°C = (°F − 32) × 5 ÷ 9",
+            "Normal is about 37 °C (98.6 °F)",
+            "A fever is about 38 °C (100.4 °F) or above"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: temperature",
+          "question": "A temperature is 101.3 °F. What is it in °C?",
+          "steps": [
+            "101.3 − 32 = 69.3",
+            "69.3 × 5 ÷ 9 = 38.5"
+          ],
+          "answer": "38.5 °C",
+          "checks": [
+            {
+              "expr": "(101.3-32)*5/9",
+              "result": 38.5
+            }
+          ]
+        },
+        {
+          "type": "idea",
+          "title": "Multi-step questions",
+          "text": "Long exam questions join several small sums. Write down what the question gives, then work in parts: each answer feeds the next part.",
+          "formula": "Find, then use, then check",
+          "points": [
+            "Example: safe range → is the order safe? → ml per dose → total over 48 hours",
+            "Write each part’s answer with its unit before you go on",
+            "If one part is wrong, the next part will be wrong too, so check each part"
+          ]
+        },
+        {
+          "type": "mistakes",
+          "title": "Common mistakes",
+          "items": [
+            "Mixing minutes and hours in a half-life question.",
+            "Multiplying before taking away 32 when changing °F to °C.",
+            "Rushing a multi-step question and skipping a part."
+          ]
+        },
+        {
+          "type": "check",
+          "title": "Check yourself",
+          "items": [
+            {
+              "text": "1000 mg of a drug with a half-life of 4 hours. How many mg are left after 12 hours?",
+              "unit": "mg",
+              "expected": 125,
+              "expr": "1000/2/2/2",
+              "hint": "12 ÷ 4 = 3 half-lives: halve 3 times."
+            },
+            {
+              "text": "Change 39 °C to °F.",
+              "unit": "°F",
+              "expected": 102.2,
+              "expr": "39*9/5+32",
+              "hint": "39 × 9 ÷ 5 = 70.2, then + 32."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "l8",
       "title": "Does the answer make sense?",
       "minutes": 3,

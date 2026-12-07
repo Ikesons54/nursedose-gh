@@ -800,6 +800,56 @@
       "tip": "The two grain rules do not match exactly; use the one the question gives.",
       "status": "approved",
       "link": "convert"
+    },
+    {
+      "id": "f32",
+      "category": "Units",
+      "title": "Half-life",
+      "formula": "Number of half-lives = Time ÷ Half-life",
+      "meaning": "The half-life is the time for half of a drug to leave the body. Halve the dose once for each half-life. Amount left = Starting amount × (½) to the power of the number of half-lives.",
+      "keywords": "half-life half life elimination plasma remaining left amount",
+      "example": {
+        "question": "500 mg is given. The half-life is 5 hours. How much is left after 20 hours?",
+        "steps": [
+          "20 ÷ 5 = 4 half-lives",
+          "500 → 250 → 125 → 62.5 → 31.25"
+        ],
+        "answer": "31.25 mg"
+      },
+      "checks": [
+        {
+          "expr": "500/2/2/2/2",
+          "result": 31.25
+        }
+      ],
+      "tip": "Use the same time unit for the half-life and the time.",
+      "status": "approved",
+      "link": "convert"
+    },
+    {
+      "id": "f33",
+      "category": "Units",
+      "title": "Temperature",
+      "formula": "°F = (°C × 9 ÷ 5) + 32 · °C = (°F − 32) × 5 ÷ 9",
+      "meaning": "Changes body temperature between Celsius and Fahrenheit. Normal is about 37 °C (98.6 °F).",
+      "keywords": "temperature celsius fahrenheit fever degrees c f",
+      "example": {
+        "question": "Change 39 °C to °F.",
+        "steps": [
+          "39 × 9 ÷ 5 = 70.2",
+          "70.2 + 32 = 102.2"
+        ],
+        "answer": "102.2 °F"
+      },
+      "checks": [
+        {
+          "expr": "39*9/5+32",
+          "result": 102.2
+        }
+      ],
+      "tip": "To °C: take away 32 first.",
+      "status": "approved",
+      "link": "convert"
     }
   ]
 }
