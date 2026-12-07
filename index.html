@@ -576,11 +576,12 @@
     <section id="view-convert" data-view="convert" hidden>
       <h1 class="view-title" tabindex="-1">Convert units</h1>
       <form id="cv-tabs" novalidate>
-        <fieldset class="seg seg3">
+        <fieldset class="seg seg4">
           <legend class="sr">What to convert</legend>
           <label><input type="radio" name="cvtab" value="mgml" checked><span>mg and ml</span></label>
           <label><input type="radio" name="cvtab" value="units"><span>Units</span></label>
-          <label><input type="radio" name="cvtab" value="time"><span>Hours and min</span></label>
+          <label><input type="radio" name="cvtab" value="time"><span>Hours</span></label>
+          <label><input type="radio" name="cvtab" value="half"><span>Half-life</span></label>
         </fieldset>
       </form>
 
@@ -658,6 +659,7 @@
               <optgroup label="Weight"><option>kg</option><option selected>g</option><option>mg</option><option>mcg</option><option>lb</option><option value="gr">grains</option></optgroup>
               <optgroup label="Volume"><option>L</option><option>ml</option><option value="cc">cc</option><option value="ul">µL (microlitres)</option><option value="tsp">teaspoons</option><option value="tbsp">tablespoons</option><option value="oz">ounces</option><option value="cup">cups</option></optgroup>
               <optgroup label="Time"><option>hours</option><option>minutes</option></optgroup>
+              <optgroup label="Temperature"><option value="c">°C</option><option value="f">°F</option></optgroup>
             </select>
           </div>
           <div class="field">
@@ -666,6 +668,7 @@
               <optgroup label="Weight"><option>kg</option><option>g</option><option selected>mg</option><option>mcg</option><option>lb</option><option value="gr">grains</option></optgroup>
               <optgroup label="Volume"><option>L</option><option>ml</option><option value="cc">cc</option><option value="ul">µL (microlitres)</option><option value="tsp">teaspoons</option><option value="tbsp">tablespoons</option><option value="oz">ounces</option><option value="cup">cups</option></optgroup>
               <optgroup label="Time"><option>hours</option><option>minutes</option></optgroup>
+              <optgroup label="Temperature"><option value="c">°C</option><option value="f">°F</option></optgroup>
             </select>
           </div>
           <div class="actions">
@@ -706,6 +709,41 @@
           </div>
         </form>
         <div id="cv-time-result" aria-live="polite"></div>
+      </section>
+
+      <!-- half-life -->
+      <section class="calc" id="cv-half" aria-labelledby="cv-half-title" hidden>
+        <h2 id="cv-half-title">How much drug is left?</h2>
+        <p class="muted">The half-life is the time it takes for half of the drug to leave the body.</p>
+        <form id="cv-half-form" novalidate>
+          <div class="field">
+            <label for="hl-amount">Starting amount (the dose given)</label>
+            <div class="pair">
+              <input id="hl-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500">
+              <select id="hl-unit" aria-label="Unit"><option>mg</option><option>mcg</option><option>g</option><option>units</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="hl-half">Half-life</label>
+            <div class="pair">
+              <input id="hl-half" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5">
+              <select id="hl-hunit" aria-label="Half-life unit"><option>hours</option><option>minutes</option><option>days</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="hl-time">Time since the dose</label>
+            <div class="pair">
+              <input id="hl-time" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20">
+              <select id="hl-tunit" aria-label="Time unit"><option>hours</option><option>minutes</option><option>days</option></select>
+            </div>
+            <p class="muted">Asked “after 4 half-lives”? Time = 4 × half-life.</p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">Calculate</button>
+            <button type="button" id="hl-clear" class="ghost">Clear</button>
+          </div>
+        </form>
+        <div id="hl-result" aria-live="polite"></div>
       </section>
     </section>
 
@@ -860,8 +898,8 @@
         <p>The formulas, lessons and practice questions were reviewed by a nursing tutor and a pharmacist (December 2026). New content shows a <strong>Draft</strong> label until it is reviewed.</p>
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
-      <p class="brand">Powered by FWXplus <span class="build">· v0.26</span></p>
-      <p class="muted">Version 0.26 (Which formula do I use?)</p>
+      <p class="brand">Powered by FWXplus <span class="build">· v0.27</span></p>
+      <p class="muted">Version 0.27 (Multi-step questions, half-life, temperature)</p>
     </section>
   </main>
 
@@ -869,7 +907,7 @@
 
   <footer>
     <p class="note">For learning only. Always check doses with your tutor and your hospital’s protocol.</p>
-    <p class="brand">Powered by FWXplus <span class="build">· v0.26</span></p>
+    <p class="brand">Powered by FWXplus <span class="build">· v0.27</span></p>
   </footer>
 
   <script src="js/mode.js"></script>
@@ -885,6 +923,7 @@
   <script src="js/drip.js"></script>
   <script src="js/weight.js"></script>
   <script src="js/convert.js"></script>
+  <script src="js/halflife.js"></script>
   <script src="js/qkinds.js"></script>
   <script src="js/drills.js"></script>
   <script src="js/grader.js"></script>
