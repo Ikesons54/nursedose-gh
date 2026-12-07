@@ -1,19 +1,49 @@
 # NurseDose GH
 
-*Understand drug calculations. Don't cram them.*
+*Calculate. Understand. Practice. Improve.*
 
-A mobile-first, offline-ready web app (PWA) that teaches drug dose calculations step by step to nursing students in Ghana.
+A mobile-first, offline-first web app (PWA) that teaches medication and drug calculations step by step to nursing and midwifery students in Ghana. It shows every step with the reason behind it, the way students are taught in class.
 
-Powered by FWXplus.
+Powered by FWXplus (Frameworks x+).
 
-## Status
-Day 1 of the 8-day MVP plan: the live page is up. See `docs/ROADMAP.md`.
+**Build 0.25** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
+
+## What it does
+- **Calculate:** dose calculator (Desired dose ÷ Dose on hand × Quantity, with ratio and proportion), weight-based dose, safe dose check, child dose rules (Young, Fried, Clark, body surface area), IV fluids (flow rate, drops per minute, time, volume given), drug drips (units, mg, mcg, per kg, per minute), and unit converters (metric, grains, household measures, hours and minutes).
+- **Learn:** 13 short lessons and 31 formulas, each with checked worked examples.
+- **Practice:** 100 questions in 7 topics, Easy / Intermediate / Difficult levels, fresh numbers, Mastery mode, timed challenges and Exam mode.
+- **Progress:** study streak, exam readiness, saved items and a mistake list, backed up to an optional account.
+- Works offline once opened. Student and Professional modes.
+
+## Content sources
+- A Ghana nursing school textbook (dose calculation chapter: D/H × Q, Young’s and Clark’s rules).
+- *Dosage Calculation – Study Guide*, Y. Obirikorang, Department of Nursing and Midwifery, Garden City University College.
+- Reviewed by a nursing tutor and a pharmacist (round 1, December 2026). New questions show **Draft** until reviewed.
+
+## Folders
+| Folder | What is in it |
+|---|---|
+| root | `index.html` (the app), `sw.js` (offline cache, must stay in the root), `manifest.json`, `.nojekyll`, `README.md` |
+| `js/` | Logic modules (calculator, iv, drip, weight, safedose, childdose, convert, grader, drills, results, saved, cloud) and screens. `config.js` holds the Supabase URL and the **publishable** key; the app needs it to load |
+| `css/` | `styles.css` |
+| `data/` | `formulas.json`, `lessons.json`, `sources.json`, and `questions/` (one file per topic) |
+| `icons/` | App icons |
+| `tests/` | Automatic tests (run with Node) |
+| `docs/` | `PRD.md` (product requirements and status), `ROADMAP.md` (to-do list), `supabase/` (database setup and updates) |
 
 ## Run it
-Open `index.html`, or turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
+- **Online:** turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
+- **On a computer:** serve the folder, for example `python3 -m http.server`, then open http://localhost:8000. The offline cache and the data files need a web server.
+- **Tests:** `for t in tests/*.test.js; do node $t; done` (needs Node.js; nothing else to install).
 
-## MVP scope
-Dose calculator, step-by-step tutor, preloaded Ghana exam-style questions (tablets, syrups, injections), offline support.
+## Updating the app on GitHub
+1. Upload all the changed files for a build at the same time (Add file → Upload files, one folder at a time).
+2. Upload `index.html` and `sw.js` last.
+3. Open the app twice with internet. The footer shows the build number (for example v0.25).
+4. If a red notice says a file could not load, that file is missing or misspelt in the repo. Upload it again into the right folder.
+
+## Accounts (optional)
+Supabase project "NurseDose". The app uses only the publishable key in `js/config.js`, which is meant to be public; row level security protects each person’s data. **Never put the secret or `service_role` key in this repo.** Setup steps are in `docs/supabase/README.md`.
 
 ## Safety
-For learning only. Doses must be checked with a tutor and hospital protocol.
+For learning only. NurseDose GH never suggests a dose or a safe range: students type them from the drug reference, and the app does the arithmetic and explains it. Always check doses with a tutor, a second nurse and hospital protocol. No patient data is stored.
