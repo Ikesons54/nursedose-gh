@@ -6,9 +6,10 @@ A mobile-first, offline-first web app (PWA) that teaches medication and drug cal
 
 Powered by FWXplus (Frameworks x+).
 
-**Build 0.25** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
+**Build 0.26** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
 
 ## What it does
+- **Which formula do I use?** answer two questions (or search) and the app names the formula and opens the right calculator.
 - **Calculate:** dose calculator (Desired dose ÷ Dose on hand × Quantity, with ratio and proportion), weight-based dose, safe dose check, child dose rules (Young, Fried, Clark, body surface area), IV fluids (flow rate, drops per minute, time, volume given), drug drips (units, mg, mcg, per kg, per minute), and unit converters (metric, grains, household measures, hours and minutes).
 - **Learn:** 13 short lessons and 31 formulas, each with checked worked examples.
 - **Practice:** 100 questions in 7 topics, Easy / Intermediate / Difficult levels, fresh numbers, Mastery mode, timed challenges and Exam mode.
