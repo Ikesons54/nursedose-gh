@@ -1,6 +1,15 @@
 {
-  "checked": "27 November 2026",
+  "checked": "7 December 2026",
   "sources": [
+    {
+      "id": "gcuc-dosage-guide",
+      "title": "Dosage Calculation – Study Guide",
+      "publisher": "Y. Obirikorang, Department of Nursing and Midwifery, School of Health and Allied Sciences, Garden City University College (Pharmacology, Therapeutics and Pharmacovigilance)",
+      "edition": "Study guide (PDF), shared by a student, December 2026",
+      "url": "",
+      "note": "Used for: D/H × Q wording, ratio and proportion, conversion table (grains, household measures), Young’s, Fried’s and Clark’s rules (pounds and kg versions), body surface area, safe dose range, drip rate, flow rate, volume infused, drug drips and the rounding rules. Questions are written in the app’s own words; numbers from the guide’s worked examples are used where marked.",
+      "usedInApp": true
+    },
     {
       "id": "stg-2017",
       "title": "Standard Treatment Guidelines",

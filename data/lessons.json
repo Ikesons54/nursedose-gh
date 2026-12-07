@@ -104,7 +104,7 @@
           ]
         }
       ],
-      "status": "draft",
+      "status": "approved",
       "set": {
         "conversion": true,
         "categories": [
@@ -120,7 +120,7 @@
       "id": "l2",
       "title": "The dose formula",
       "minutes": 5,
-      "summary": "Work out ml or tablets from the order and the stock.",
+      "summary": "Work out ml, tablets or capsules from the desired dose and the dose on hand.",
       "try": {
         "label": "Open the calculator",
         "route": "calculator"
@@ -134,11 +134,11 @@
         {
           "type": "idea",
           "title": "What the words mean",
-          "text": "Ordered is what the doctor wants. Stock is what the label says. Volume is the amount of liquid the stock is in.",
-          "formula": "Ordered ÷ Stock × Volume",
+          "text": "The desired dose is what the doctor ordered. The dose on hand is what the label says (the stock). The quantity is the amount of liquid the dose on hand comes in.",
+          "formula": "Desired dose ÷ Dose on hand × Quantity",
           "points": [
-            "For tablets there is no volume: Ordered ÷ Stock",
-            "Some books write it as Desired ÷ Have × Quantity (D/H × Q). It is the same thing: Desired = Ordered, Have = Stock, Quantity = Volume.",
+            "For tablets and capsules there is no quantity: Desired dose ÷ Dose on hand",
+            "Some books call it Ordered ÷ Stock × Volume. It is the same thing.",
             "Make the units match before you divide",
             "You can also solve it by ratio and proportion. Both ways give the same answer."
           ]
@@ -146,7 +146,7 @@
         {
           "type": "example",
           "title": "Example: liquid",
-          "question": "Ordered 500 mg. Stock 1000 mg in 2 ml.",
+          "question": "Desired dose 500 mg. Dose on hand 1000 mg in 2 ml.",
           "steps": [
             "500 ÷ 1000 = 0.5",
             "0.5 × 2 = 1"
@@ -162,7 +162,7 @@
         {
           "type": "example",
           "title": "Same example by ratio and proportion",
-          "question": "Ordered 500 mg. Stock 1000 mg in 2 ml.",
+          "question": "Desired dose 500 mg. Dose on hand 1000 mg in 2 ml.",
           "steps": [
             "1000 mg is in 2 ml",
             "500 mg is in x ml",
@@ -178,23 +178,39 @@
         },
         {
           "type": "example",
-          "title": "Example: tablets",
-          "question": "Ordered 1000 mg. Stock 500 mg tablets.",
+          "title": "Example: capsules",
+          "question": "Give 500 mg of ampicillin. The dose on hand is 250 mg capsules.",
           "steps": [
-            "1000 ÷ 500 = 2"
+            "500 ÷ 250 = 2"
           ],
-          "answer": "2 tablets",
+          "answer": "2 capsules",
           "checks": [
             {
-              "expr": "1000/500",
+              "expr": "500/250",
               "result": 2
             }
           ]
         },
         {
           "type": "example",
+          "title": "Example: injection from a multidose vial",
+          "question": "Give 40 mg of gentamicin. The vial strength is 80 mg in 2 ml.",
+          "steps": [
+            "40 ÷ 80 = 0.5",
+            "0.5 × 2 = 1"
+          ],
+          "answer": "1 ml",
+          "checks": [
+            {
+              "expr": "40/80*2",
+              "result": 1
+            }
+          ]
+        },
+        {
+          "type": "example",
           "title": "Example: units differ",
-          "question": "Ordered 0.5 g. Stock 250 mg in 5 ml.",
+          "question": "Desired dose 0.5 g. Dose on hand 250 mg in 5 ml.",
           "steps": [
             "Change 0.5 g to mg: 0.5 × 1000 = 500 mg",
             "500 ÷ 250 = 2",
@@ -217,8 +233,8 @@
           "title": "Common mistakes",
           "items": [
             "Not making the units match first.",
-            "Dividing the wrong way round. Ordered goes on top.",
-            "Forgetting to multiply by the volume."
+            "Dividing the wrong way round. The desired dose goes on top.",
+            "Forgetting to multiply by the quantity."
           ]
         },
         {
@@ -226,30 +242,30 @@
           "title": "Check yourself",
           "items": [
             {
-              "text": "Ordered 250 mg. Stock 125 mg in 5 ml. How many ml?",
+              "text": "Desired dose 250 mg. Dose on hand 125 mg in 5 ml. How many ml?",
               "unit": "ml",
               "expected": 10,
               "expr": "250/125*5",
-              "hint": "Ordered ÷ Stock × Volume: 250 ÷ 125 × 5."
+              "hint": "Desired dose ÷ Dose on hand × Quantity: 250 ÷ 125 × 5."
             },
             {
-              "text": "Ordered 0.5 g. Stock 250 mg tablets. How many tablets?",
+              "text": "Desired dose 0.5 g. Dose on hand 250 mg tablets. How many tablets?",
               "unit": "tablets",
               "expected": 2,
               "expr": "500/250",
               "hint": "Change 0.5 g to 500 mg first, then divide."
             },
             {
-              "text": "Ordered 15 mg. Stock 5 mg in 1 ml. How many ml?",
+              "text": "Desired dose 15 mg. Dose on hand 5 mg in 1 ml. How many ml?",
               "unit": "ml",
               "expected": 3,
               "expr": "15/5*1",
-              "hint": "Ordered ÷ Stock × Volume: 15 ÷ 5 × 1."
+              "hint": "Desired dose ÷ Dose on hand × Quantity: 15 ÷ 5 × 1."
             }
           ]
         }
       ],
-      "status": "draft",
+      "status": "approved",
       "set": {
         "categories": [
           "tablets",
@@ -364,7 +380,7 @@
           ]
         }
       ],
-      "status": "draft",
+      "status": "approved",
       "set": {
         "kinds": [
           "unit",
@@ -482,7 +498,7 @@
           ]
         }
       ],
-      "status": "draft",
+      "status": "approved",
       "set": {
         "categories": [
           "iv"
@@ -597,7 +613,7 @@
           ]
         }
       ],
-      "status": "draft",
+      "status": "approved",
       "set": {
         "categories": [
           "iv"
@@ -643,7 +659,7 @@
         {
           "type": "example",
           "title": "Example: mg to ml",
-          "question": "Order 150 mg. Stock 250 mg in 5 ml.",
+          "question": "Desired dose 150 mg. Dose on hand 250 mg in 5 ml.",
           "steps": [
             "Strength in 1 ml: 250 ÷ 5 = 50 mg per ml",
             "150 ÷ 50 = 3"
@@ -733,7 +749,7 @@
           ]
         }
       ],
-      "status": "draft",
+      "status": "approved",
       "set": {
         "categories": [
           "mgml"
@@ -868,12 +884,605 @@
           ]
         }
       ],
-      "status": "draft",
+      "status": "approved",
       "set": {
         "categories": [
           "weight"
         ]
       }
+    },
+    {
+      "id": "l9",
+      "title": "Child dose rules: Young, Fried and Clark",
+      "minutes": 5,
+      "summary": "Work out a child’s dose from the average adult dose, by age or by weight.",
+      "try": {
+        "label": "Open Child dose rules",
+        "route": "child"
+      },
+      "practise": {
+        "label": "Practise child dose rules",
+        "route": "practice-mode",
+        "category": "child"
+      },
+      "set": {
+        "categories": [
+          "child"
+        ],
+        "rules": [
+          "young",
+          "fried",
+          "clark"
+        ]
+      },
+      "status": "approved",
+      "pages": [
+        {
+          "type": "idea",
+          "title": "Two rules from the adult dose",
+          "text": "Some questions give the average adult dose and ask for a child’s dose. Young’s rule uses the age in years (1 to 12). Fried’s rule uses the age in months (under 1 year). Clark’s rule uses the weight.",
+          "formula": "Child dose = Age in years ÷ (Age in years + 12) × Adult dose",
+          "points": [
+            "Fried’s rule: Infant’s dose = Age in months ÷ 150 × Average adult dose",
+            "Clark’s rule: Weight in pounds ÷ 150 × Average adult dose, or Weight in kg ÷ 68 × Average adult dose",
+            "The child dose is always less than the adult dose",
+            "These rules are taught for class and exams. On the ward, a child’s dose usually comes from the dose per kg in the drug reference"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: Young’s rule",
+          "question": "A 3-year-old child needs drug X. The adult dose is 100 mg.",
+          "steps": [
+            "Bottom line: 3 + 12 = 15",
+            "3 ÷ 15 × 100 = 20"
+          ],
+          "answer": "20 mg",
+          "checks": [
+            {
+              "expr": "3/(3+12)*100",
+              "result": 20
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: Fried’s rule",
+          "question": "A 4-month-old baby. The average adult dose is 600 mg.",
+          "steps": [
+            "4 × 600 = 2400",
+            "2400 ÷ 150 = 16"
+          ],
+          "answer": "16 mg",
+          "checks": [
+            {
+              "expr": "4/150*600",
+              "result": 16
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: Clark’s rule",
+          "question": "The same child weighs 30 pounds. The adult dose is 100 mg.",
+          "steps": [
+            "30 ÷ 150 = 0.2",
+            "0.2 × 100 = 20"
+          ],
+          "answer": "20 mg",
+          "checks": [
+            {
+              "expr": "30/150*100",
+              "result": 20
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: weight in kg",
+          "question": "A child weighs 38 kg. The average adult dose is 600 mg. Use Clark’s rule.",
+          "steps": [
+            "With kg, divide by 68: 38 ÷ 68 × 600 = 335.29"
+          ],
+          "answer": "335.29 mg (about 335 mg)",
+          "checks": [
+            {
+              "expr": "38/68*600",
+              "result": 335.29
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "title": "Common mistakes",
+          "items": [
+            "Forgetting to add 12 to the age in Young’s rule.",
+            "Using the age in years, or dividing by 12, in Fried’s rule. Use months and 150.",
+            "Dividing kg by 150 in Clark’s rule. Pounds go with 150; kg go with 68.",
+            "Turning the fraction upside down. If your answer is bigger than the adult dose, check again."
+          ]
+        },
+        {
+          "type": "check",
+          "title": "Check yourself",
+          "items": [
+            {
+              "text": "A 6-year-old child. The adult dose is 360 mg. Use Young’s rule. How many mg?",
+              "unit": "mg",
+              "expected": 120,
+              "expr": "6/(6+12)*360",
+              "hint": "6 + 12 = 18. Then 6 ÷ 18 × 360."
+            },
+            {
+              "text": "A child weighs 45 pounds. The adult dose is 500 mg. Use Clark’s rule. How many mg?",
+              "unit": "mg",
+              "expected": 150,
+              "expr": "45/150*500",
+              "hint": "45 ÷ 150 × 500."
+            },
+            {
+              "text": "A child weighs 17 kg. The average adult dose is 400 mg. Use Clark’s rule (kg version). How many mg?",
+              "unit": "mg",
+              "expected": 100,
+              "expr": "17/68*400",
+              "hint": "Kg go with 68: 17 ÷ 68 × 400."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l10",
+      "title": "Body surface area (BSA)",
+      "minutes": 6,
+      "summary": "Work out the BSA from weight and height, then the child’s dose.",
+      "try": {
+        "label": "Open Child dose rules",
+        "route": "child",
+        "part": "bsa"
+      },
+      "practise": {
+        "label": "Practise child dose rules",
+        "route": "practice-mode",
+        "category": "child"
+      },
+      "set": {
+        "categories": [
+          "child"
+        ],
+        "rules": [
+          "bsa"
+        ]
+      },
+      "status": "approved",
+      "pages": [
+        {
+          "type": "idea",
+          "title": "What BSA means",
+          "text": "Body surface area (BSA) is the area of the skin in square metres (m²). Many children’s medicines and cancer medicines are dosed by BSA. You work it out from the weight and the height.",
+          "formula": "BSA (m²) = √(Weight in kg × Height in cm ÷ 3600)",
+          "points": [
+            "Pounds and inches: BSA = √(Weight in pounds × Height in inches ÷ 3131)",
+            "Feet to inches: 1 foot = 12 inches",
+            "Child dose = BSA ÷ 1.73 × Average adult dose (1.73 m² is an average adult)",
+            "Order per m²: Dose = Dose per m² × BSA",
+            "Round the BSA to 2 decimal places, then use it"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: kg and cm",
+          "question": "A patient weighs 27.2 kg and is 91 cm tall.",
+          "steps": [
+            "27.2 × 91 = 2475.2",
+            "2475.2 ÷ 3600 = 0.6876",
+            "√0.6876 = 0.829, so 0.83 m²"
+          ],
+          "answer": "0.83 m²",
+          "checks": [
+            {
+              "expr": "sqrt(27.2*91/3600)",
+              "result": 0.83
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: pounds and feet",
+          "question": "A patient weighs 163 pounds and is 5 feet 7 inches tall.",
+          "steps": [
+            "5 × 12 = 60 inches, + 7 = 67 inches",
+            "163 × 67 = 10921",
+            "10921 ÷ 3131 = 3.488",
+            "√3.488 = 1.868, so 1.87 m²"
+          ],
+          "answer": "1.87 m²",
+          "checks": [
+            {
+              "expr": "5*12+7",
+              "result": 67
+            },
+            {
+              "expr": "sqrt(163*67/3131)",
+              "result": 1.87
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: dose per m²",
+          "question": "The order is 10 mg per m² per day. The child weighs 46 pounds and is 3 feet 9 inches.",
+          "steps": [
+            "3 × 12 + 9 = 45 inches",
+            "√(46 × 45 ÷ 3131) = √0.6611 = 0.81 m²",
+            "10 × 0.81 = 8.1"
+          ],
+          "answer": "8.1 mg per day",
+          "checks": [
+            {
+              "expr": "sqrt(46*45/3131)",
+              "result": 0.81
+            },
+            {
+              "expr": "10*0.81",
+              "result": 8.1
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: BSA rule",
+          "question": "A child’s BSA is 0.75 m². The usual adult dose is 500 mg.",
+          "steps": [
+            "0.75 ÷ 1.73 = 0.4335",
+            "0.4335 × 500 = 216.76"
+          ],
+          "answer": "216.76 mg (about 216.8 mg)",
+          "checks": [
+            {
+              "expr": "0.75/1.73*500",
+              "result": 216.76
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "title": "Common mistakes",
+          "items": [
+            "Using 3600 with pounds and inches. Pounds and inches use 3131.",
+            "Forgetting to change feet to inches.",
+            "Forgetting the square root.",
+            "Dividing by 1.73 for an order written per m². Per m² means multiply by the BSA."
+          ]
+        },
+        {
+          "type": "check",
+          "title": "Check yourself",
+          "items": [
+            {
+              "text": "A child weighs 16 kg and is 100 cm tall. What is the BSA? (2 decimal places)",
+              "unit": "m²",
+              "expected": 0.67,
+              "expr": "sqrt(16*100/3600)",
+              "hint": "16 × 100 = 1600. 1600 ÷ 3600 = 0.444. √0.444 = 0.67."
+            },
+            {
+              "text": "A child’s BSA is 0.88 m². The normal adult dose is 125 mg. How many mg? (2 decimal places)",
+              "unit": "mg",
+              "expected": 63.58,
+              "expr": "0.88/1.73*125",
+              "hint": "0.88 ÷ 1.73 × 125."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l11",
+      "title": "Is the dose safe?",
+      "minutes": 5,
+      "summary": "Work out the safe range for the patient’s weight and compare the order.",
+      "try": {
+        "label": "Open the safe dose check",
+        "route": "weight",
+        "part": "safe"
+      },
+      "practise": {
+        "label": "Practise weight-based doses",
+        "route": "practice-mode",
+        "category": "weight"
+      },
+      "set": {
+        "kinds": [
+          "safe"
+        ]
+      },
+      "status": "approved",
+      "pages": [
+        {
+          "type": "idea",
+          "title": "Three steps",
+          "text": "Children’s doses are usually given as a range per kg. A dose below or above the range is not safe. Take the range from your drug reference, never from memory.",
+          "formula": "Safe range = Weight in kg × Safe dose per kg (low and high)",
+          "points": [
+            "1. Multiply the weight by the low and the high safe dose",
+            "2. If the range is per day, divide by the number of doses a day (24 ÷ hours between doses)",
+            "3. Compare the ordered dose with the range. Inside = safe. Below or above = not safe",
+            "Put the order in the same unit first (2 g = 2000 mg)"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: not safe",
+          "question": "Order: cefuroxime 2 g every 8 hours. Safe dose: 75 to 150 mg per kg per day. Patient: 30 kg.",
+          "steps": [
+            "30 × 75 = 2250 mg and 30 × 150 = 4500 mg per day",
+            "24 ÷ 8 = 3 doses. 2250 ÷ 3 = 750 and 4500 ÷ 3 = 1500 mg per dose",
+            "2 g = 2000 mg, which is more than 1500"
+          ],
+          "answer": "Not safe: above the range",
+          "checks": [
+            {
+              "expr": "30*75/3",
+              "result": 750
+            },
+            {
+              "expr": "30*150/3",
+              "result": 1500
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: compare per day",
+          "question": "Ibuprofen 300 mg every 4 hours for a 6 kg infant. The label says 75 to 150 mg per kg per day.",
+          "steps": [
+            "6 × 75 = 450 and 6 × 150 = 900 mg per day",
+            "24 ÷ 4 = 6 doses. 300 × 6 = 1800 mg per day",
+            "1800 is more than 900"
+          ],
+          "answer": "Not safe: above the range",
+          "checks": [
+            {
+              "expr": "6*150",
+              "result": 900
+            },
+            {
+              "expr": "300*24/4",
+              "result": 1800
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "title": "Common mistakes",
+          "items": [
+            "Comparing a single dose with the range for a whole day.",
+            "Forgetting to change g to mg before comparing.",
+            "Using pounds as if they were kg."
+          ]
+        },
+        {
+          "type": "check",
+          "title": "Check yourself",
+          "items": [
+            {
+              "text": "Safe dose 6 to 12 mg per kg per day, once a day. The child weighs 19.5 kg. What is the highest safe dose in mg?",
+              "unit": "mg",
+              "expected": 234,
+              "expr": "19.5*12",
+              "hint": "19.5 × 12."
+            },
+            {
+              "text": "Safe dose 20 to 40 mg per kg per day, every 12 hours. The child weighs 15 kg. What is the highest safe single dose in mg?",
+              "unit": "mg",
+              "expected": 300,
+              "expr": "15*40/2",
+              "hint": "15 × 40 = 600 mg a day, ÷ 2 doses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l12",
+      "title": "Drug drips (infusions)",
+      "minutes": 6,
+      "summary": "Set the pump rate for a medicine in a bag, or find the dose being given.",
+      "try": {
+        "label": "Open Drug drips",
+        "route": "iv",
+        "part": "drip"
+      },
+      "practise": {
+        "label": "Practise IV and time",
+        "route": "practice-mode",
+        "category": "iv"
+      },
+      "set": {
+        "kinds": [
+          "drip"
+        ]
+      },
+      "status": "approved",
+      "pages": [
+        {
+          "type": "idea",
+          "title": "Concentration first",
+          "text": "Drugs like heparin, dopamine and dobutamine are mixed in a bag and run on a pump. First find how much drug is in each ml, then how many ml hold the dose for an hour.",
+          "formula": "Rate (ml per hour) = Dose per hour ÷ Concentration per ml",
+          "points": [
+            "Concentration per ml = Amount of drug ÷ Volume of fluid",
+            "Dose per kg? Multiply by the weight in kg",
+            "Dose per minute? Multiply by 60 to get per hour",
+            "Use the same unit for the bag and the order (1 mg = 1000 mcg)",
+            "The other way: Dose per hour = Rate (ml per hour) × Concentration per ml"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: units per hour",
+          "question": "Heparin 200 units per hour. The bag is 20,000 units in 500 ml.",
+          "steps": [
+            "20000 ÷ 500 = 40 units per ml",
+            "200 ÷ 40 = 5"
+          ],
+          "answer": "5 ml per hour",
+          "checks": [
+            {
+              "expr": "20000/500",
+              "result": 40
+            },
+            {
+              "expr": "200/40",
+              "result": 5
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: mcg per kg per minute",
+          "question": "Dopamine 15 mcg per kg per minute for an 85 kg patient. The bag is 320 mg in 100 ml.",
+          "steps": [
+            "Dose per hour: 15 × 85 × 60 = 76500 mcg = 76.5 mg",
+            "Concentration: 320 ÷ 100 = 3.2 mg per ml",
+            "76.5 ÷ 3.2 = 23.9"
+          ],
+          "answer": "23.9 ml per hour",
+          "checks": [
+            {
+              "expr": "15*85*60/1000",
+              "result": 76.5
+            },
+            {
+              "expr": "76.5/3.2",
+              "result": 23.91
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example: dose being given",
+          "question": "Nitroglycerin 50 mg in 250 ml runs at 8 ml per hour.",
+          "steps": [
+            "50 ÷ 250 = 0.2 mg per ml",
+            "8 × 0.2 = 1.6"
+          ],
+          "answer": "1.6 mg per hour",
+          "checks": [
+            {
+              "expr": "8*50/250",
+              "result": 1.6
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "title": "Common mistakes",
+          "items": [
+            "Forgetting to change mg to mcg (or mcg to mg).",
+            "Forgetting × 60 when the order is per minute.",
+            "Forgetting the weight when the order is per kg."
+          ]
+        },
+        {
+          "type": "check",
+          "title": "Check yourself",
+          "items": [
+            {
+              "text": "Fentanyl 1 mg in 100 ml. The order is 200 mcg per hour. What rate in ml per hour?",
+              "unit": "ml/hr",
+              "expected": 20,
+              "expr": "200/(1000/100)",
+              "hint": "1 mg = 1000 mcg, so 10 mcg per ml. 200 ÷ 10."
+            },
+            {
+              "text": "Heparin 25,000 units in 500 ml must run at 1000 units per hour. What rate in ml per hour?",
+              "unit": "ml/hr",
+              "expected": 20,
+              "expr": "1000/(25000/500)",
+              "hint": "25000 ÷ 500 = 50 units per ml. 1000 ÷ 50."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l13",
+      "title": "Rounding and writing answers",
+      "minutes": 3,
+      "summary": "The rules exams use: nearest tenth, whole drops, a zero before the point, no extra zeros.",
+      "try": {
+        "label": "Open the dose calculator",
+        "route": "calculator"
+      },
+      "practise": {
+        "label": "Practise mixed questions",
+        "route": "practice-mode",
+        "category": "all"
+      },
+      "set": {},
+      "status": "approved",
+      "pages": [
+        {
+          "type": "idea",
+          "title": "How to write a safe answer",
+          "text": "Your study guide marks an answer wrong if it is rounded or written the wrong way. These rules also keep patients safe.",
+          "formula": "Round medicine answers to the nearest tenth",
+          "points": [
+            "3.25 becomes 3.3. Round only at the end (round kg weights straight away)",
+            "IV drops are rounded to the nearest whole drop: 33.3 becomes 33",
+            "Less than 1? Always put a zero first: write 0.7, never .7",
+            "Never add zeros at the end: write 12.5, never 12.50",
+            "1,000 or more: use a comma, for example 4,500 mg",
+            "Always write the unit: 7 mg is not 7 ml"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example",
+          "question": "Your calculator shows 1.25 ml.",
+          "steps": [
+            "Nearest tenth: 1.25 becomes 1.3"
+          ],
+          "answer": "1.3 ml",
+          "checks": [
+            {
+              "expr": "1.25",
+              "result": 1.25
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "title": "Common mistakes",
+          "items": [
+            "Rounding in the middle of a sum, then again at the end.",
+            "Writing .5 instead of 0.5.",
+            "Leaving out the unit."
+          ]
+        },
+        {
+          "type": "check",
+          "title": "Check yourself",
+          "items": [
+            {
+              "text": "Round 20.83 drops per minute the way IV answers are rounded.",
+              "unit": "drops/min",
+              "expected": 21,
+              "expr": "21",
+              "hint": "Drops are rounded to the nearest whole drop."
+            },
+            {
+              "text": "Round 54.54 mg to the nearest tenth.",
+              "unit": "mg",
+              "expected": 54.5,
+              "expr": "54.5",
+              "hint": "Look at the hundredths: 4 rounds down."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "l8",
@@ -903,7 +1512,7 @@
         {
           "type": "example",
           "title": "Example 1",
-          "question": "Ordered 50 mg. Stock 100 mg tablets.",
+          "question": "Desired dose 50 mg. Dose on hand 100 mg tablets.",
           "steps": [
             "50 ÷ 100 = 0.5 tablet",
             "The order is less than the stock, so less than 1 tablet makes sense"
@@ -919,7 +1528,7 @@
         {
           "type": "example",
           "title": "Example 2",
-          "question": "Ordered 400 mg. Stock 500 mg in 10 ml.",
+          "question": "Desired dose 400 mg. Dose on hand 500 mg in 10 ml.",
           "steps": [
             "400 ÷ 500 × 10 = 8 ml",
             "Check backwards: 8 ml × 50 mg per ml = 400 mg"
@@ -955,14 +1564,14 @@
           "title": "Check yourself",
           "items": [
             {
-              "text": "Ordered 25 mg. Stock 50 mg tablets. How many tablets?",
+              "text": "Desired dose 25 mg. Dose on hand 50 mg tablets. How many tablets?",
               "unit": "tablets",
               "expected": 0.5,
               "expr": "25/50",
               "hint": "25 ÷ 50."
             },
             {
-              "text": "Ordered 2 g. Stock 500 mg tablets. How many tablets?",
+              "text": "Desired dose 2 g. Dose on hand 500 mg tablets. How many tablets?",
               "unit": "tablets",
               "expected": 4,
               "expr": "2000/500",
@@ -971,7 +1580,7 @@
           ]
         }
       ],
-      "status": "draft",
+      "status": "approved",
       "set": {}
     }
   ]
