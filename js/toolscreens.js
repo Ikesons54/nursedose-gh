@@ -67,7 +67,7 @@
   (function () {
     var tabsForm = $('cv-tabs');
     if (!tabsForm) return;
-    var panels = { mgml: $('cv-mgml'), units: $('cv-units'), time: $('cv-time') };
+    var panels = { mgml: $('cv-mgml'), units: $('cv-units'), time: $('cv-time'), half: $('cv-half') };
 
     function showTab(name) {
       Object.keys(panels).forEach(function (k) { show(panels[k], k === name); });
@@ -75,6 +75,23 @@
       if (r) r.checked = true;
     }
     wire(tabsForm, 'cvtab', function () { showTab(radio(tabsForm, 'cvtab')); });
+
+    // ---- half-life
+    var hf = $('cv-half-form');
+    if (hf) {
+      var hres = $('hl-result');
+      hf.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var r = NS.halflife.calculateHalfLife({
+          amount: num('hl-amount'), unit: $('hl-unit').value,
+          halfLife: num('hl-half'), halfLifeUnit: $('hl-hunit').value,
+          time: num('hl-time'), timeUnit: $('hl-tunit').value
+        });
+        ui.renderResult(hres, r);
+        hres.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      $('hl-clear').addEventListener('click', function () { hf.reset(); hres.textContent = ''; $('hl-amount').focus(); });
+    }
 
     // ---- mg <-> ml
     var mm = $('cv-mgml-form');

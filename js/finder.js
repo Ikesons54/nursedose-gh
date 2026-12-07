@@ -134,6 +134,17 @@
       ]
     },
     {
+      key: 'left', label: 'How much drug is left in the body (half-life)', icon: 'clock',
+      gives: [
+        { key: 'halflife', label: 'The dose, the half-life and the time (or the number of half-lives)', example: '500 mg, half-life 5 hours, after 4 half-lives.',
+          result: { title: 'Half-life', formula: 'Number of half-lives = Time ÷ Half-life, then halve the dose that many times',
+            also: 'Amount left = Starting amount × (½) to the power of the number of half-lives',
+            why: 'Every half-life, half of what is in the body leaves.',
+            watch: 'Put the half-life and the time in the same unit (hours or minutes) first.',
+            open: { route: 'convert', tab: 'half' }, lesson: 'l14' } }
+      ]
+    },
+    {
       key: 'convert', label: 'Change one unit to another', icon: 'swap',
       gives: [
         { key: 'mass', label: 'Weights or volumes (g, mg, mcg, kg, pounds, grains, L, ml, spoons, ounces)', example: 'Change 0.5 g to mg.',
@@ -147,6 +158,11 @@
             why: 'An hour has 60 minutes.',
             watch: '0.75 hours is 45 minutes, not 75.',
             open: { route: 'convert', tab: 'time' }, lesson: 'l3' } },
+        { key: 'temp', label: 'A temperature (°C and °F)', example: 'Change 39 °C to °F.',
+          result: { title: 'Temperature', formula: '°F = (°C × 9 ÷ 5) + 32 · °C = (°F − 32) × 5 ÷ 9',
+            why: 'The two scales start at different points, so there is a + 32 or − 32 as well as a multiply.',
+            watch: 'Going to °C, take away 32 before you multiply.',
+            open: { route: 'convert', tab: 'units' }, lesson: 'l14' } },
         { key: 'strength', label: 'mg and ml, using the strength on the label', example: 'How many ml hold 150 mg of 250 mg in 5 ml?',
           result: { title: 'mg and ml', formula: 'ml = Amount (mg) ÷ Strength (mg per ml) · mg = Volume (ml) × Strength (mg per ml)',
             why: 'mg and ml are different kinds of unit; the strength links them.',

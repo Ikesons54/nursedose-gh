@@ -167,7 +167,7 @@
     stopTimer();
     session = {
       style: opts.style || 'normal', category: opts.category || 'all', level: opts.level || 'any', fresh: !!opts.fresh,
-      title: opts.title || '', items: opts.items, i: 0, score: 0, results: [], finished: false
+      title: opts.title || '', items: opts.items, i: 0, score: 0, results: [], finished: false, partIdx: 0, partResults: []
     };
     if (session.style === 'mastery') session.m = drills.masteryStart(session.items);
     if (session.items.length) renderQuestion();
@@ -212,6 +212,10 @@
     showPanel('quiz');
     quizEl.textContent = '';
     var q = currentQuestion();
+    var multi = kinds().kindOf(q) === 'multi';
+    if (!multi) { session.partIdx = 0; session.partResults = []; }
+    var pIdx = session.partIdx || 0;
+    var pq = multi ? kinds().partQuestion(q, pIdx) : q;    // the question being answered now
     if (session.title) quizEl.appendChild(el('p', 'pm-session-title', session.title));
     topBar();
 
@@ -225,7 +229,18 @@
       var item = drills.masteryCurrent(session.m);
       if (item.wrong) card.appendChild(el('p', 'pm-again', item.need === 2 ? 'This one came back. Get it right twice to master it.' : 'Nearly there. Get it right once more.'));
     }
-    card.appendChild(el('p', 'q-text', questionText(q)));
+    if (multi) {
+      card.appendChild(el('p', 'pm-multi-tag', 'Multi-step question · Part ' + (pIdx + 1) + ' of ' + q.parts.length));
+      card.appendChild(el('p', 'q-text', q.text));
+      (session.partResults || []).forEach(function (pr, n) {
+        var done = el('p', 'pm-part-done ' + (pr.status === 'correct' ? 'ok' : 'no'));
+        done.textContent = (pr.status === 'correct' ? '\u2713 ' : '\u2717 ') + '(' + kinds().LETTERS[n] + ') ' + pr.ask + ' ' + pr.answer;
+        card.appendChild(done);
+      });
+      card.appendChild(el('p', 'q-text pm-part-ask', '(' + kinds().LETTERS[pIdx] + ') ' + pq.text));
+    } else {
+      card.appendChild(el('p', 'q-text', questionText(q)));
+    }
     if (q.status === 'draft') card.appendChild(el('p', 'q-draft', 'Draft: waiting for tutor review'));
 
     var form = el('form', 'pm-form');
@@ -241,7 +256,7 @@
     input.setAttribute('autocomplete', 'off');
     input.placeholder = 'e.g. 2.5';
     pair.appendChild(input);
-    pair.appendChild(el('span', 'suffix', kinds().unit(q)));
+    pair.appendChild(el('span', 'suffix', kinds().unit(pq)));
     form.appendChild(pair);
     var check = el('button', 'primary pm-check', 'Check answer');
     check.type = 'submit';
@@ -264,7 +279,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (session.finished) return;
-      var res = grader.gradeAnswer(q, input.value);
+      var res = grader.gradeAnswer(pq, input.value);
       if (res.status === 'invalid') {
         fbBox.textContent = '';
         var warn = el('div', 'pm-fb wrong');
@@ -276,6 +291,7 @@
       }
       input.disabled = true;
       check.disabled = true;
+      if (multi) { partFeedback(fbBox, q, pq, res, input.value.trim()); return; }
       if (res.status === 'correct') session.score++;
       session.results.push({ q: q, typed: input.value.trim(), status: res.status });
       if (res.status !== 'correct' && NS.saved) NS.saved.addMistake(q, questionText(q), input.value.trim(), kinds().solve(q).answerText);
@@ -306,7 +322,12 @@
     det.appendChild(holder);
     box.appendChild(det);
     if (NS.star) box.appendChild(NS.star('questions', { id: q.id, title: q.drug, data: q.generated ? q : null }));
+    proceed(box, q, right);
+    fb.focus();
+  }
 
+  // After a whole question is answered: mastery bookkeeping and the Next button.
+  function proceed(box, q, right) {
     var last;
     if (session.style === 'mastery') {
       var before = session.m.done.length;
@@ -318,15 +339,57 @@
     }
     box.appendChild(button(last ? 'See my results' : 'Next question', 'primary pm-next', function () {
       if (session.style !== 'mastery') session.i++;
+      session.partIdx = 0;
+      session.partResults = [];
       if (last) renderResults(); else renderQuestion();
     }));
+  }
+
+  /* One part of a multi-step question answered. The question counts as right only if every part is right. */
+  function partFeedback(box, q, pq, res, typed) {
+    box.textContent = '';
+    var solution = kinds().solve(pq);
+    var right = res.status === 'correct';
+    var answerText = pq.kind === 'safe' ? pq.expected + ' ' + pq.unit : solution.answerText;
+    session.partResults = session.partResults || [];
+    session.partResults.push({ status: res.status, typed: typed, ask: pq.text, answer: answerText });
+    var fb = el('div', 'pm-fb ' + res.status);
+    fb.setAttribute('tabindex', '-1');
+    fb.appendChild(el('strong', null, res.title));
+    fb.appendChild(el('p', null, res.message));
+    if (!right) fb.appendChild(el('p', 'pm-right', 'The answer is ' + answerText + '. Use it for the next part.'));
+    box.appendChild(fb);
+    var det = el('details', 'pm-steps');
+    det.open = !right;
+    det.appendChild(el('summary', null, 'See the steps for this part'));
+    var holder = el('div');
+    ui.renderResult(holder, solution);
+    det.appendChild(holder);
+    box.appendChild(det);
+
+    var lastPart = (session.partIdx || 0) >= q.parts.length - 1;
+    if (!lastPart) {
+      box.appendChild(button('Next part', 'primary pm-next', function () { session.partIdx = (session.partIdx || 0) + 1; renderQuestion(); }));
+      fb.focus();
+      return;
+    }
+    var allRight = session.partResults.every(function (r) { return r.status === 'correct'; });
+    var got = session.partResults.filter(function (r) { return r.status === 'correct'; }).length;
+    if (allRight) session.score++;
+    var typedAll = session.partResults.map(function (r, n) { return '(' + kinds().LETTERS[n] + ') ' + (r.typed || '-'); }).join('  ');
+    session.results.push({ q: q, typed: typedAll, status: allRight ? 'correct' : 'wrong' });
+    if (!allRight && NS.saved) NS.saved.addMistake(q, questionText(q), typedAll, kinds().solve(q).answerText);
+    box.appendChild(el('p', 'pm-multi-sum', allRight ? 'All ' + q.parts.length + ' parts right. Well done.' : got + ' of ' + q.parts.length + ' parts right. A multi-step question counts when every part is right.'));
+    if (NS.star) box.appendChild(NS.star('questions', { id: q.id, title: q.drug, data: q.generated ? q : null }));
+    proceed(box, q, allRight);
     fb.focus();
   }
 
   /* ---------- timed challenge ---------- */
   function nextTimedQuestion() {
-    var list = drills.makeSet({ bank: bank, category: session.category, level: session.level, count: 1, fresh: true });
-    if (!list.length) list = drills.makeSet({ bank: bank, category: session.category, level: 'any', count: 1, fresh: false });
+    var single = function (q) { return q.kind !== 'multi'; };
+    var list = drills.makeSet({ bank: bank, category: session.category, level: session.level, count: 1, fresh: true, filter: single });
+    if (!list.length) list = drills.makeSet({ bank: bank, category: session.category, level: 'any', count: 1, fresh: false, filter: single });
     return list[0];
   }
   function beginTimed(cat, level) {

@@ -50,6 +50,10 @@
       if (inp.strengthType === 'percent') s++;
       if (inp.amountUnit && inp.strengthUnit && inp.amountUnit !== inp.strengthUnit) s++;
       if (!exactTo(ans, 0)) s++;
+    } else if (k === 'halflife') {
+      s = 1;
+      var n = inp.time / inp.halfLife;
+      if ((inp.halfLifeUnit || 'hours') !== (inp.timeUnit || 'hours') || Math.abs(n - Math.round(n)) > 1e-9) s++;
     } else if (k === 'safe') {
       s = 1;
       if (inp.weightUnit === 'lb') s++;
@@ -72,6 +76,7 @@
   }
   function levelOf(q) {
     if (q.level && LEVELS.indexOf(q.level) !== -1) return q.level;
+    if (kinds.kindOf(q) === 'multi') return 'difficult';
     var s = score(q);
     return s === 0 ? 'easy' : s === 1 ? 'intermediate' : 'difficult';
   }
@@ -308,6 +313,8 @@
     if (SIZE[bi.from]) steps = range(0.5, 8, 0.5);
     if (bi.from === 'mg' && bi.to === 'mcg') steps = range(0.5, 500, 0.5);
     if (bi.from === 'g' && bi.to === 'kg') steps = range(50, 5000, 50);
+    if (bi.from === 'c') steps = range(35, 41, 0.5);
+    if (bi.from === 'f') steps = range(95, 105, 0.2);
     var tries = shuffle(steps, rand);
     for (var i = 0; i < tries.length; i++) {
       var q = clone(base);
@@ -316,7 +323,7 @@
       if (level !== 'easy' && exactTo(q.input.value, 0) && (bi.from === 'hours' || bi.from === 'minutes')) continue;
       var done = finish(base, q, level, Math.floor(rand() * 1e6));
       if (!done || !exactTo(done.expected, 2)) continue;
-      var NICE = { gr: 'grains', ul: 'microlitres (\u00B5L)', tsp: 'teaspoons', tbsp: 'tablespoons', oz: 'ounces', cup: 'cups', l: 'L' };
+      var NICE = { gr: 'grains', ul: 'microlitres (\u00B5L)', tsp: 'teaspoons', tbsp: 'tablespoons', oz: 'ounces', cup: 'cups', l: 'L', c: '\u00B0C', f: '\u00B0F' };
       done.text = 'Change ' + fmt(tries[i]) + ' ' + (NICE[bi.from] || bi.from) + ' to ' + (NICE[bi.to] || bi.to) + '.';
       return done;
     }
@@ -480,12 +487,34 @@
     return null;
   }
 
+  // Half-life: keep the half-life; change the amount and the time.
+  function halflifeVariant(base, level, rand) {
+    var bi = base.input;
+    var amounts = [100, 200, 250, 400, 500, 600, 800, 1000, 1200];
+    var counts = level === 'difficult' ? [0.5, 1.5, 2.5, 3.5] : level === 'easy' ? [1, 2, 3] : [2, 3, 4, 5];
+    var tries = [];
+    amounts.forEach(function (a) { counts.forEach(function (n) { tries.push([a, n]); }); });
+    tries = shuffle(tries, rand);
+    for (var i = 0; i < tries.length; i++) {
+      var q = clone(base), inp = q.input, a = tries[i][0], n = tries[i][1];
+      inp.amount = a; inp.time = round(bi.halfLife * n, 4); inp.timeUnit = inp.halfLifeUnit || 'hours';
+      if (sameNumbers(inp, bi)) continue;
+      var left = a * Math.pow(0.5, n);
+      if (level !== 'difficult' && !exactTo(left, 2)) continue;
+      var hu = inp.halfLifeUnit || 'hours';
+      q.text = fmt(a) + ' ' + inp.unit + ' of ' + base.drug.replace(/^Drug /, 'drug ').toLowerCase().replace(/^drug (\w)$/, function (m, l) { return 'drug ' + l.toUpperCase(); }) + ' is given. The half-life is ' + fmt(bi.halfLife) + ' ' + hu + '. How many ' + inp.unit + ' are left after ' + fmt(inp.time) + ' ' + hu + '?' + (exactTo(left, 2) ? '' : ' Round to 2 decimal places.');
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+
   function variant(base, level, rand) {
     rand = rand || Math.random;
     level = LEVELS.indexOf(level) !== -1 ? level : levelOf(base);
     var k = kinds.kindOf(base);
     if (k === 'time' && base.input.mode !== 'toDecimal') return null;
-    var fn = { dose: doseVariant, weight: weightVariant, mgml: mgmlVariant, iv: ['rate', 'drops', 'time'].indexOf(base.input && base.input.mode) !== -1 ? ivVariant : ivMoreVariant, unit: unitVariant, time: timeVariant, child: childVariant, safe: safeVariant, drip: dripVariant }[k];
+    var fn = { dose: doseVariant, weight: weightVariant, mgml: mgmlVariant, iv: ['rate', 'drops', 'time'].indexOf(base.input && base.input.mode) !== -1 ? ivVariant : ivMoreVariant, unit: unitVariant, time: timeVariant, child: childVariant, safe: safeVariant, drip: dripVariant, halflife: halflifeVariant }[k];
     if (!fn) return null;
     var out = fn(base, level, rand);
     // Some questions cannot be made harder or easier with sensible numbers (for example a bag

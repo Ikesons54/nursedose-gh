@@ -41,9 +41,10 @@
     gr: 'gr', grain: 'gr', grains: 'gr', cc: 'cc', ul: 'ul', '\u00B5l': 'ul', mcl: 'ul', microlitre: 'ul', microlitres: 'ul',
     tsp: 'tsp', teaspoon: 'tsp', teaspoons: 'tsp', tbsp: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp',
     oz: 'oz', ounce: 'oz', ounces: 'oz', cup: 'cup', cups: 'cup',
+    c: 'c', '\u00B0c': 'c', celsius: 'c', centigrade: 'c', f: 'f', '\u00B0f': 'f', fahrenheit: 'f',
     h: 'hours', hr: 'hours', hrs: 'hours', hour: 'hours', hours: 'hours', min: 'minutes', mins: 'minutes', minute: 'minutes', minutes: 'minutes'
   };
-  var LABELS = { kg: 'kg', g: 'g', mg: 'mg', mcg: 'mcg', lb: 'lb', gr: 'grains', l: 'L', ml: 'ml', cc: 'cc', ul: '\u00B5L', tsp: 'teaspoons', tbsp: 'tablespoons', oz: 'ounces', cup: 'cups', hours: 'hours', minutes: 'minutes' };
+  var LABELS = { kg: 'kg', g: 'g', mg: 'mg', mcg: 'mcg', lb: 'lb', gr: 'grains', l: 'L', ml: 'ml', cc: 'cc', ul: '\u00B5L', tsp: 'teaspoons', tbsp: 'tablespoons', oz: 'ounces', cup: 'cups', c: '\u00B0C', f: '\u00B0F', hours: 'hours', minutes: 'minutes' };
 
   function normUnit(u) {
     if (u === undefined || u === null) return null;
@@ -78,8 +79,36 @@
       why: label(from) + ' is smaller than ' + label(to) + ', so there are fewer ' + label(to) + '. Divide by ' + fmtSmart(inv) + '.' };
   }
 
+  /* Temperature is not a simple multiply: it has an offset (32). */
+  function convertTemp(value, f, t) {
+    if (!(typeof value === 'number' && isFinite(value))) return { ok: false, errors: ['Enter the temperature as a number.'] };
+    var steps = [step('Read the question', 'Change ' + fmtSmart(value) + ' ' + label(f) + ' to ' + label(t) + '.', 'Celsius and Fahrenheit start at different points, so you cannot just multiply.')];
+    var v;
+    if (f === t) v = value;
+    else if (f === 'c') {
+      v = value * 9 / 5 + 32;
+      steps.push(step('Formula', '°F = (°C × 9 ÷ 5) + 32', 'Multiply by 9 ÷ 5 (that is 1.8), then add 32.'));
+      steps.push(step('Put in the numbers', fmtSmart(value) + ' × 9 ÷ 5 = ' + fmtSmart(value * 9 / 5) + '. ' + fmtSmart(value * 9 / 5) + ' + 32 = ' + fmtSmart(v), 'Multiply first, then add 32.'));
+    } else {
+      v = (value - 32) * 5 / 9;
+      steps.push(step('Formula', '°C = (°F − 32) × 5 ÷ 9', 'Take away 32 first, then multiply by 5 ÷ 9.'));
+      steps.push(step('Put in the numbers', fmtSmart(value) + ' − 32 = ' + fmtSmart(value - 32) + '. ' + fmtSmart(value - 32) + ' × 5 ÷ 9 = ' + fmtSmart(v), 'Take away 32 before you multiply.'));
+    }
+    v = Number(v.toFixed(2));
+    var answerText = fmtSmart(v) + ' ' + label(t);
+    steps.push(step('Answer', answerText, 'This is the same temperature in ' + label(t) + '.'));
+    var warnings = [];
+    var c = t === 'c' ? v : f === 'c' ? value : null;
+    if (c !== null) steps.push(step('Check it makes sense', 'Normal body temperature is about 37 °C (98.6 °F).', 'A fever is about 38 °C (100.4 °F) or above.'));
+    return { ok: true, label: 'Answer', answer: v, answerText: answerText, steps: steps, warnings: warnings };
+  }
+
   function convertUnit(value, from, to) {
     var f = normUnit(from), t = normUnit(to);
+    if (f && t && (f === 'c' || f === 'f' || t === 'c' || t === 'f')) {
+      if (!((f === 'c' || f === 'f') && (t === 'c' || t === 'f'))) return { ok: false, errors: ['Temperature can only be changed to another temperature unit (°C or °F).'] };
+      return convertTemp(value, f, t);
+    }
     if (!(typeof value === 'number' && isFinite(value) && value >= 0)) return { ok: false, errors: ['Enter the amount as a number (0 or more).'] };
     if (!f || !t) return { ok: false, errors: ['Choose both units.'] };
     var ff = familyOf(f), tf = familyOf(t);

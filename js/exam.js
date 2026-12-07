@@ -47,7 +47,8 @@
     }
     return a;
   }
-  function poolFor(cat) { return bank.filter(function (q) { return cat === 'all' || q.category === cat; }); }
+  // Multi-step questions need several answers, so they stay in Practice mode, not in exams.
+  function poolFor(cat) { return bank.filter(function (q) { return (cat === 'all' || q.category === cat) && q.kind !== 'multi'; }); }
   function catInfo(key) { return CATS.filter(function (c) { return c.key === key; })[0]; }
   // With a level or fresh numbers, the exam is topped up with fresh-number questions,
   // so it always has its full length.
@@ -148,7 +149,7 @@
   }
 
   function begin(cat) {
-    var items = NS.drills ? NS.drills.makeSet({ bank: bank, category: cat, level: level, count: examSize(cat), fresh: fresh })
+    var items = NS.drills ? NS.drills.makeSet({ bank: bank, category: cat, level: level, count: examSize(cat), fresh: fresh, filter: function (q) { return q.kind !== 'multi'; } })
       : shuffle(poolFor(cat)).slice(0, examSize(cat));
     if (!items.length) return;
     var n = items.length;
