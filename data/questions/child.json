@@ -1,0 +1,395 @@
+{
+  "category": "child",
+  "questions": [
+    {
+      "id": "c01",
+      "drug": "Drug x",
+      "kind": "child",
+      "text": "A 3-year-old child needs drug X. The adult dose is 100 mg. Using Young's rule, what is the child's dose?",
+      "unit": "mg",
+      "expected": 20,
+      "input": {
+        "rule": "young",
+        "age": 3,
+        "adultDose": 100,
+        "unit": "mg"
+      },
+      "traps": [
+        {
+          "value": 25.0,
+          "reason": "young-twelve",
+          "hint": "Add 12 to the age for the bottom line: 3 + 12 = 15. Then 3 ÷ 15 × 100."
+        }
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c02",
+      "drug": "Drug y",
+      "kind": "child",
+      "text": "A 6-year-old child needs drug Y. The adult dose is 250 mg. Using Young's rule, what is the child's dose? Round to 2 decimal places.",
+      "unit": "mg",
+      "expected": 83.33,
+      "input": {
+        "rule": "young",
+        "age": 6,
+        "adultDose": 250,
+        "unit": "mg"
+      },
+      "traps": [
+        {
+          "value": 125.0,
+          "reason": "young-twelve",
+          "hint": "Add 12 to the age for the bottom line: 6 + 12 = 18. Then 6 ÷ 18 × 250."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "c03",
+      "drug": "Drug z",
+      "kind": "child",
+      "text": "A 4-year-old child needs drug Z. The adult dose is 500 mg. Using Young's rule, what is the child's dose?",
+      "unit": "mg",
+      "expected": 125,
+      "input": {
+        "rule": "young",
+        "age": 4,
+        "adultDose": 500,
+        "unit": "mg"
+      },
+      "traps": [
+        {
+          "value": 166.67,
+          "reason": "young-twelve",
+          "hint": "Add 12 to the age for the bottom line: 4 + 12 = 16. Then 4 ÷ 16 × 500."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "c04",
+      "drug": "Drug x",
+      "kind": "child",
+      "text": "An 8-year-old child needs drug X. The adult dose is 300 mg. Using Young's rule, what is the child's dose?",
+      "unit": "mg",
+      "expected": 120,
+      "input": {
+        "rule": "young",
+        "age": 8,
+        "adultDose": 300,
+        "unit": "mg"
+      },
+      "traps": [
+        {
+          "value": 200.0,
+          "reason": "young-twelve",
+          "hint": "Add 12 to the age for the bottom line: 8 + 12 = 20. Then 8 ÷ 20 × 300."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "c05",
+      "drug": "Drug x",
+      "kind": "child",
+      "text": "A child weighs 30 pounds and needs drug X. The adult dose is 100 mg. Using Clark's rule, what is the child's dose?",
+      "unit": "mg",
+      "expected": 20,
+      "input": {
+        "rule": "clark",
+        "weight": 30,
+        "weightUnit": "lb",
+        "adultDose": 100,
+        "unit": "mg"
+      },
+      "traps": [],
+      "status": "approved"
+    },
+    {
+      "id": "c06",
+      "drug": "Drug y",
+      "kind": "child",
+      "text": "A child weighs 45 pounds and needs drug Y. The adult dose is 500 mg. Using Clark's rule, what is the child's dose?",
+      "unit": "mg",
+      "expected": 150,
+      "input": {
+        "rule": "clark",
+        "weight": 45,
+        "weightUnit": "lb",
+        "adultDose": 500,
+        "unit": "mg"
+      },
+      "traps": [],
+      "status": "draft"
+    },
+    {
+      "id": "c07",
+      "drug": "Drug z",
+      "kind": "child",
+      "text": "A child weighs 15 kg and needs drug Z. The adult dose is 250 mg. Using Clark's rule (kg version), what is the child's dose? Round to 2 decimal places.",
+      "unit": "mg",
+      "expected": 55.15,
+      "input": {
+        "rule": "clark",
+        "weight": 15,
+        "weightUnit": "kg",
+        "adultDose": 250,
+        "unit": "mg"
+      },
+      "traps": [
+        {
+          "value": 25.0,
+          "reason": "clark-kg",
+          "hint": "With the weight in kg, divide by 68 (not 150): 15 ÷ 68 × 250."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "c08",
+      "drug": "Drug x",
+      "kind": "child",
+      "text": "A child weighs 25 kg and needs drug X. The adult dose is 300 mg. Using Clark's rule (kg version), what is the child's dose? Round to 2 decimal places.",
+      "unit": "mg",
+      "expected": 110.29,
+      "input": {
+        "rule": "clark",
+        "weight": 25,
+        "weightUnit": "kg",
+        "adultDose": 300,
+        "unit": "mg"
+      },
+      "traps": [
+        {
+          "value": 50.0,
+          "reason": "clark-kg",
+          "hint": "With the weight in kg, divide by 68 (not 150): 25 ÷ 68 × 300."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "c09",
+      "drug": "Amoxiclav",
+      "kind": "child",
+      "text": "A baby girl is 4 months old. The prescriber asks for a dose of amoxiclav by Fried's rule. The average adult dose is 600 mg. How many mg?",
+      "unit": "mg",
+      "input": {
+        "rule": "fried",
+        "ageMonths": 4,
+        "adultDose": 600,
+        "unit": "mg"
+      },
+      "traps": [
+        {
+          "value": 200.0,
+          "reason": "fried-months",
+          "hint": "Fried's rule divides the age in months by 150, not by 12: 4 ÷ 150 × 600."
+        }
+      ],
+      "status": "approved",
+      "expected": 16
+    },
+    {
+      "id": "c10",
+      "drug": "Amoxicillin",
+      "kind": "child",
+      "text": "A 6-month-old baby needs amoxicillin. The usual adult dose is 500 mg. Use Fried's rule. How many mg?",
+      "unit": "mg",
+      "input": {
+        "rule": "fried",
+        "ageMonths": 6,
+        "adultDose": 500,
+        "unit": "mg"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 20
+    },
+    {
+      "id": "c11",
+      "drug": "Drug X",
+      "kind": "child",
+      "text": "An infant is 9 months old. The average adult dose is 250 mg. Use Fried's rule. How many mg?",
+      "unit": "mg",
+      "input": {
+        "rule": "fried",
+        "ageMonths": 9,
+        "adultDose": 250,
+        "unit": "mg"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 15
+    },
+    {
+      "id": "c12",
+      "drug": "Amoxiclav",
+      "kind": "child",
+      "text": "A child weighing 50 pounds needs IV amoxiclav. The average adult dose is 600 mg. Use Clark's rule. How many mg?",
+      "unit": "mg",
+      "input": {
+        "rule": "clark",
+        "weight": 50,
+        "weightUnit": "lb",
+        "adultDose": 600,
+        "unit": "mg"
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 200
+    },
+    {
+      "id": "c13",
+      "drug": "Amoxiclav",
+      "kind": "child",
+      "text": "A child weighing 38 kg needs IV amoxiclav. The average adult dose is 600 mg. Use Clark's rule (kg version). How many mg? Round to 2 decimal places.",
+      "unit": "mg",
+      "input": {
+        "rule": "clark",
+        "weight": 38,
+        "weightUnit": "kg",
+        "adultDose": 600,
+        "unit": "mg"
+      },
+      "traps": [
+        {
+          "value": 152.0,
+          "reason": "clark-kg",
+          "hint": "With the weight in kg, divide by 68 (not 150): 38 ÷ 68 × 600."
+        }
+      ],
+      "status": "approved",
+      "expected": 335.29
+    },
+    {
+      "id": "c14",
+      "drug": "Amoxiclav",
+      "kind": "child",
+      "text": "A 6-year-old boy needs amoxiclav. The average adult dose is 600 mg. Use Young's rule. How many mg?",
+      "unit": "mg",
+      "input": {
+        "rule": "young",
+        "age": 6,
+        "adultDose": 600,
+        "unit": "mg"
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 200
+    },
+    {
+      "id": "c15",
+      "drug": "Drug X",
+      "kind": "child",
+      "text": "A patient weighs 27.2 kg and is 91 cm tall. What is the body surface area (BSA) in m²?",
+      "unit": "m²",
+      "input": {
+        "rule": "bsa",
+        "use": "bsaOnly",
+        "weight": 27.2,
+        "weightUnit": "kg",
+        "height": 91,
+        "heightUnit": "cm"
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 0.83
+    },
+    {
+      "id": "c16",
+      "drug": "Drug X",
+      "kind": "child",
+      "text": "A patient weighs 163 pounds and is 5 feet 7 inches tall. What is the BSA in m²?",
+      "unit": "m²",
+      "input": {
+        "rule": "bsa",
+        "use": "bsaOnly",
+        "weight": 163,
+        "weightUnit": "lb",
+        "heightUnit": "ftin",
+        "feet": 5,
+        "inches": 7
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 1.87
+    },
+    {
+      "id": "c17",
+      "drug": "Drug X",
+      "kind": "child",
+      "text": "A child is ordered 10 mg per m² per day. The child weighs 46 pounds and is 3 feet 9 inches tall. What is the daily dose in mg? (Round the BSA to 2 decimal places first.)",
+      "unit": "mg",
+      "input": {
+        "rule": "bsa",
+        "use": "perM2",
+        "dosePerM2": 10,
+        "unit": "mg",
+        "weight": 46,
+        "weightUnit": "lb",
+        "heightUnit": "ftin",
+        "feet": 3,
+        "inches": 9
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 8.1
+    },
+    {
+      "id": "c18",
+      "drug": "Drug X",
+      "kind": "child",
+      "text": "A child has a BSA of 0.88 m². The normal adult dose is 125 mg. Use the BSA rule. How many mg? Round to 2 decimal places.",
+      "unit": "mg",
+      "input": {
+        "rule": "bsa",
+        "use": "adult",
+        "bsa": 0.88,
+        "adultDose": 125,
+        "unit": "mg"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 63.58
+    },
+    {
+      "id": "c19",
+      "drug": "Clarithromycin",
+      "kind": "child",
+      "text": "A child's BSA is 0.75 m². The usual adult dose of clarithromycin is 500 mg. Use the BSA rule. How many mg? Round to 2 decimal places.",
+      "unit": "mg",
+      "input": {
+        "rule": "bsa",
+        "use": "adult",
+        "bsa": 0.75,
+        "adultDose": 500,
+        "unit": "mg"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 216.76
+    },
+    {
+      "id": "c20",
+      "drug": "Drug X",
+      "kind": "child",
+      "text": "A 10-year-old boy weighs 32 kg and is 140 cm tall. The adult dose is 75 mg. Use the BSA rule. How many mg? Round the BSA to 2 decimal places first, and the answer to 2 decimal places.",
+      "unit": "mg",
+      "input": {
+        "rule": "bsa",
+        "use": "adult",
+        "adultDose": 75,
+        "unit": "mg",
+        "weight": 32,
+        "weightUnit": "kg",
+        "height": 140,
+        "heightUnit": "cm"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 48.55
+    }
+  ]
+}

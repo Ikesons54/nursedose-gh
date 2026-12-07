@@ -16,7 +16,7 @@
         "basis": "dose"
       },
       "traps": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "w02",
@@ -45,7 +45,7 @@
           "hint": "800 mg is the whole amount for the day. Divide it between the 2 doses."
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "w03",
@@ -80,7 +80,7 @@
           "tol": 0.02
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "w04",
@@ -97,7 +97,7 @@
         "basis": "dose"
       },
       "traps": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "w05",
@@ -115,7 +115,7 @@
         "dosesPerDay": 1
       },
       "traps": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "w06",
@@ -150,7 +150,7 @@
           "hint": "You may have used 3500 as the weight in kg. Change grams to kg first: 3500 ÷ 1000 = 3.5 kg."
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "w07",
@@ -178,7 +178,7 @@
           "hint": "300 mg is the dose, but the question asks for tablets. Divide by the strength of one tablet: 300 ÷ 200."
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "w08",
@@ -207,7 +207,154 @@
           "hint": "You may have used 44 as the weight in kg. Change pounds to kg first: 44 ÷ 2.2 = 20 kg."
         }
       ],
-      "status": "draft"
+      "status": "approved"
+    },
+    {
+      "id": "w09",
+      "drug": "Cefuroxime",
+      "kind": "safe",
+      "text": "Order: cefuroxime every 8 hours. Safe dose: 75 to 150 mg per kg per day. The patient weighs 30 kg. What is the highest safe single dose in mg?",
+      "unit": "mg",
+      "input": {
+        "weight": 30,
+        "weightUnit": "kg",
+        "low": 75,
+        "high": 150,
+        "unit": "mg",
+        "per": "day",
+        "everyHours": 8,
+        "ordered": 2,
+        "orderedUnit": "g"
+      },
+      "traps": [
+        {
+          "value": 4500,
+          "reason": "safe-per-day",
+          "hint": "4500 mg is the most for the whole day. The drug is given every 8 hours (3 doses a day), so divide by 3."
+        }
+      ],
+      "status": "approved",
+      "ask": "high",
+      "expected": 1500
+    },
+    {
+      "id": "w10",
+      "drug": "Cefuroxime",
+      "kind": "safe",
+      "text": "Same order: every 8 hours, safe dose 75 to 150 mg per kg per day, patient 30 kg. What is the lowest safe single dose in mg?",
+      "unit": "mg",
+      "input": {
+        "weight": 30,
+        "weightUnit": "kg",
+        "low": 75,
+        "high": 150,
+        "unit": "mg",
+        "per": "day",
+        "everyHours": 8,
+        "ordered": 2,
+        "orderedUnit": "g"
+      },
+      "traps": [
+        {
+          "value": 2250,
+          "reason": "safe-per-day",
+          "hint": "2250 mg is the least for the whole day. Divide by the 3 doses a day."
+        }
+      ],
+      "status": "approved",
+      "ask": "low",
+      "expected": 750
+    },
+    {
+      "id": "w11",
+      "drug": "Ibuprofen",
+      "kind": "safe",
+      "text": "A 6 kg infant is ordered ibuprofen every 4 hours. The label gives 75 to 150 mg per kg per day. What is the highest safe single dose in mg?",
+      "unit": "mg",
+      "input": {
+        "weight": 6,
+        "weightUnit": "kg",
+        "low": 75,
+        "high": 150,
+        "unit": "mg",
+        "per": "day",
+        "everyHours": 4,
+        "ordered": 300,
+        "orderedUnit": "mg"
+      },
+      "traps": [],
+      "status": "draft",
+      "ask": "high",
+      "expected": 150
+    },
+    {
+      "id": "w12",
+      "drug": "Fluconazole",
+      "kind": "safe",
+      "text": "A 6-year-old weighing 19.5 kg needs fluconazole once a day. The safe range is 6 to 12 mg per kg per day. What is the highest safe dose in mg?",
+      "unit": "mg",
+      "input": {
+        "weight": 19.5,
+        "weightUnit": "kg",
+        "low": 6,
+        "high": 12,
+        "unit": "mg",
+        "per": "day",
+        "dosesPerDay": 1,
+        "ordered": 120,
+        "orderedUnit": "mg",
+        "maxPerDay": 600
+      },
+      "traps": [],
+      "status": "draft",
+      "ask": "high",
+      "expected": 234
+    },
+    {
+      "id": "w13",
+      "drug": "Ceftazidime",
+      "kind": "weight",
+      "text": "A child weighs 25.5 kg. The order is ceftazidime 50 mg per kg every 8 hours. The suspension is 100 mg per ml. How many ml per dose? Round to the nearest tenth.",
+      "unit": "ml",
+      "input": {
+        "weight": 25.5,
+        "weightUnit": "kg",
+        "dosePerKg": 50,
+        "doseUnit": "mg",
+        "basis": "dose",
+        "stock": {
+          "form": "liquid",
+          "amount": 100,
+          "unit": "mg",
+          "volume": 1
+        }
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 12.75
+    },
+    {
+      "id": "w14",
+      "drug": "Methylprednisolone",
+      "kind": "weight",
+      "text": "A child weighs 18 kg. The order is methylprednisolone 3 mg per kg. The vial is 125 mg in 2 ml. How many ml? Round to 2 decimal places.",
+      "unit": "ml",
+      "input": {
+        "weight": 18,
+        "weightUnit": "kg",
+        "dosePerKg": 3,
+        "doseUnit": "mg",
+        "basis": "dose",
+        "stock": {
+          "form": "liquid",
+          "amount": 125,
+          "unit": "mg",
+          "volume": 2
+        }
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 0.86
     }
   ]
 }

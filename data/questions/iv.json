@@ -15,7 +15,7 @@
         "minutes": 0
       },
       "traps": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "v02",
@@ -38,7 +38,7 @@
           "tol": 0.06
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "v03",
@@ -61,7 +61,7 @@
           "hint": "The time must be in minutes. 10 hours = 600 minutes, so 1000 × 15 ÷ 600."
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "v04",
@@ -90,7 +90,7 @@
           "tol": 0.02
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "v05",
@@ -105,7 +105,7 @@
         "rate": 125
       },
       "traps": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "v06",
@@ -126,7 +126,7 @@
           "hint": "You may have written 6 hours 40 minutes as 6.40. 40 minutes is 40 ÷ 60 = 0.67 hour."
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "v07",
@@ -147,7 +147,7 @@
           "hint": "The part after the decimal point is part of an hour, not minutes. 0.75 hour = 0.75 × 60 = 45 minutes, so 6.75 hours = 360 + 45 = 405 minutes."
         }
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "v08",
@@ -168,7 +168,257 @@
           "hint": "20 minutes is not 0.20 hour. Divide the minutes by 60: 20 ÷ 60 = 0.33."
         }
       ],
-      "status": "draft"
+      "status": "approved"
+    },
+    {
+      "id": "v09",
+      "drug": "Normal saline",
+      "kind": "iv",
+      "text": "The flow rate is 125 ml per hour. The drop factor is 15 drops per ml. How many drops per minute? Round to the nearest whole drop.",
+      "unit": "drops/min",
+      "input": {
+        "mode": "dropsFromRate",
+        "rate": 125,
+        "dropFactor": 15
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 31
+    },
+    {
+      "id": "v10",
+      "drug": "Aminophylline",
+      "kind": "iv",
+      "text": "An aminophylline drip runs at 20 ml per hour with no pump. You use a microdrip set (60 drops per ml). How many drops per minute?",
+      "unit": "drops/min",
+      "input": {
+        "mode": "dropsFromRate",
+        "rate": 20,
+        "dropFactor": 60
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 20
+    },
+    {
+      "id": "v11",
+      "drug": "IV fluid",
+      "kind": "iv",
+      "text": "The drip rate is 20 drops per minute and the set delivers 15 drops per ml. How many ml does the patient get in 2 hours?",
+      "unit": "ml",
+      "input": {
+        "mode": "volumeFromDrops",
+        "dropsPerMin": 20,
+        "dropFactor": 15,
+        "hours": 2
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 160
+    },
+    {
+      "id": "v12",
+      "drug": "IV fluid",
+      "kind": "iv",
+      "text": "A giving set delivers 20 drops per ml. The drip rate is 60 drops per minute. How many ml does the patient get in 6 hours?",
+      "unit": "ml",
+      "input": {
+        "mode": "volumeFromDrops",
+        "dropsPerMin": 60,
+        "dropFactor": 20,
+        "hours": 6
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 1080
+    },
+    {
+      "id": "v13",
+      "drug": "Normal saline",
+      "kind": "iv",
+      "text": "A drip runs at 100 ml per hour. How many ml does the patient get in 6 hours?",
+      "unit": "ml",
+      "input": {
+        "mode": "volumeFromRate",
+        "rate": 100,
+        "hours": 6
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 600
+    },
+    {
+      "id": "v14",
+      "drug": "Dextrose 5% in saline",
+      "kind": "iv",
+      "text": "1000 ml runs with a drop factor of 20 drops per ml at 15 drops per minute. How many hours will it take? Round to 2 decimal places.",
+      "unit": "hours",
+      "input": {
+        "mode": "timeFromDrops",
+        "volume": 1000,
+        "dropFactor": 20,
+        "dropsPerMin": 15
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 22.22
+    },
+    {
+      "id": "v15",
+      "drug": "Blood",
+      "kind": "iv",
+      "text": "One unit of blood (450 ml) is to run over 3 hours with a blood giving set (10 drops per ml). How many drops per minute?",
+      "unit": "drops/min",
+      "input": {
+        "mode": "drops",
+        "volume": 450,
+        "hours": 3,
+        "dropFactor": 10
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 25
+    },
+    {
+      "id": "v16",
+      "drug": "Dextrose 5%",
+      "kind": "iv",
+      "text": "125 ml of D5W must run every hour. The drop factor is 10 drops per ml. How many drops per minute? Round to the nearest whole drop.",
+      "unit": "drops/min",
+      "input": {
+        "mode": "drops",
+        "volume": 125,
+        "hours": 1,
+        "dropFactor": 10
+      },
+      "traps": [],
+      "status": "approved",
+      "expected": 21
+    },
+    {
+      "id": "v17",
+      "drug": "Heparin",
+      "kind": "drip",
+      "text": "Heparin runs at 200 units per hour. The bag holds 20,000 units in 500 ml. What rate in ml per hour do you set?",
+      "unit": "ml/hr",
+      "input": {
+        "find": "rate",
+        "drugAmount": 20000,
+        "drugUnit": "units",
+        "fluidVolume": 500,
+        "doseRate": 200,
+        "doseUnit": "units",
+        "per": "hour"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 5
+    },
+    {
+      "id": "v18",
+      "drug": "Fentanyl",
+      "kind": "drip",
+      "text": "A fentanyl drip is 1 mg in 100 ml. The order is 200 mcg per hour. What rate in ml per hour?",
+      "unit": "ml/hr",
+      "input": {
+        "find": "rate",
+        "drugAmount": 1,
+        "drugUnit": "mg",
+        "fluidVolume": 100,
+        "doseRate": 200,
+        "doseUnit": "mcg",
+        "per": "hour"
+      },
+      "traps": [
+        {
+          "value": 0.2,
+          "reason": "units",
+          "hint": "Change the bag to mcg first: 1 mg = 1000 mcg, so 10 mcg per ml. Then 200 ÷ 10."
+        }
+      ],
+      "status": "draft",
+      "expected": 20
+    },
+    {
+      "id": "v19",
+      "drug": "Dopamine",
+      "kind": "drip",
+      "text": "A patient weighing 85 kg is on dopamine at 15 mcg per kg per minute. The bag is 320 mg in 100 ml. What rate in ml per hour? Round to the nearest tenth.",
+      "unit": "ml/hr",
+      "input": {
+        "find": "rate",
+        "drugAmount": 320,
+        "drugUnit": "mg",
+        "fluidVolume": 100,
+        "doseRate": 15,
+        "doseUnit": "mcg",
+        "per": "minute",
+        "perKg": true,
+        "weight": 85,
+        "weightUnit": "kg"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 23.9
+    },
+    {
+      "id": "v20",
+      "drug": "Nitroglycerin",
+      "kind": "drip",
+      "text": "A nitroglycerin drip of 50 mg in 250 ml runs at 8 ml per hour. How many mg per hour is the patient getting?",
+      "unit": "mg/hr",
+      "input": {
+        "find": "dose",
+        "drugAmount": 50,
+        "drugUnit": "mg",
+        "fluidVolume": 250,
+        "rate": 8,
+        "outUnit": "mg"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 1.6
+    },
+    {
+      "id": "v21",
+      "drug": "Dobutamine",
+      "kind": "drip",
+      "text": "A patient weighs 200 pounds. Dobutamine 250 mg in 500 ml runs at 10 mcg per kg per minute. What rate in ml per hour? Round to the nearest tenth.",
+      "unit": "ml/hr",
+      "input": {
+        "find": "rate",
+        "drugAmount": 250,
+        "drugUnit": "mg",
+        "fluidVolume": 500,
+        "doseRate": 10,
+        "doseUnit": "mcg",
+        "per": "minute",
+        "perKg": true,
+        "weight": 200,
+        "weightUnit": "lb"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 109.1
+    },
+    {
+      "id": "v22",
+      "drug": "Heparin",
+      "kind": "drip",
+      "text": "A heparin drip of 25,000 units in 500 ml must run at 1000 units per hour. What rate in ml per hour?",
+      "unit": "ml/hr",
+      "input": {
+        "find": "rate",
+        "drugAmount": 25000,
+        "drugUnit": "units",
+        "fluidVolume": 500,
+        "doseRate": 1000,
+        "doseUnit": "units",
+        "per": "hour"
+      },
+      "traps": [],
+      "status": "draft",
+      "expected": 20
     }
   ]
 }

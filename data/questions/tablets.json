@@ -10,7 +10,7 @@
       "stock": 500,
       "stockUnit": "mg",
       "expected": 2,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t02",
@@ -21,7 +21,7 @@
       "stock": 200,
       "stockUnit": "mg",
       "expected": 2,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t03",
@@ -32,7 +32,7 @@
       "stock": 250,
       "stockUnit": "mg",
       "expected": 2,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t04",
@@ -43,7 +43,7 @@
       "stock": 5,
       "stockUnit": "mg",
       "expected": 2,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t05",
@@ -54,7 +54,7 @@
       "stock": 500,
       "stockUnit": "mg",
       "expected": 2,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t06",
@@ -65,7 +65,7 @@
       "stock": 100,
       "stockUnit": "mg",
       "expected": 0.5,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t07",
@@ -76,7 +76,7 @@
       "stock": 5,
       "stockUnit": "mg",
       "expected": 1,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t08",
@@ -87,7 +87,7 @@
       "stock": 0.25,
       "stockUnit": "mg",
       "expected": 1,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t09",
@@ -98,7 +98,7 @@
       "stock": 75,
       "stockUnit": "mg",
       "expected": 2,
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "t10",
@@ -109,7 +109,7 @@
       "stock": 25,
       "stockUnit": "mg",
       "expected": 0.5,
-      "status": "draft"
+      "status": "approved"
     }
   ]
 }
