@@ -82,12 +82,12 @@ footer { padding-top: 2rem; padding-bottom: 2rem; }
 .pair { display: grid; grid-template-columns: 1fr 5.5rem; gap: .5rem; }
 .pair.single { grid-template-columns: 1fr 3rem; align-items: center; }
 .suffix { color: var(--muted); font-weight: 600; }
-input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"], select {
+input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"], #fd-search, select {
   width: 100%; min-height: 3rem; padding: .5rem .75rem;
   font: inherit; font-size: 1.1rem; color: var(--ink);
   background: var(--paper); border: 2px solid var(--line); border-radius: .6rem;
 }
-input[type="number"]:focus, input[inputmode="decimal"]:focus, input[inputmode="numeric"]:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--green); }
+input[type="number"]:focus, input[inputmode="decimal"]:focus, input[inputmode="numeric"]:focus, #fd-search:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--green); }
 
 .actions { display: grid; grid-template-columns: 2fr 1fr; gap: .5rem; margin-top: 1.5rem; }
 button { font: inherit; font-weight: 700; min-height: 3.1rem; border-radius: .6rem; cursor: pointer; }
@@ -581,3 +581,28 @@ summary .lv-tag { margin-left: .4rem; }
 .answer-card.safe-no { border-color: var(--error); background: rgba(179, 38, 30, .08); }
 .answer-card.safe-no .give-extra { color: var(--error); font-weight: 700; }
 .answer-card.safe-ok .give-extra { color: var(--green); font-weight: 700; }
+
+/* ---------- Which formula do I use? (0.26) ---------- */
+.finder-cta { display: flex; align-items: center; gap: .8rem; width: 100%; text-align: left; margin: 0 0 1rem; padding: .85rem 1rem; border: 2px dashed var(--green); border-radius: .9rem; background: transparent; color: inherit; font: inherit; cursor: pointer; min-height: 3.5rem; }
+.finder-cta .muted { font-size: .9rem; }
+.finder-cta-q { flex: 0 0 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; }
+.fd-step { display: flex; align-items: center; gap: .6rem; margin: 1.25rem 0 .5rem; }
+.fd-num { flex: 0 0 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.fd-done .fd-num { opacity: .6; }
+.fd-q { font-size: 1.05rem; margin: 0; flex: 1; }
+.fd-change { min-height: 2.25rem; padding: 0 .8rem; font-size: .9rem; }
+.fd-picked { margin: 0 0 .25rem 2.5rem; font-weight: 600; color: var(--green); }
+.fd-list { display: grid; gap: .5rem; }
+.fd-option { display: block; width: 100%; text-align: left; padding: .8rem 1rem; min-height: 3rem; border: 2px solid var(--line); border-radius: .75rem; background: var(--card, transparent); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.fd-option:hover, .fd-option:focus-visible { border-color: var(--green); }
+.fd-opt-label { display: block; }
+.fd-opt-eg { display: block; font-weight: 400; font-size: .88rem; color: var(--muted); margin-top: .2rem; }
+.fd-result { margin-top: 1rem; padding: 1rem; border: 2px solid var(--green); border-radius: .9rem; }
+.fd-result h3 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.fd-formula { font-weight: 700; font-size: 1.05rem; color: var(--green); line-height: 1.45; margin: 0 0 .4rem; }
+.fd-also { margin: 0 0 .6rem; font-weight: 600; }
+.fd-why, .fd-watch { margin: .4rem 0; line-height: 1.45; }
+.fd-watch { padding: .5rem .7rem; border-radius: .6rem; background: rgba(212, 160, 23, .14); }
+.fd-eg { font-size: .9rem; }
+#fd-search { width: 100%; }
+#fd-search-results { margin-bottom: .5rem; }
