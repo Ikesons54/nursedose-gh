@@ -2,7 +2,7 @@
 
 **Product line:** Calculate. Understand. Practice. Improve.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v3, updated 7 December 2026. App build 0.26. Hosted on GitHub Pages (0.25 live on 7 December 2026).
+**Version:** v3, updated 7 December 2026. App build 0.27. Hosted on GitHub Pages (0.25 live on 7 December 2026).
 
 > v3 adopts the new product definition and roadmap (V1.5 to V6+), keeps the v2 status tracking, and adds the first student feedback round. Status labels: **Done**, **Partly**, **Not started**.
 
@@ -29,10 +29,10 @@ Nursing students in Ghana struggle with drug dosage calculations, unclear explan
 | Medication dose calculator | **Done** | Desired dose ÷ Dose on hand × Quantity (the Ghana textbook D/H × Q, written in full words), also called Ordered ÷ Stock × Volume. g, mg and mcg conversion. Every answer also shows ratio and proportion. |
 | Tablet, liquid and injection calculations | **Done** | Tablets and capsules: Desired dose ÷ Dose on hand. |
 | Step-by-step explanations | **Done** | Every step has a plain-English "why", and a "check it makes sense" step that works backwards. |
-| Unit conversion tools | **Done** | mg and ml (with strengths and percentages), units (kg, g, mg, mcg, lb, grains, L, ml, cc, µL, teaspoons, tablespoons, ounces, cups), hours and minutes. |
-| Medication calculation lessons | **Done** | **13 lessons** (79 pages): units, the dose formula, hours and minutes, IV rate and time, drops per minute, mg and ml, weight-based doses, child dose rules, body surface area, safe dose, drug drips, rounding rules, and checking an answer. Each ends with "Practise this lesson". |
-| Practice question bank | **Done** | **100 questions** in 7 topics (tablets 10, syrups 10, injections 10, weight and safe dose 14, mg and ml 14, IV and drips 22, child dose rules 20); 69 approved, 31 Draft awaiting tutor review. Fresh-number versions of every question, at three levels. |
-| Formula library | **Done** | **31 formulas** in four groups, searchable, each with a checked worked example. Written in full words, with no letter abbreviations. |
+| Unit conversion tools | **Done** | mg and ml (with strengths and percentages), units (kg, g, mg, mcg, lb, grains, L, ml, cc, µL, teaspoons, tablespoons, ounces, cups, °C, °F), hours and minutes, half-life. |
+| Medication calculation lessons | **Done** | **14 lessons** (86 pages): units, the dose formula, hours and minutes, IV rate and time, drops per minute, mg and ml, weight-based doses, child dose rules, body surface area, safe dose, drug drips, rounding rules, half-life, temperature and multi-step questions, and checking an answer. Each ends with "Practise this lesson". |
+| Practice question bank | **Done** | **111 questions** in 7 topics, including 6 multi-step questions answered part by part; 70 approved, 41 Draft awaiting tutor review. Fresh-number versions of every question, at three levels. |
+| Formula library | **Done** | **33 formulas** in four groups, searchable, each with a checked worked example. Written in full words, with no letter abbreviations. |
 | Mistake review | **Done** | Practice and Exam show what was missed, with hints and steps. My mistakes keeps a history; "Master my mistakes" runs Mastery mode. |
 | Bookmarks | **Done** | Saved items: star lessons, formulas and questions (Saved screen, Progress tab). |
 | Basic learning progress | **Done** | My progress: study streak, exam readiness, lessons done, averages, accuracy by topic, common mistakes, recent results. On the device and backed up to the account. |
@@ -107,6 +107,8 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | Rounding rules | **Done (0.25)** | The guide's rules are taught in lesson 13 (nearest tenth, whole drops, a zero before the point, no trailing zeros, commas from 1,000, always the unit). Practice and Exam mark an answer rounded to the nearest tenth as correct. |
 | Which formula do I use? | **Done (0.26)** | Problem solver on the Calculate tab (chip and a shortcut on the dose calculator). Step 1: what the question asks (8 choices). Step 2: what it gives. Result: the formula in full words, why it fits, a "watch out", an example, and buttons to open the right calculator already set to the job and to read the lesson. A search box finds the tool from words such as heparin, pounds or months. 22 paths, all tested. |
 | Clark’s rule check | **Done (7 Dec)** | Both versions are published: pounds ÷ 150 and kg ÷ 68 (StatPearls). Ghana’s Standard Treatment Guidelines (7th edition, 2017) do not use Clark’s rule; they give children’s doses per kg, with a weight-for-age table. The app teaches both versions for exams and points to the STG for ward practice. |
+| Multi-step questions | **Done (0.27)** | Questions in parts (a), (b), (c), as in the study guide exercises (for example: highest safe dose, then ml per dose, then the total over 48 hours). Practice mode asks one part at a time, checks each part, shows its steps, and gives the right answer to carry into the next part. The question counts as right only when every part is right. Kept out of Exam mode and timed challenges, which take one answer per question. |
+| Half-life and temperature | **Done (0.27)** | Half-life tab in Convert: number of half-lives = time ÷ half-life, then the dose halved that many times (or the power formula for part half-lives), with mixed time units. °C and °F in the unit converter: °F = (°C × 9 ÷ 5) + 32. Lesson 14, 2 formulas, questions with fresh numbers. |
 | Install help | **Done** | iPhone and Android steps, one-tap install on Android. |
 
 ## 8. Non-functional requirements
@@ -124,7 +126,7 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | Frontend | Progressive web app (HTML, CSS, JavaScript) | One build for iPhone and Android. Store apps can wrap it later. |
 | Hosting | GitHub Pages | |
 | Offline | Service worker (cache version 21) | Internet first for the page, scripts and data; the saved copy is used offline. Icons saved first. |
-| Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv, child, safe, drip), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
+| Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv, child, safe, drip, halflife, arith, multi), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
 | Logic | Small tested modules (`js/`) | Calculator, IV, drip, weight, safe dose, child dose (Young, Fried, Clark, BSA), convert, grader, exam logic, drills (levels, fresh numbers, mastery), results, saved items. Screens are separate from logic. |
 | Backend | **Supabase project "NurseDose"** (London) | Database updates 001 (accounts), 002 (saved items, mistakes, topic scores) and 003 (child topic) applied and security-checked (`docs/supabase/`). The app talks to it over plain web requests with the publishable key only. |
 | Tests | **Over 320 automated checks across seventeen test files**: every study-guide and textbook worked example, 86 lesson calculations, over 3,000 fresh-number questions, and a pretend-internet test of every sign-in and backup request. Plus real-browser tests at phone sizes with a pretend Supabase. | |
@@ -158,6 +160,6 @@ Unchanged and **not yet implemented**. Free: calculators, formula library and li
 ## 13. Next steps
 1. **Check the live site shows v0.25** after the 7 December upload, and test it on a real phone (iPhone Safari and an Android phone).
 2. **Tutor review round 2:** the 31 Draft questions (list in `docs/ROADMAP.md`), the automatic levels, Clark’s rule with kg (÷ 68 or pounds ÷ 150) and the two grain rules.
-3. **Next build:** multi-step study-guide questions, half-life and temperature.
+3. **Next build:** saved items in Professional mode, WhatsApp result card, optional study reminder.
 4. **Supabase dashboard setup** (Site URL, email confirmation, custom email), then a delete-my-account button.
 5. **Pilot** with a few real students, then measure.

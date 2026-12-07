@@ -1,17 +1,18 @@
 # NurseDose GH: to-do list
-Updated 7 December 2026. App build 0.26. Detail and status live in `docs/PRD.md`.
+Updated 7 December 2026. App build 0.27. Detail and status live in `docs/PRD.md`.
 
 ## Release status
-- Build 0.26 is the newest. 0.25 is live (checked 7 December 2026). Upload the 0.26 files and check the footer reads v0.26.
+- Build 0.27 is the newest. Upload the 0.26 and 0.27 files together if 0.26 is not live yet, and check the footer reads v0.27.
 
 ## Done (what the app has now)
-- **Calculate:** dose calculator (Desired dose ÷ Dose on hand × Quantity, with ratio and proportion), weight-based dose and **Safe dose check**, **Child dose rules** (Young, Fried, Clark in pounds or kg, body surface area with BSA rule and dose per m²), **IV fluids** (7 jobs: ml/hr, drops/min from volume or from ml/hr, time from ml/hr or drops, volume given from ml/hr or drops, finish time), **Drug drips** (units, mg, mcg; per hour or minute; per kg; both directions), unit converter (metric, grains, household measures, cc, µL), mg and ml, hours and minutes
-- **Learn:** 13 lessons, 31 formulas, rounding rules, Sources screen (Ghana textbook and Garden City study guide)
-- **Practice:** 100 questions in 7 topics (69 approved), levels, fresh numbers, Practise this lesson, Mastery, timed challenges, Exam mode with levels, answers to the nearest tenth accepted
+- **Calculate:** dose calculator (Desired dose ÷ Dose on hand × Quantity, with ratio and proportion), weight-based dose and **Safe dose check**, **Child dose rules** (Young, Fried, Clark in pounds or kg, body surface area with BSA rule and dose per m²), **IV fluids** (7 jobs: ml/hr, drops/min from volume or from ml/hr, time from ml/hr or drops, volume given from ml/hr or drops, finish time), **Drug drips** (units, mg, mcg; per hour or minute; per kg; both directions), unit converter (metric, grains, household measures, cc, µL, °C and °F), mg and ml, hours and minutes, half-life
+- **Learn:** 14 lessons, 33 formulas, rounding rules, Sources screen (Ghana textbook and Garden City study guide)
+- **Practice:** 111 questions in 7 topics (70 approved), including 6 multi-step questions, levels, fresh numbers, Practise this lesson, Mastery, timed challenges, Exam mode with levels, answers to the nearest tenth accepted
 - **Progress:** streak, exam readiness, My progress, Saved items, My mistakes, mastered counts; all backed up to the account
 - **Platform:** offline app with reliable updates, accounts on Supabase, Student and Professional modes, onboarding and mascot, bottom tabs, chips, Me screen, Browse menu
 
 ### Build history
+- 0.27 (7 Dec): multi-step questions in Practice (answer part by part, each part checked; 6 questions from the study guide’s question types); half-life calculator (Half-life tab in Convert); °C and °F in the unit converter; 2 formulas; lesson 14; 6 more questions; finder covers half-life and temperature
 - 0.26 (7 Dec): "Which formula do I use?" problem solver: two questions (what it asks, what it gives) or a search box lead to the formula in full words, why it fits, what to watch out for, and a button that opens the right calculator already set to the job, plus the lesson. Ward note now points to Ghana’s Standard Treatment Guidelines
 - 0.25 (7 Dec): matched to the Garden City University College study guide: Fried, Clark kg ÷ 68, BSA, safe dose check, 4 more IV jobs, drug drips, grains and household measures, nearest-tenth marking, 9 formulas, lessons 10–13, 38 questions
 - 0.24 (6 Dec): Ghana textbook wording (Desired dose ÷ Dose on hand × Quantity); Young’s and Clark’s rules; lesson 9; child topic (database update 003)
@@ -23,13 +24,13 @@ Updated 7 December 2026. App build 0.26. Detail and status live in `docs/PRD.md`
 - 0.18 and earlier: core calculators, lessons, question bank, Practice and Exam, progress, accounts, navigation
 
 ## Next up (nothing blocking)
-1. Multi-step questions from the study guide exercises (for example: safe range, then volume per dose, then total over 48 hours)
-2. Half-life questions (amount left after a number of half-lives) and temperature conversion
-3. Saved screen and stars for Professional mode
-4. WhatsApp result card
+1. Saved screen and stars for Professional mode
+2. WhatsApp result card (score and topic)
+3. Optional daily study reminder to keep the streak
+4. More multi-step questions once the tutor shares past questions
 
 ## Needs Ghana input (waiting for tutors, pharmacist and materials)
-- Tutor to review the Draft questions: child doses (c02–c04, c06–c08, c10, c11, c18–c20), safe dose (w11, w12), weight (w13, w14), IV and drips (v10, v12–v14, v17–v22), units (m09–m14)
+- Tutor to review the Draft questions: child doses (c02–c04, c06–c08, c10, c11, c18–c20), safe dose (w11, w12), weight (w13, w14), IV and drips (v10, v12–v14, v17–v22), units (m09–m14, m16–m19), multi-step (x01–x06)
 - Confirm with the tutor: Clark’s rule with kg — divide by 68 (study guide) or change to pounds and divide by 150 (app shows both). Checked 7 December 2026: both versions are published (StatPearls gives pounds ÷ 150 and kg ÷ 68); Ghana’s Standard Treatment Guidelines (2017) do not use Clark’s rule at all — they give children’s doses per kg and a weight-for-age table
 - Estimated weight for age: the Standard Treatment Guidelines 2017 (Table 0-2) list average weights from newborn 3.5 kg to 12 years 39 kg. Could become an “estimated weight” helper after the tutor and pharmacist agree, with the reuse of the table checked
 - Tutor to check the automatic levels (what counts as easy, intermediate, difficult); a level can be set by hand per question
