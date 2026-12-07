@@ -21,14 +21,23 @@ files.forEach(f => {
       ids.add(q.id);
       assert.ok(['draft', 'approved'].includes(q.status), 'bad status');
       const kind = kinds.kindOf(q);
-      assert.ok(['dose', 'weight', 'mgml', 'unit', 'time', 'iv', 'child', 'safe', 'drip'].includes(kind), 'bad kind ' + kind);
+      assert.ok(['dose', 'weight', 'mgml', 'unit', 'time', 'iv', 'child', 'safe', 'drip', 'halflife', 'multi'].includes(kind), 'bad kind ' + kind);
       if (kind === 'dose') {
         assert.ok(q.form === 'tablet' || q.form === 'liquid', 'bad form');
         if (q.form === 'liquid') assert.ok(q.volume > 0, 'volume needed');
       } else {
         assert.ok(q.text && q.text.length > 15, 'text needed');
         assert.ok(q.unit, 'unit needed');
-        assert.ok(q.input, 'input needed');
+        if (kind === 'multi') {
+          assert.ok(Array.isArray(q.parts) && q.parts.length >= 2, 'a multi-step question needs at least 2 parts');
+          kinds.parts(q).forEach((p, i) => {
+            assert.ok(p.text && p.text.length > 8, q.id + ' part ' + i + ' needs a question');
+            assert.ok(kinds.unit(p), q.id + ' part ' + i + ' needs a unit');
+            assert.strictEqual(kinds.solve(p).ok, true, q.id + ' part ' + i + ' rejected');
+            assert.ok(isFinite(p.expected), q.id + ' part ' + i + ' has no answer');
+            (p.traps || []).forEach(t => assert.ok(Math.abs(t.value - p.expected) > 0.05, q.id + ' part ' + i + ' trap equals answer'));
+          });
+        } else assert.ok(q.input, 'input needed');
       }
       assert.ok(kinds.text(q).length > 15, 'no text');
       const r = kinds.solve(q);

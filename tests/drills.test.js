@@ -31,9 +31,9 @@ test('a level written in the data wins', () => {
   assert.strictEqual(drills.levelOf(Object.assign({}, bank[0], { level: 'difficult' })), 'difficult');
 });
 
-test('fresh numbers: every question, every level, 20 tries each', () => {
+test('fresh numbers: every question, every level, 20 tries each (multi-step questions stay as written)', () => {
   const rand = seeded(7);
-  bank.forEach(q => drills.LEVELS.forEach(lv => {
+  bank.filter(q => kinds.kindOf(q) !== 'multi').forEach(q => drills.LEVELS.forEach(lv => {
     let made = 0;
     for (let i = 0; i < 20; i++) {
       const v = drills.variant(q, lv, rand);

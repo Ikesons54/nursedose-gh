@@ -6,6 +6,8 @@ const safe = require('../js/safedose.js');
 const iv = require('../js/iv.js');
 const drip = require('../js/drip.js');
 const convert = require('../js/convert.js');
+const halflife = require('../js/halflife.js');
+const kinds = require('../js/qkinds.js');
 let passed = 0;
 function test(name, fn) { try { fn(); passed++; } catch (e) { console.log('FAIL  ' + name + '\n  ' + e.message); process.exitCode = 1; } }
 
@@ -107,6 +109,38 @@ test('Household and small volumes: 1 oz = 30 ml, 1 tsp = 5 ml, 1 cc = 1 ml, 47,5
   assert.strictEqual(convert.convertUnit(1, 'cc', 'ml').answer, 1);
   assert.strictEqual(convert.convertUnit(47500, 'µl', 'ml').answer, 47.5);
   assert.ok(convert.convertUnit(2, 'tsp', 'ml').warnings.some(w => w.includes('oral syringe')));
+});
+
+/* ---------- half-life, temperature, multi-step ---------- */
+test('Exercise 24: 500 mg, half-life 5 hours, after 4 half-lives = 31.25 mg (halved 4 times)', () => {
+  const r = halflife.calculateHalfLife({ amount: 500, unit: 'mg', halfLife: 5, time: 20 });
+  assert.strictEqual(r.answer, 31.25); assert.strictEqual(r.halfLives, 4);
+  assert.ok(r.steps.some(s => s.text === '500 → 250 → 125 → 62.5 → 31.25 mg'));
+});
+test('Half-life with mixed units and a part half-life', () => {
+  assert.strictEqual(halflife.calculateHalfLife({ amount: 80, unit: 'mg', halfLife: 30, halfLifeUnit: 'minutes', time: 2, timeUnit: 'hours' }).answer, 5);
+  assert.strictEqual(halflife.calculateHalfLife({ amount: 500, unit: 'mg', halfLife: 6, time: 15 }).answer, 88.39);
+  assert.strictEqual(halflife.calculateHalfLife({ amount: 0, halfLife: 5, time: 1 }).ok, false);
+});
+test('Temperature: 37 °C = 98.6 °F; 101.3 °F = 38.5 °C; °C cannot become mg', () => {
+  assert.strictEqual(convert.convertUnit(37, 'c', 'f').answer, 98.6);
+  assert.strictEqual(convert.convertUnit(101.3, '°F', '°C').answer, 38.5);
+  assert.strictEqual(convert.convertUnit(-4, 'f', 'c').answer, -20);
+  assert.strictEqual(convert.convertUnit(5, 'c', 'mg').ok, false);
+});
+test('Multi-step question: each part has its own answer, and the last part is the final answer', () => {
+  const q = { id: 't', drug: 'Amoxicillin', kind: 'multi', text: 'Child 22 kg.', parts: [
+    { ask: 'Highest safe single dose?', kind: 'safe', unit: 'mg', end: 'high', input: { weight: 22, low: 50, high: 100, unit: 'mg', per: 'day', everyHours: 6, ordered: 400 } },
+    { ask: 'ml per dose?', kind: 'dose', unit: 'ml', form: 'liquid', ordered: 400, orderedUnit: 'mg', stock: 250, stockUnit: 'mg', volume: 5 },
+    { ask: 'mg in 48 hours?', kind: 'arith', unit: 'mg', input: { expr: '400 * 4 * 2' } } ] };
+  const ps = kinds.parts(q);
+  assert.deepStrictEqual(ps.map(p => p.expected), [550, 8, 3200]);
+  assert.strictEqual(kinds.solvedNumber(q), 3200);
+  assert.ok(kinds.text(q).includes('(b) ml per dose?'));
+  assert.strictEqual(kinds.solve(q).steps.length, 3);
+});
+test('arith parts refuse anything that is not a plain sum', () => {
+  assert.strictEqual(kinds.solve({ kind: 'arith', input: { expr: 'alert(1)' } }).ok, false);
 });
 
 console.log(passed + ' passed');

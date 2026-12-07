@@ -34,7 +34,7 @@ test('every result names a formula in full words and opens a real screen', () =>
     if (r.open.route === 'iv') assert.ok(['fluids', 'drip'].includes(r.open.part), id + ' bad IV part');
     if (r.open.route === 'child') assert.ok(RULES.includes(r.open.part), id + ' bad rule');
     if (r.open.route === 'weight') assert.ok(['dose', 'safe'].includes(r.open.part), id + ' bad weight part');
-    if (r.open.route === 'convert') assert.ok(['mgml', 'units', 'time'].includes(r.open.tab), id + ' bad tab');
+    if (r.open.route === 'convert') assert.ok(['mgml', 'units', 'time', 'half'].includes(r.open.tab), id + ' bad tab');
     assert.ok(lessons.includes(r.lesson), id + ' lesson missing ' + r.lesson);
   }));
 });
