@@ -606,3 +606,11 @@ summary .lv-tag { margin-left: .4rem; }
 .fd-eg { font-size: .9rem; }
 #fd-search { width: 100%; }
 #fd-search-results { margin-bottom: .5rem; }
+
+/* ---------- Multi-step questions (0.27) ---------- */
+.pm-multi-tag { margin: .25rem 0; font-size: .85rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .03em; }
+.pm-part-done { margin: .35rem 0; padding: .4rem .6rem; border-radius: .5rem; font-size: .92rem; background: rgba(0,0,0,.04); }
+.pm-part-done.ok { border-left: 4px solid var(--green); }
+.pm-part-done.no { border-left: 4px solid var(--error); }
+.pm-part-ask { font-weight: 700; }
+.pm-multi-sum { font-weight: 700; margin: .75rem 0 .25rem; }
