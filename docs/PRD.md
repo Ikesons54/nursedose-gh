@@ -2,7 +2,7 @@
 
 **Product line:** Calculate. Understand. Practice. Improve.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v3, updated 5 December 2026. App build 0.20, live on GitHub Pages.
+**Version:** v3, updated 7 December 2026. App build 0.25. Hosted on GitHub Pages: the 0.21–0.25 files were uploaded on 7 December 2026 (the live site had been on 0.20).
 
 > v3 adopts the new product definition and roadmap (V1.5 to V6+), keeps the v2 status tracking, and adds the first student feedback round. Status labels: **Done**, **Partly**, **Not started**.
 
@@ -26,25 +26,25 @@ Nursing students in Ghana struggle with drug dosage calculations, unclear explan
 ## 4. Core MVP
 | Core MVP item | Status | Notes |
 |---|---|---|
-| Medication dose calculator | **Done** | Ordered ÷ Stock × Volume, with g, mg and mcg conversion. |
-| Tablet, liquid and injection calculations | **Done** | |
+| Medication dose calculator | **Done** | Desired dose ÷ Dose on hand × Quantity (the Ghana textbook D/H × Q, written in full words), also called Ordered ÷ Stock × Volume. g, mg and mcg conversion. Every answer also shows ratio and proportion. |
+| Tablet, liquid and injection calculations | **Done** | Tablets and capsules: Desired dose ÷ Dose on hand. |
 | Step-by-step explanations | **Done** | Every step has a plain-English "why", and a "check it makes sense" step that works backwards. |
-| Unit conversion tools | **Done** | New: Convert units screen with **mg and ml** (needs the strength, including percentages), **units** (kg, g, mg, mcg, lb, L, ml, hours, minutes) and **hours and minutes**. |
-| Medication calculation lessons | **Done** | **8 short lessons** (48 pages): units, the dose formula, hours and minutes, IV flow rate and time, drops per minute, mg and ml, weight-based doses, and checking an answer. Each has ideas, worked examples, common mistakes, "check yourself" questions, then buttons to try the tool and practise. All Draft. |
-| Practice question bank | **Partly** | **54 questions**: 30 dose questions (tablets, syrups, injections) and 24 for the student-requested topics (weight-based, mg and ml, IV and time). All marked **Draft** until the tutor reviews them. |
-| Formula library | **Done** | 20 formulas in four groups, searchable, each with a worked example. All Draft. |
-| Mistake review | **Partly** | Practice and Exam mode show what was missed, with hints and steps. No saved history yet. |
-| Bookmarks | **Not started** | |
-| Basic learning progress | **Done** | **My progress** screen: lessons done, exams and practice rounds with averages, accuracy by topic, most common mistakes, and recent results. Saved on the device, and backed up to the account when signed in. |
+| Unit conversion tools | **Done** | mg and ml (with strengths and percentages), units (kg, g, mg, mcg, lb, grains, L, ml, cc, µL, teaspoons, tablespoons, ounces, cups), hours and minutes. |
+| Medication calculation lessons | **Done** | **13 lessons** (79 pages): units, the dose formula, hours and minutes, IV rate and time, drops per minute, mg and ml, weight-based doses, child dose rules, body surface area, safe dose, drug drips, rounding rules, and checking an answer. Each ends with "Practise this lesson". |
+| Practice question bank | **Done** | **100 questions** in 7 topics (tablets 10, syrups 10, injections 10, weight and safe dose 14, mg and ml 14, IV and drips 22, child dose rules 20); 69 approved, 31 Draft awaiting tutor review. Fresh-number versions of every question, at three levels. |
+| Formula library | **Done** | **31 formulas** in four groups, searchable, each with a checked worked example. Written in full words, with no letter abbreviations. |
+| Mistake review | **Done** | Practice and Exam show what was missed, with hints and steps. My mistakes keeps a history; "Master my mistakes" runs Mastery mode. |
+| Bookmarks | **Done** | Saved items: star lessons, formulas and questions (Saved screen, Progress tab). |
+| Basic learning progress | **Done** | My progress: study streak, exam readiness, lessons done, averages, accuracy by topic, common mistakes, recent results. On the device and backed up to the account. |
 | Mobile-first responsive interface | **Done** | Tested from 320 px wide, light and dark mode, tap targets at least 44 px. |
-| Offline-capable core learning tools | **Done** | Service worker. Tested with the network off. |
+| Offline-capable core learning tools | **Done** | Service worker: internet first for app files (so updates never mix), saved copy when offline. |
 
 ## 5. Roadmap
 | Version | Theme | Items and status |
 |---|---|---|
-| **V1.5** | Learning improvements | Expanded question bank (Not started). Advanced mistake review (Not started). Search and filtering (**Partly**: formula search, question filters). Personalised practice recommendations (Not started; Exam mode weak areas are the first step). |
-| **V2** | Exam preparation | Timed exams (**Done**, built early). Mock examinations (**Partly**: mixed 20-question exam, no official mock papers). Exam readiness score (Not started). Advanced progress analytics (**Partly**: weak areas and common mistakes per exam). Study streaks and achievements (Not started). |
-| **V3** | Intelligent learning | Advanced medication calculations (**Partly**: IV fluids, weight-based doses and finish times built early). AI nursing tutor, AI explanations, question generation, question scanning with user verification (Not started). |
+| **V1.5** | Learning improvements | Expanded question bank (**Done**: 100 questions plus fresh numbers). Advanced mistake review (**Done**: mistake history and Mastery mode). Search and filtering (**Partly**: formula search, question filters by topic and level). Personalised practice recommendations (**Partly**: readiness points to the weakest topic; Exam mode shows weak areas). |
+| **V2** | Exam preparation | Timed exams (**Done**). Timed challenges per topic (**Done**). Mock examinations (**Partly**: mixed exam with levels; no official mock papers). Exam readiness score (**Done**). Advanced progress analytics (**Partly**). Study streaks (**Done**); achievements (Not started). |
+| **V3** | Intelligent learning | Advanced medication calculations (**Done**: IV fluids, drug drips, weight-based, safe dose, child dose rules and BSA). "Which formula do I use?" helper (Next up). AI nursing tutor, AI explanations, AI question generation, question scanning with user verification (Not started). |
 | **V4** | Nursing education platform | Pharmacology, clinical skills, anatomy and physiology, medical-surgical, community health, maternal and child health, mental health nursing, legally licensed or authorised past-question resources (Not started). |
 | **V5** | Tutor and school platform | Tutor dashboards, student management, assignments, quizzes, class analytics, school dashboards (Not started). |
 | **V6+** | Nursing ecosystem | Study groups, learning communities, career resources, professional development, country-specific curricula, West Africa expansion (Not started). |
@@ -60,9 +60,11 @@ A student named three calculation difficulties. Each was researched and built.
 
 **Research basis:** overseas open teaching materials were used to check method and wording, for example OpenStax Clinical Nursing Skills (Dosing), the Wisconsin Technical College System nursing dosage calculations book, Open RN Nursing Skills (IV Completion Time), BCcampus Nursing Numeracy, the York St John University dosage-per-kg factsheet, the University of Essex drug calculations workbook and the RCN Safety in Numbers pages. The app's formulas are standard arithmetic.
 
-**Still to confirm with a Ghanaian tutor:** whether Ghana exams use 2.2 for pounds to kg, which drop factors are common on Ghana giving sets, and whether exams expect the finish time. **24 practice and exam questions** were drafted for these topics (8 weight-based, 8 mg and ml, 8 IV and time). Each carries hints for the common wrong answers, such as forgetting to change pounds to kg, treating 0.75 hour as 75 minutes, or reading 2% as 2 mg per ml. All are **Draft** and listed in the tutor review addendum.
+**Still to confirm with a Ghanaian tutor:** whether Ghana exams use 2.2 for pounds to kg, which drop factors are common on Ghana giving sets, and whether exams expect the finish time. **24 practice and exam questions** were drafted for these topics (8 weight-based, 8 mg and ml, 8 IV and time). Each carries hints for the common wrong answers, such as forgetting to change pounds to kg, treating 0.75 hour as 75 minutes, or reading 2% as 2 mg per ml. Listed in the tutor review addendum and **approved** in December 2026.
 
 ## 6A. Review round 1: tutor and pharmacist (December 2026)
+
+**Outcome (6 December 2026):** the reviewers confirmed the formulas, lessons and questions are right. All content is now marked approved. Rule from the review: write formulas in full words (Ordered, Stock, Volume, Desired, Have, Quantity), never as letters such as S or D/H. Units like mg, ml and kg stay as they are.
 Three reviews came back. The first two asked for deeper practice and local wording. A practising pharmacist added how these calculations are done in the field in Ghana. Items are **Planned** unless marked **Done**. Items marked "needs Ghana input" wait for the materials listed in section 13.
 
 | Feedback | Plan | Needs Ghana input |
@@ -72,7 +74,7 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | Randomized questions | **Done (0.19):** "Fresh numbers" makes new questions from the bank. The medicine, its stock strength and its dose per kg stay the same; only the ordered amount, weight, volume or time changes, so the app never invents a dose rule. Answers are worked out by the calculators and kept to sensible numbers (whole or half tablets, at most 2 decimal places) | No |
 | Timed challenges | **Done (0.19):** timed challenge per topic and level (2 to 3 minutes), as many as you can with fresh numbers, best score kept on the phone | No |
 | Repeat wrong answers until mastered | **Done (0.19):** Mastery mode: a missed question comes back two questions later and must be answered right twice. Exam and practice results offer "Master the ones I missed". The Mistakes screen shows how many questions are mastered in each topic (0.20) | No |
-| Use the words students are taught in class | **Done for now:** both names are shown (Ordered ÷ Stock × Volume, also written Desired ÷ Have × Quantity, D/H × Q) in the calculator steps, lesson 2 and the formula cards. A separate setting was dropped as unnecessary | **Yes**: which is taught, so the main wording can match |
+| Use the words students are taught in class | **Done for now:** both names are shown (Ordered ÷ Stock × Volume, also written Desired ÷ Have × Quantity) in the calculator steps, lesson 2 and the formula cards. A separate setting was dropped as unnecessary | **Yes**: which is taught, so the main wording can match |
 | Ratio and proportion is how many students and pharmacists actually solve these | **Done (0.20):** an "Another way: ratio and proportion" step in every calculator answer (dose, IV rate, drops per minute, time, weight-based, mg and ml) and a worked example in lesson 2 | Confirm the layout taught (for example 250 mg : 5 ml = 150 mg : x) |
 | Weight-based dosing is mostly paediatric. Adults often use an estimated weight, sometimes ideal body weight (IBW) | A lesson on why doses depend on weight. Helpers for **ideal body weight** and **adjusted body weight**. An estimated-weight helper once the Ghana method is confirmed | **Yes**: which IBW formula, and how weight is estimated for children and for adults |
 | The drop factor comes from the bag or giving set and varies, but the formula is the same | **Done:** an "Other" drop factor so any value on the packet can be typed | No |
@@ -90,16 +92,27 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 | Sources screen | **Done** | Ghana STG (7th edition, 2017), Essential Medicines List (2017), FDA registry and recalls pages, marked "not yet used in app content". |
 | About screen | **Done** | Product description, philosophy and "what is coming". |
 | Navigation | **Done** | Chat-app style layout. **Bottom tabs**: Calculate, Learn, Practice, Progress, Me (Professional mode: Calculate, Reference, Me). **Chips under the header** switch screens inside a tab (Calculate: Dose, Weight, IV, Convert. Learn: Lessons, Formulas, Reference. Practice: Practice, Exam, Questions. Progress: Progress, Saved, Mistakes). **Me** is a settings-style list: profile card, Mode, Account, Backup, Install, Sources, About, Replay the intro. The **side menu is a Browse index**: jump straight to a lesson, a question topic or a formula group. The tab bar hides while the keyboard is open. |
-| Saved items | **Done (0.20)** | Star a lesson, formula or question. The Saved screen (Progress tab) opens them again offline and can practise saved questions. Kept on the phone, not yet backed up to the account. |
-| Mistake history | **Done (0.20)** | Every wrong answer in Practice and Exam mode goes to My mistakes, with what you typed, the answer and the steps. "Master my mistakes" runs Mastery mode; a question leaves the list once it is right twice. |
+| Saved items | **Done (0.20)** | Star a lesson, formula or question. The Saved screen (Progress tab) opens them again offline and can practise saved questions. Kept on the phone and, when signed in, backed up to the account (0.21). |
+| Mistake history | **Done (0.20)** | Every wrong answer in Practice and Exam mode goes to My mistakes, with what you typed, the answer and the steps. "Master my mistakes" runs Mastery mode; a question leaves the list once it is right twice. Backed up to the account when signed in (0.21). |
+| Exam mode levels | **Done (0.21)** | Exam mode has the same level choice and Fresh numbers switch as Practice mode. Exams with fresh numbers still resume after a reload. |
+| Study streak and exam readiness | **Done (0.21)** | My progress shows days in a row with a practice round or exam, and Exam readiness: the average accuracy across the 6 topics over the last 3 sets each, in the last 30 days (untried topics count 0), with a button to practise the weakest topic. Described as a guide, not a predicted mark. |
+| Reliable updates | **Done (0.23)** | When online, the app always loads the newest page, scripts and data (internet first, saved copy only offline), so an update never mixes old and new files. A file that fails to load shows a notice with a reload button. Number boxes accept a comma or a point for decimals. |
+| Ghana textbook wording | **Done (0.24)** | A Ghana nursing school textbook (page 44) uses D/H × Q: Desired dose, Dose on hand, Quantity. The app now writes this in full words as the main formula: Desired dose ÷ Dose on hand × Quantity (tablets and capsules: Desired dose ÷ Dose on hand), with Ordered ÷ Stock × Volume as "also called". Calculator labels, steps, hints, questions, formulas and lesson 2 updated. |
+| Child dose rules | **Done (0.24)** | From the same textbook: Young’s rule (Child dose = Age in years ÷ (Age in years + 12) × Adult dose) and Clark’s rule (Child dose = Weight in pounds ÷ 150 × Adult dose, 1 kg = 2.2 pounds). New calculator screen (Calculate tab, Child chip), lesson 9, formulas f21 and f22, 8 questions (topic "Child dose rules" in Practice, Exam, fresh numbers and readiness, now 7 topics). Every answer carries a note that these rules are for class and exams and that ward doses come from the dose per kg. |
+| Study guide match | **Done (0.25)** | Built from the Garden City University College "Dosage Calculation – Study Guide" (Y. Obirikorang, Department of Nursing and Midwifery). Every worked example in the guide is reproduced by the app and checked by automatic tests. |
+| Child dose rules, full set | **Done (0.25)** | Young (1–12 years), Fried (under 1 year: Age in months ÷ 150 × Average adult dose), Clark (pounds ÷ 150, or kg ÷ 68), and body surface area: BSA = √(kg × cm ÷ 3600) or √(pounds × inches ÷ 3131), Child dose = BSA ÷ 1.73 × Average adult dose, Dose = Dose per m² × BSA. Feet and inches, metres and mixed units handled. |
+| Safe dose check | **Done (0.25)** | Weight screen, second part. The student types the safe range from the drug reference; the app works out the range for the weight, per day and per dose (24 ÷ hours between doses), changes the order to the same unit, compares, and says within, below or above (and checks an optional daily maximum). The app still never supplies a dose or a range. |
+| More IV jobs and drug drips | **Done (0.25)** | IV screen: drops per minute from ml per hour (× drop factor ÷ 60), volume given from ml per hour or from drops per minute, time from drops per minute. Drug drips part: pump rate in ml per hour from a dose in units, mg or mcg, per hour or per minute, per kg or not; and the dose being given from a pump rate, with per kg per hour. Rounded to the nearest tenth for pumps. |
+| Units from the conversion table | **Done (0.25)** | Grains (1 grain = 60 mg; 15 grains = 1 g, with a note that the two rules differ), cc, microlitres, teaspoons, tablespoons, ounces, cups, with a reminder to use an oral syringe. |
+| Rounding rules | **Done (0.25)** | The guide's rules are taught in lesson 13 (nearest tenth, whole drops, a zero before the point, no trailing zeros, commas from 1,000, always the unit). Practice and Exam mark an answer rounded to the nearest tenth as correct. |
 | Install help | **Done** | iPhone and Android steps, one-tap install on Android. |
 
 ## 8. Non-functional requirements
 | Requirement | Status | Notes |
 |---|---|---|
 | Fast on low-end Android | **Partly** | Light page, no web fonts, older-phone fallbacks. Not yet timed on a real low-end phone. |
-| No patient data stored | **Done** | Nothing is collected. Mode choice and an in-progress exam are saved on the device only. |
-| Secure authentication | **Not started** | Needed for progress sync and any paid plan. |
+| No patient data stored | **Done** | No patient data anywhere. With an account: email, name, mode, scores, saved items and mistakes only. |
+| Secure authentication | **Done** | Supabase email sign-in with row-level security. Dashboard setup (Site URL, email) still to do. |
 | Offline-first with graceful errors | **Done** | |
 | Accessibility | **Done** | Keyboard use, focus handling, contrast checked in light and dark. |
 
@@ -108,14 +121,14 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 |---|---|---|
 | Frontend | Progressive web app (HTML, CSS, JavaScript) | One build for iPhone and Android. Store apps can wrap it later. |
 | Hosting | GitHub Pages | |
-| Offline | Service worker (cache version 12) | Saves all files and data. |
-| Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
-| Logic | Small tested modules (`js/`) | Calculator, IV, weight, convert, grader, exam logic. Screens are separate from logic. |
-| Backend | **Supabase project "NurseDose"** (London) | Schema applied and security-tested (`docs/supabase/`). The app talks to it over plain web requests with the publishable key only. |
-| Tests | **216 automated checks across fourteen test files** (the new drills test makes and checks over 3,000 fresh-number questions) (including 53 lesson calculations and a pretend-internet test of every sign-in and backup request), plus real-browser tests with a pretend Supabase | |
+| Offline | Service worker (cache version 21) | Internet first for the page, scripts and data; the saved copy is used offline. Icons saved first. |
+| Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv, child, safe, drip), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
+| Logic | Small tested modules (`js/`) | Calculator, IV, drip, weight, safe dose, child dose (Young, Fried, Clark, BSA), convert, grader, exam logic, drills (levels, fresh numbers, mastery), results, saved items. Screens are separate from logic. |
+| Backend | **Supabase project "NurseDose"** (London) | Database updates 001 (accounts), 002 (saved items, mistakes, topic scores) and 003 (child topic) applied and security-checked (`docs/supabase/`). The app talks to it over plain web requests with the publishable key only. |
+| Tests | **Over 320 automated checks across sixteen test files**: every study-guide and textbook worked example, 86 lesson calculations, over 3,000 fresh-number questions, and a pretend-internet test of every sign-in and backup request. Plus real-browser tests at phone sizes with a pretend Supabase. | |
 
 ## 10. Accounts and progress (built, setup pending)
-**Built:** optional accounts on Supabase. Email sign-up and sign-in, password reset, a name and mode saved to the profile, automatic backup of practice and exam scores, and cloud scores merged onto a new phone. The app stays fully usable without an account and offline. Only email, name, mode and scores are stored. No patient data.
+**Built:** optional accounts on Supabase. Email sign-up and sign-in, password reset, a name and mode saved to the profile, automatic backup of scores (with topic scores), saved items, mistakes and mastered counts, all merged onto a new phone. The app stays fully usable without an account and offline. No patient data.
 
 **Security (tested):** row-level security on every table. People see only their own rows, cannot change their own plan or verified status, cannot write for others, and signed-out visitors see nothing.
 
@@ -132,17 +145,17 @@ Unchanged and **not yet implemented**. Free: calculators, formula library and li
 ## 12. Risks and mitigation
 | Risk | Mitigation | Status |
 |---|---|---|
-| Content accuracy | Tutor review of every question and formula | Review sheet sent, feedback awaited. New content (20 formulas, new tools) to be added to the review. |
-| Clinical safety | Learning-aid wording, backwards check on every answer, the app never suggests doses or maximums | In place |
+| Content accuracy | Tutor and pharmacist review; every worked example re-checked by tests; new content marked Draft until reviewed | Round 1 approved. 31 Draft questions waiting. |
+| Clinical safety | Learning-aid wording, backwards check on every answer, the app never suggests doses or safe ranges (the student types them), ward notes on Young, Fried and Clark | In place |
+| Partial uploads | Internet-first service worker, a notice when a file fails to load, and a full file list for each update | In place |
 | Low adoption | Campus ambassadors, pilot with a few students | Not started |
-| Source and licensing | Show source and edition, link to official pages, use only licensed or authorised past questions in V4 | Started |
+| Source and licensing | Sources screen credits the Ghana textbook and the Garden City study guide; questions in the app's own words; licensed past questions only (V4) | Started |
 | AI features (V3) | Human verification of scanned or generated questions, clear AI labelling | Not started |
 | Professional access | Verification before any "strictly professional" claim | Deferred |
 
 ## 13. Next steps
-1. **Review round 1 received** (tutor and pharmacist, section 6A). Collect the Ghana materials (class notes, past questions, syllabus, ward practice), then apply the changes and mark approved items. The live to-do list is `docs/ROADMAP.md`.
-2. **Tutor review addendum** (24 new questions, 6 new formulas, and the questions for the tutor about Ghana practice) sent back for feedback.
-3. **Lessons review:** add the 8 lessons to the tutor review, then write the next lessons (for example tablets and syrups, conversions of strengths, and paediatric safety).
-4. **Supabase dashboard setup** (Site URL, email confirmation, custom email), then bookmarks, saved mistake history and a professional verification screen.
-5. **V1.5:** bigger question bank, advanced mistake review, personalised practice.
-6. **Pilot** with real students, then measure.
+1. **Check the live site shows v0.25** after the 7 December upload, and test it on a real phone (iPhone Safari and an Android phone).
+2. **Tutor review round 2:** the 31 Draft questions (list in `docs/ROADMAP.md`), the automatic levels, Clark’s rule with kg (÷ 68 or pounds ÷ 150) and the two grain rules.
+3. **Next build:** "Which formula do I use?" helper, multi-step study-guide questions, half-life and temperature.
+4. **Supabase dashboard setup** (Site URL, email confirmation, custom email), then a delete-my-account button.
+5. **Pilot** with a few real students, then measure.
