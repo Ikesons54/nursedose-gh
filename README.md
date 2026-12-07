@@ -1,19 +1,42 @@
-# NurseDose GH
+# NurseDose GH: Supabase notes
 
-*Understand drug calculations. Don't cram them.*
+**Project:** NurseDose (free plan, London region `eu-west-2`).
+**Project URL:** https://xvybwtkosrqdgfenhwpg.supabase.co
+**In the app:** `js/config.js` holds the URL and the **publishable** key. The publishable key is meant to be public. Never put the secret or `service_role` key in the repo or the app.
 
-A mobile-first, offline-ready web app (PWA) that teaches drug dose calculations step by step to nursing students in Ghana.
+## What is in the database (`001_accounts.sql`, applied)
+- `profiles`: one row per account. People can change only `display_name` and `mode`. `plan` and `verified_professional` can only be changed from the dashboard.
+- `professional_verifications`: a request with council, name and registration number. People can submit and read their own. You approve in the dashboard.
+- `results`: practice and exam scores. People see, add and delete only their own.
 
-Powered by FWXplus.
+## Tested after applying (rolled back, nothing left behind)
+Own rows only; cannot change plan or verified status; cannot write for another user; bad categories and impossible scores are refused; cannot self-approve verification; one open request at a time; signed-out visitors can read nothing; approving a request switches `verified_professional` on. The Supabase security check shows no warnings.
 
-## Status
-Day 1 of the 8-day MVP plan: the live page is up. See `docs/ROADMAP.md`.
+## Do these in the Supabase dashboard (the app cannot do them)
+1. **Authentication, URL Configuration:** set **Site URL** to your live app address (for example `https://<your-github-name>.github.io/nursedose-gh/`) and add the same address to **Redirect URLs**. Without this, the links in sign-up and password-reset emails will not bring people back to the app.
+2. **Authentication, Providers, Email:** decide whether **Confirm email** is on.
+   - On (recommended): people must click a link in an email before they can sign in.
+   - Off: simpler for a small pilot, but anyone can sign up with any email address.
+3. **Email sending:** as far as we know, the built-in email service is only for testing: it is rate-limited and may only send to your own team's addresses. Before real students sign up, add a **custom SMTP** provider under Authentication, SMTP settings.
+4. **Before a public launch:** free projects pause after about a week of no use. Move this project to a paid plan so sign-in never fails because the project is paused.
 
-## Run it
-Open `index.html`, or turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
+## Day-to-day jobs (SQL editor)
+Approve a professional:
+```sql
+update public.professional_verifications
+set status = 'approved', reviewed_at = now(), reviewer_note = 'Checked with the council'
+where id = '<request id>';
+```
+Give someone Premium until a date:
+```sql
+update public.profiles set plan = 'premium', premium_until = '2027-12-31' where id = '<user id>';
+```
 
-## MVP scope
-Dose calculator, step-by-step tutor, preloaded Ghana exam-style questions (tablets, syrups, injections), offline support.
+## 002_study_items.sql (applied 6 December 2026)
 
-## Safety
-For learning only. Doses must be checked with a tutor and hospital protocol.
+- Adds a `topics` column to `results` (topic scores from mixed practice and exams, used by Exam readiness).
+- Adds `study_items`: one row per student with saved lessons, formulas and questions, the mistakes list and mastered counts. Row level security: each student can only read and change their own row. The row is deleted with the account.
+
+## 003_child_category.sql (applied 6 December 2026)
+
+- Lets saved scores use the new `child` topic (Young's and Clark's rules).
