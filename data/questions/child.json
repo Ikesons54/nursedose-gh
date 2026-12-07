@@ -390,6 +390,44 @@
       "traps": [],
       "status": "draft",
       "expected": 48.55
+    },
+    {
+      "id": "x05",
+      "drug": "Drug X",
+      "kind": "multi",
+      "level": "difficult",
+      "status": "draft",
+      "unit": "mg",
+      "text": "A child weighs 30 pounds and is 36 inches tall. The order is 25 mg per m².",
+      "parts": [
+        {
+          "ask": "What is the BSA in m²? (2 decimal places)",
+          "kind": "child",
+          "unit": "m²",
+          "input": {
+            "rule": "bsa",
+            "use": "bsaOnly",
+            "weight": 30,
+            "weightUnit": "lb",
+            "height": 36,
+            "heightUnit": "in"
+          }
+        },
+        {
+          "ask": "Using that BSA, what dose in mg? (2 decimal places)",
+          "kind": "child",
+          "unit": "mg",
+          "input": {
+            "rule": "bsa",
+            "use": "perM2",
+            "bsa": 0.59,
+            "dosePerM2": 25,
+            "unit": "mg"
+          }
+        }
+      ],
+      "expected": 14.75,
+      "traps": []
     }
   ]
 }

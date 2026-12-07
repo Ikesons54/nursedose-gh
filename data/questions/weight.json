@@ -355,6 +355,122 @@
       "traps": [],
       "status": "draft",
       "expected": 0.86
+    },
+    {
+      "id": "x01",
+      "drug": "Amoxicillin",
+      "kind": "multi",
+      "level": "difficult",
+      "status": "draft",
+      "unit": "mg",
+      "text": "A child weighs 22 kg. Amoxicillin is ordered 400 mg every 6 hours. The safe dose is 50 to 100 mg per kg per day. The syrup is 250 mg in 5 ml.",
+      "parts": [
+        {
+          "ask": "What is the highest safe single dose in mg?",
+          "kind": "safe",
+          "unit": "mg",
+          "input": {
+            "weight": 22,
+            "weightUnit": "kg",
+            "low": 50,
+            "high": 100,
+            "unit": "mg",
+            "per": "day",
+            "everyHours": 6,
+            "ordered": 400,
+            "orderedUnit": "mg"
+          },
+          "traps": [
+            {
+              "value": 2200,
+              "reason": "safe-per-day",
+              "hint": "2200 mg is the most for a whole day. Every 6 hours is 4 doses, so divide by 4."
+            }
+          ],
+          "end": "high"
+        },
+        {
+          "ask": "400 mg is less than the highest safe dose, so it is safe. How many ml do you give for each dose?",
+          "kind": "dose",
+          "form": "liquid",
+          "ordered": 400,
+          "orderedUnit": "mg",
+          "stock": 250,
+          "stockUnit": "mg",
+          "volume": 5,
+          "unit": "ml"
+        },
+        {
+          "ask": "How many mg does the child get in 48 hours?",
+          "kind": "arith",
+          "unit": "mg",
+          "input": {
+            "expr": "400 * 4 * 2",
+            "steps": [
+              "Every 6 hours = 24 ÷ 6 = 4 doses a day",
+              "48 hours = 2 days, so 4 × 2 = 8 doses"
+            ],
+            "why": "400 mg × 8 doses."
+          }
+        }
+      ],
+      "expected": 3200,
+      "traps": []
+    },
+    {
+      "id": "x02",
+      "drug": "Amoxicillin",
+      "kind": "multi",
+      "level": "difficult",
+      "status": "draft",
+      "unit": "ml",
+      "text": "A child weighs 44 pounds. Amoxicillin is ordered 40 mg per kg per day in 3 equal doses. The syrup is 250 mg in 5 ml.",
+      "parts": [
+        {
+          "ask": "What is the child's weight in kg?",
+          "kind": "unit",
+          "unit": "kg",
+          "input": {
+            "value": 44,
+            "from": "lb",
+            "to": "kg"
+          }
+        },
+        {
+          "ask": "How many mg in each dose? Round to 2 decimal places.",
+          "kind": "weight",
+          "unit": "mg",
+          "input": {
+            "weight": 20,
+            "weightUnit": "kg",
+            "dosePerKg": 40,
+            "doseUnit": "mg",
+            "basis": "day",
+            "dosesPerDay": 3
+          }
+        },
+        {
+          "ask": "How many ml in each dose? Round to 2 decimal places.",
+          "kind": "weight",
+          "unit": "ml",
+          "input": {
+            "weight": 20,
+            "weightUnit": "kg",
+            "dosePerKg": 40,
+            "doseUnit": "mg",
+            "basis": "day",
+            "dosesPerDay": 3,
+            "stock": {
+              "form": "liquid",
+              "amount": 250,
+              "unit": "mg",
+              "volume": 5
+            }
+          }
+        }
+      ],
+      "expected": 5.33,
+      "traps": []
     }
   ]
 }

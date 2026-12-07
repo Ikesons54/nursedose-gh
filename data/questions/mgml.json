@@ -290,6 +290,127 @@
       "traps": [],
       "status": "draft",
       "expected": 60
+    },
+    {
+      "id": "x06",
+      "drug": "Drug A",
+      "kind": "multi",
+      "level": "difficult",
+      "status": "draft",
+      "unit": "mg",
+      "text": "500 mg of drug A is given at time zero. Its half-life is 5 hours.",
+      "parts": [
+        {
+          "ask": "How many hours are 4 half-lives?",
+          "kind": "arith",
+          "unit": "hours",
+          "input": {
+            "expr": "5 * 4",
+            "steps": [
+              "Each half-life is 5 hours"
+            ]
+          }
+        },
+        {
+          "ask": "How many mg are left after 4 half-lives?",
+          "kind": "halflife",
+          "unit": "mg",
+          "input": {
+            "amount": 500,
+            "unit": "mg",
+            "halfLife": 5,
+            "time": 20
+          }
+        }
+      ],
+      "expected": 31.25,
+      "traps": []
+    },
+    {
+      "id": "m15",
+      "drug": "Drug A",
+      "kind": "halflife",
+      "status": "approved",
+      "unit": "mg",
+      "text": "500 mg of drug A is given. The half-life is 5 hours. How many mg are left after 20 hours (4 half-lives)?",
+      "input": {
+        "amount": 500,
+        "unit": "mg",
+        "halfLife": 5,
+        "time": 20
+      },
+      "traps": [
+        {
+          "value": 125,
+          "reason": "halflife-count",
+          "hint": "20 ÷ 5 = 4 half-lives, so halve 4 times: 500 → 250 → 125 → 62.5 → 31.25."
+        }
+      ],
+      "expected": 31.25
+    },
+    {
+      "id": "m16",
+      "drug": "Drug B",
+      "kind": "halflife",
+      "status": "draft",
+      "unit": "mg",
+      "text": "A patient takes 1000 mg of a drug with a half-life of 4 hours. How many mg are left after 12 hours?",
+      "input": {
+        "amount": 1000,
+        "unit": "mg",
+        "halfLife": 4,
+        "time": 12
+      },
+      "expected": 125,
+      "traps": []
+    },
+    {
+      "id": "m17",
+      "drug": "Drug C",
+      "kind": "halflife",
+      "status": "draft",
+      "unit": "mg",
+      "text": "80 mg of a drug is given. Its half-life is 30 minutes. How many mg are left after 2 hours?",
+      "input": {
+        "amount": 80,
+        "unit": "mg",
+        "halfLife": 30,
+        "halfLifeUnit": "minutes",
+        "time": 2,
+        "timeUnit": "hours"
+      },
+      "expected": 5,
+      "traps": []
+    },
+    {
+      "id": "m18",
+      "drug": "Temperature",
+      "kind": "unit",
+      "status": "draft",
+      "unit": "°F",
+      "text": "A child's temperature is 39 °C. What is it in °F?",
+      "input": {
+        "value": 39,
+        "from": "c",
+        "to": "f"
+      },
+      "expected": 102.2,
+      "traps": []
+    },
+    {
+      "id": "m19",
+      "drug": "Temperature",
+      "kind": "unit",
+      "status": "draft",
+      "unit": "°C",
+      "text": "A patient's temperature is 101.3 °F. What is it in °C?",
+      "input": {
+        "value": 101.3,
+        "from": "f",
+        "to": "c"
+      },
+      "expected": 38.5,
+      "traps": []
     }
   ]
 }

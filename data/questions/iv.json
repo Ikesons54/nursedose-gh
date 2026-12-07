@@ -419,6 +419,106 @@
       "traps": [],
       "status": "draft",
       "expected": 20
+    },
+    {
+      "id": "x03",
+      "drug": "Normal saline",
+      "kind": "multi",
+      "level": "difficult",
+      "status": "draft",
+      "unit": "ml",
+      "text": "1000 ml of normal saline is ordered over 8 hours. The giving set delivers 20 drops per ml.",
+      "parts": [
+        {
+          "ask": "What is the flow rate in ml per hour?",
+          "kind": "iv",
+          "unit": "ml/hr",
+          "input": {
+            "mode": "rate",
+            "volume": 1000,
+            "hours": 8
+          }
+        },
+        {
+          "ask": "How many drops per minute? Round to the nearest whole drop.",
+          "kind": "iv",
+          "unit": "drops/min",
+          "input": {
+            "mode": "drops",
+            "volume": 1000,
+            "hours": 8,
+            "dropFactor": 20
+          }
+        },
+        {
+          "ask": "After 3 hours, how many ml are left in the bag?",
+          "kind": "arith",
+          "unit": "ml",
+          "input": {
+            "expr": "1000 - 125 * 3",
+            "steps": [
+              "In 3 hours: 125 ml × 3 = 375 ml has gone in"
+            ],
+            "why": "Take what has gone in away from the bag: 1000 − 375."
+          }
+        }
+      ],
+      "expected": 625,
+      "traps": []
+    },
+    {
+      "id": "x04",
+      "drug": "Dopamine",
+      "kind": "multi",
+      "level": "difficult",
+      "status": "draft",
+      "unit": "ml/hr",
+      "text": "A patient weighing 70 kg is on dopamine 5 mcg per kg per minute. The bag holds 400 mg in 250 ml.",
+      "parts": [
+        {
+          "ask": "How many mcg per minute is that?",
+          "kind": "arith",
+          "unit": "mcg",
+          "input": {
+            "expr": "5 * 70",
+            "steps": [
+              "The dose is per kg, so multiply by the weight"
+            ]
+          }
+        },
+        {
+          "ask": "How many mg per hour?",
+          "kind": "arith",
+          "unit": "mg",
+          "input": {
+            "expr": "5 * 70 * 60 / 1000",
+            "steps": [
+              "350 mcg × 60 minutes = 21000 mcg per hour",
+              "1000 mcg = 1 mg"
+            ],
+            "why": "21000 ÷ 1000."
+          }
+        },
+        {
+          "ask": "What rate in ml per hour do you set? Round to the nearest tenth.",
+          "kind": "drip",
+          "unit": "ml/hr",
+          "input": {
+            "find": "rate",
+            "drugAmount": 400,
+            "drugUnit": "mg",
+            "fluidVolume": 250,
+            "doseRate": 5,
+            "doseUnit": "mcg",
+            "per": "minute",
+            "perKg": true,
+            "weight": 70,
+            "weightUnit": "kg"
+          }
+        }
+      ],
+      "expected": 13.1,
+      "traps": []
     }
   ]
 }
