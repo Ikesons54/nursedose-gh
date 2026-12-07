@@ -4,6 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NurseDose GH</title>
+  <script>
+    /* If a file fails to load or breaks, show a small notice instead of failing silently. */
+    window.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t && t !== window && t.tagName !== 'SCRIPT' && t.tagName !== 'LINK') return;   // a missing picture is not a problem
+      if (t === window || !t || !t.tagName) { if (!e.filename || e.filename.indexOf(location.origin) !== 0) return; }   // ignore browser add-ons
+      var msg = (e.message || (e.target && (e.target.src || e.target.href) ? 'Could not load ' + (e.target.src || e.target.href).split('/').slice(-2).join('/') : 'Something went wrong'));
+      function show() {
+        if (document.getElementById('nd-oops')) return;
+        var d = document.createElement('div');
+        d.id = 'nd-oops';
+        d.setAttribute('role', 'alert');
+        d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:9999;background:#B3261E;color:#fff;padding:10px 12px;border-radius:10px;font:14px/1.4 system-ui,sans-serif';
+        d.textContent = 'The app did not load properly (' + msg + '). Tap here to reload.';
+        d.onclick = function () { location.reload(); };
+        document.body.appendChild(d);
+      }
+      if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+    }, true);
+  </script>
   <meta name="description" content="A mobile-first nursing education platform for Ghanaian nursing and midwifery students: step-by-step medication calculations, practice and exams. Works offline.">
   <meta name="theme-color" content="#0F5C4D" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B1F1B" media="(prefers-color-scheme: dark)">
@@ -72,9 +92,9 @@
           </fieldset>
 
           <div class="field">
-            <label for="ordered">Ordered dose (what the doctor wrote)</label>
+            <label for="ordered">Desired dose (what the doctor ordered)</label>
             <div class="pair">
-              <input id="ordered" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 500">
+              <input id="ordered" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500">
               <select id="orderedUnit" aria-label="Ordered dose unit">
                 <option value="mg">mg</option>
                 <option value="g">g</option>
@@ -84,9 +104,9 @@
           </div>
 
           <div class="field">
-            <label for="stock">Stock dose (what is on the label)</label>
+            <label for="stock">Dose on hand (what is on the label)</label>
             <div class="pair">
-              <input id="stock" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 1000">
+              <input id="stock" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1000">
               <select id="stockUnit" aria-label="Stock dose unit">
                 <option value="mg">mg</option>
                 <option value="g">g</option>
@@ -96,9 +116,9 @@
           </div>
 
           <div class="field" id="volumeRow">
-            <label for="volume">Stock volume (the label says it is in how many ml?)</label>
+            <label for="volume">Quantity (the dose on hand comes in how many ml?)</label>
             <div class="pair single">
-              <input id="volume" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 2">
+              <input id="volume" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2">
               <span class="suffix">ml</span>
             </div>
           </div>
@@ -115,24 +135,131 @@
     </section>
 
     <!-- IV fluids -->
+    <section id="view-child" data-view="child" hidden>
+      <h1 class="view-title" tabindex="-1">Child dose rules</h1>
+      <p class="muted">Work out a child’s dose from the average adult dose: by age, by weight or by body surface area.</p>
+
+      <section class="calc" aria-labelledby="ch-title">
+        <h2 id="ch-title">Choose the rule</h2>
+        <form id="ch-form" novalidate>
+          <fieldset class="seg seg4">
+            <legend class="sr">Which rule</legend>
+            <label><input type="radio" name="chrule" value="young" checked><span>Young</span></label>
+            <label><input type="radio" name="chrule" value="fried"><span>Fried</span></label>
+            <label><input type="radio" name="chrule" value="clark"><span>Clark</span></label>
+            <label><input type="radio" name="chrule" value="bsa"><span>BSA</span></label>
+          </fieldset>
+          <p class="muted ch-when" id="ch-when"></p>
+          <p class="ch-formula" id="ch-formula"></p>
+
+          <div class="field" id="ch-age-row">
+            <label for="ch-age">Child’s age</label>
+            <div class="pair single">
+              <input id="ch-age" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6">
+              <span class="suffix">years</span>
+            </div>
+          </div>
+
+          <div class="field" id="ch-months-row" hidden>
+            <label for="ch-months">Baby’s age</label>
+            <div class="pair single">
+              <input id="ch-months" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4">
+              <span class="suffix">months</span>
+            </div>
+          </div>
+
+          <div class="field" id="ch-weight-row" hidden>
+            <label for="ch-weight">Weight</label>
+            <div class="pair">
+              <input id="ch-weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50">
+              <select id="ch-wunit" aria-label="Weight unit"><option value="lb">pounds</option><option value="kg">kg</option></select>
+            </div>
+            <p class="muted" id="ch-weight-note">Pounds: divide by 150. Kg: divide by 68.</p>
+          </div>
+
+          <div id="ch-bsa-part" hidden>
+            <div class="field">
+              <label for="ch-bsa">BSA, if the question gives it (optional)</label>
+              <div class="pair single">
+                <input id="ch-bsa" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.88">
+                <span class="suffix">m²</span>
+              </div>
+              <p class="muted">Leave it empty to work the BSA out from weight and height.</p>
+            </div>
+            <div class="field" id="ch-height-row">
+              <label for="ch-height">Height</label>
+              <div class="pair">
+                <input id="ch-height" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 91">
+                <select id="ch-hunit" aria-label="Height unit"><option value="cm">cm</option><option value="m">metres</option><option value="in">inches</option><option value="ftin">feet and inches</option></select>
+              </div>
+              <div class="time-pair" id="ch-ftin" hidden>
+                <div class="pair single"><input id="ch-feet" type="text" inputmode="decimal" autocomplete="off" placeholder="5" aria-label="Feet"><span class="suffix">feet</span></div>
+                <div class="pair single"><input id="ch-inches" type="text" inputmode="decimal" autocomplete="off" placeholder="7" aria-label="Inches"><span class="suffix">inches</span></div>
+              </div>
+            </div>
+            <fieldset class="seg seg3">
+              <legend class="sr">Use the BSA for</legend>
+              <label><input type="radio" name="chuse" value="adult" checked><span>Adult dose</span></label>
+              <label><input type="radio" name="chuse" value="perM2"><span>Dose per m²</span></label>
+              <label><input type="radio" name="chuse" value="bsaOnly"><span>BSA only</span></label>
+            </fieldset>
+          </div>
+
+          <div class="field" id="ch-adult-row">
+            <label for="ch-adult">Average adult dose</label>
+            <div class="pair">
+              <input id="ch-adult" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 600">
+              <select id="ch-unit" aria-label="Dose unit"><option value="mg">mg</option><option value="mcg">mcg</option><option value="g">g</option><option value="ml">ml</option><option value="units">units</option></select>
+            </div>
+          </div>
+
+          <div class="field" id="ch-perm2-row" hidden>
+            <label for="ch-perm2">Ordered dose per m²</label>
+            <div class="pair">
+              <input id="ch-perm2" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10">
+              <select id="ch-unit2" aria-label="Dose unit"><option value="mg">mg per m²</option><option value="mcg">mcg per m²</option><option value="g">g per m²</option><option value="units">units per m²</option></select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Calculate</button>
+            <button type="button" id="ch-clear" class="ghost">Clear</button>
+          </div>
+        </form>
+        <div id="ch-result" aria-live="polite"></div>
+      </section>
+    </section>
+    </section>
+
     <section id="view-iv" data-view="iv" hidden>
       <h1 class="view-title" tabindex="-1">IV fluids</h1>
+      <fieldset class="seg view-switch" id="iv-switch">
+        <legend class="sr">IV calculator</legend>
+        <label><input type="radio" name="ivpart" value="fluids" checked><span>IV fluids</span></label>
+        <label><input type="radio" name="ivpart" value="drip"><span>Drug drips</span></label>
+      </fieldset>
       <p class="muted" id="iv-hint"></p>
 
-      <section class="calc" aria-labelledby="iv-title">
+      <section class="calc" id="iv-fluids" aria-labelledby="iv-title">
         <h2 id="iv-title">What do you want to find?</h2>
         <form id="iv-form" novalidate>
-          <fieldset class="seg seg3">
-            <legend class="sr">What to find</legend>
-            <label><input type="radio" name="ivmode" value="rate" checked><span>ml per hour</span></label>
-            <label><input type="radio" name="ivmode" value="drops"><span>Drops per min</span></label>
-            <label><input type="radio" name="ivmode" value="time"><span>How long</span></label>
-          </fieldset>
-
           <div class="field">
+            <label for="iv-mode" class="sr">What to find</label>
+            <select id="iv-mode" name="ivmode">
+              <option value="rate">Flow rate (ml per hour) from volume and time</option>
+              <option value="drops">Drops per minute from volume and time</option>
+              <option value="dropsFromRate">Drops per minute from ml per hour</option>
+              <option value="time">How long, from ml per hour</option>
+              <option value="timeFromDrops">How long, from drops per minute</option>
+              <option value="volumeFromRate">Volume given, from ml per hour</option>
+              <option value="volumeFromDrops">Volume given, from drops per minute</option>
+            </select>
+          </div>
+
+          <div class="field" id="iv-volume-row">
             <label for="iv-volume">Volume of fluid</label>
             <div class="pair single">
-              <input id="iv-volume" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 1000">
+              <input id="iv-volume" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1000">
               <span class="suffix">ml</span>
             </div>
           </div>
@@ -140,16 +267,24 @@
           <div class="field" id="iv-time-row">
             <span class="field-label" id="iv-time-label">Time to run over</span>
             <div class="time-pair" role="group" aria-labelledby="iv-time-label">
-              <div class="pair single"><input id="iv-hours" type="number" inputmode="decimal" step="any" min="0" placeholder="8" aria-label="Hours"><span class="suffix">hours</span></div>
-              <div class="pair single"><input id="iv-minutes" type="number" inputmode="decimal" step="any" min="0" placeholder="0" aria-label="Minutes"><span class="suffix">min</span></div>
+              <div class="pair single"><input id="iv-hours" type="text" inputmode="decimal" autocomplete="off" placeholder="8" aria-label="Hours"><span class="suffix">hours</span></div>
+              <div class="pair single"><input id="iv-minutes" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Minutes"><span class="suffix">min</span></div>
             </div>
           </div>
 
           <div class="field" id="iv-rate-row" hidden>
             <label for="iv-rate">Flow rate</label>
             <div class="pair single">
-              <input id="iv-rate" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 125">
+              <input id="iv-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 125">
               <span class="suffix">ml/hr</span>
+            </div>
+          </div>
+
+          <div class="field" id="iv-dpm-row" hidden>
+            <label for="iv-dpm">Drip rate</label>
+            <div class="pair single">
+              <input id="iv-dpm" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20">
+              <span class="suffix">drops/min</span>
             </div>
           </div>
 
@@ -171,7 +306,7 @@
             <div class="field" id="iv-drop-custom-row" hidden>
               <label for="iv-drop-custom">Drop factor from the packet</label>
               <div class="pair single">
-                <input id="iv-drop-custom" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 20">
+                <input id="iv-drop-custom" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20">
                 <span class="suffix">drops/ml</span>
               </div>
             </div>
@@ -183,8 +318,68 @@
           </div>
         </form>
         <div id="iv-result" aria-live="polite"></div>
+        <button id="iv-convert-link" class="ghost install-btn" type="button">Convert hours and minutes</button>
       </section>
-      <button id="iv-convert-link" class="ghost install-btn" type="button">Convert hours and minutes</button>
+
+      <section class="calc" id="iv-drip" aria-labelledby="dr-title" hidden>
+        <h2 id="dr-title">Drug in a bag or syringe, run on a pump</h2>
+        <form id="dr-form" novalidate>
+          <fieldset class="seg">
+            <legend class="sr">What to find</legend>
+            <label><input type="radio" name="drfind" value="rate" checked><span>ml per hour</span></label>
+            <label><input type="radio" name="drfind" value="dose"><span>Dose being given</span></label>
+          </fieldset>
+
+          <div class="field">
+            <span class="field-label" id="dr-bag-label">What is in the bag</span>
+            <div class="time-pair" role="group" aria-labelledby="dr-bag-label">
+              <div class="pair"><input id="dr-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 250" aria-label="Amount of drug">
+                <select id="dr-unit" aria-label="Drug unit"><option>mg</option><option>mcg</option><option>g</option><option>units</option></select></div>
+              <div class="pair single"><input id="dr-vol" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500" aria-label="Volume of fluid"><span class="suffix">ml</span></div>
+            </div>
+          </div>
+
+          <div id="dr-rate-part">
+            <div class="field">
+              <label for="dr-dose">Ordered dose rate</label>
+              <div class="pair">
+                <input id="dr-dose" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10">
+                <select id="dr-dunit" aria-label="Dose unit"><option>mcg</option><option>mg</option><option>units</option></select>
+              </div>
+            </div>
+            <fieldset class="seg">
+              <legend class="sr">Per</legend>
+              <label><input type="radio" name="drper" value="minute" checked><span>per minute</span></label>
+              <label><input type="radio" name="drper" value="hour"><span>per hour</span></label>
+            </fieldset>
+            <label class="pm-switch"><input type="checkbox" id="dr-perkg"><span>The dose is per kg of body weight</span></label>
+          </div>
+
+          <div class="field" id="dr-pump-row" hidden>
+            <label for="dr-rate">Pump rate</label>
+            <div class="pair single">
+              <input id="dr-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20">
+              <span class="suffix">ml/hr</span>
+            </div>
+            <label for="dr-out" class="sr">Show the dose in</label>
+            <select id="dr-out" aria-label="Show the dose in"><option value="mg">Show in mg</option><option value="mcg">Show in mcg</option><option value="units">Show in units</option></select>
+          </div>
+
+          <div class="field" id="dr-weight-row" hidden>
+            <label for="dr-weight" id="dr-weight-label">Patient’s weight</label>
+            <div class="pair">
+              <input id="dr-weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 70">
+              <select id="dr-wunit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">pounds</option></select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Calculate</button>
+            <button type="button" id="dr-clear" class="ghost">Clear</button>
+          </div>
+        </form>
+        <div id="dr-result" aria-live="polite"></div>
+      </section>
     </section>
 
     <!-- My progress -->
@@ -222,15 +417,20 @@
     <!-- Weight-based dose -->
     <section id="view-weight" data-view="weight" hidden>
       <h1 class="view-title" tabindex="-1">Weight-based dose</h1>
-      <p class="muted">Use this when the order is written per kg of body weight.</p>
+      <fieldset class="seg view-switch" id="wt-switch">
+        <legend class="sr">Weight calculator</legend>
+        <label><input type="radio" name="wtpart" value="dose" checked><span>Dose from weight</span></label>
+        <label><input type="radio" name="wtpart" value="safe"><span>Safe dose check</span></label>
+      </fieldset>
+      <p class="muted" id="wt-hint">Use this when the order is written per kg of body weight.</p>
 
-      <section class="calc" aria-labelledby="wt-title">
+      <section class="calc" id="wt-dose-part" aria-labelledby="wt-title">
         <h2 id="wt-title">Dose from weight</h2>
         <form id="wt-form" novalidate>
           <div class="field">
             <label for="wt-weight">Patient’s weight</label>
             <div class="pair">
-              <input id="wt-weight" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 20">
+              <input id="wt-weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20">
               <select id="wt-wunit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">lb</option><option value="g">g</option></select>
             </div>
           </div>
@@ -244,7 +444,7 @@
           <div class="field">
             <label for="wt-dose">Ordered dose per kg</label>
             <div class="pair">
-              <input id="wt-dose" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 10">
+              <input id="wt-dose" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10">
               <select id="wt-dunit" aria-label="Dose unit"><option value="mg">mg</option><option value="mcg">mcg</option><option value="g">g</option></select>
             </div>
             <p class="muted wt-per" id="wt-per">per kg for each dose</p>
@@ -253,7 +453,7 @@
           <div class="field" id="wt-n-row" hidden>
             <label for="wt-n">Number of doses in 24 hours</label>
             <div class="pair single">
-              <input id="wt-n" type="number" inputmode="numeric" step="1" min="1" placeholder="e.g. 3">
+              <input id="wt-n" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 3">
               <span class="suffix">doses</span>
             </div>
           </div>
@@ -266,16 +466,16 @@
               <label><input type="radio" name="wtform" value="tablet"><span>Tablet</span></label>
             </fieldset>
             <div class="field">
-              <label for="wt-stock">Stock dose (what is on the label)</label>
+              <label for="wt-stock">Dose on hand (what is on the label)</label>
               <div class="pair">
-                <input id="wt-stock" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 400">
+                <input id="wt-stock" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 400">
                 <select id="wt-sunit" aria-label="Stock unit"><option value="mg">mg</option><option value="g">g</option><option value="mcg">mcg</option></select>
               </div>
             </div>
             <div class="field" id="wt-vol-row">
-              <label for="wt-vol">Stock volume (the label says it is in how many ml?)</label>
+              <label for="wt-vol">Quantity (the dose on hand comes in how many ml?)</label>
               <div class="pair single">
-                <input id="wt-vol" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 5">
+                <input id="wt-vol" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5">
                 <span class="suffix">ml</span>
               </div>
             </div>
@@ -284,7 +484,7 @@
           <div class="field">
             <label for="wt-max">Maximum single dose in mg (optional)</label>
             <div class="pair single">
-              <input id="wt-max" type="number" inputmode="decimal" step="any" min="0" placeholder="from your drug reference">
+              <input id="wt-max" type="text" inputmode="decimal" autocomplete="off" placeholder="from your drug reference">
               <span class="suffix">mg</span>
             </div>
             <p class="muted">The app does not know the maximum for any drug. Type it from your reference and the app will compare.</p>
@@ -296,6 +496,64 @@
           </div>
         </form>
         <div id="wt-result" aria-live="polite"></div>
+      </section>
+
+      <section class="calc" id="wt-safe-part" aria-labelledby="sf-title" hidden>
+        <h2 id="sf-title">Is the ordered dose safe?</h2>
+        <form id="sf-form" novalidate>
+          <div class="field">
+            <label for="sf-weight">Patient’s weight</label>
+            <div class="pair">
+              <input id="sf-weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 30">
+              <select id="sf-wunit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">pounds</option></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="sf-range-label">Safe dose from your drug reference (per kg)</span>
+            <div class="time-pair" role="group" aria-labelledby="sf-range-label">
+              <div class="pair single"><input id="sf-low" type="text" inputmode="decimal" autocomplete="off" placeholder="low, e.g. 75" aria-label="Low safe dose per kg"><span class="suffix">to</span></div>
+              <div class="pair single"><input id="sf-high" type="text" inputmode="decimal" autocomplete="off" placeholder="high, e.g. 150" aria-label="High safe dose per kg (optional)"><span class="suffix" id="sf-unit-show">mg</span></div>
+            </div>
+            <div class="pair">
+              <select id="sf-unit" aria-label="Safe dose unit"><option value="mg">mg per kg</option><option value="mcg">mcg per kg</option><option value="g">g per kg</option><option value="units">units per kg</option></select>
+              <select id="sf-per" aria-label="Per day or per dose"><option value="day">per day</option><option value="dose">per dose</option></select>
+            </div>
+            <p class="muted">Leave “high” empty if the reference gives one safe dose, not a range.</p>
+          </div>
+
+          <div class="field">
+            <label for="sf-every">Given every how many hours?</label>
+            <div class="pair single">
+              <input id="sf-every" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8">
+              <span class="suffix">hours</span>
+            </div>
+            <p class="muted">Once a day = every 24 hours. Every 8 hours = 3 doses a day.</p>
+          </div>
+
+          <div class="field">
+            <label for="sf-ordered">Ordered dose (each dose)</label>
+            <div class="pair">
+              <input id="sf-ordered" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2">
+              <select id="sf-ounit" aria-label="Ordered dose unit"><option>mg</option><option>g</option><option>mcg</option><option>units</option></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sf-max">Most allowed per day (optional, “not to exceed”)</label>
+            <div class="pair single">
+              <input id="sf-max" type="text" inputmode="decimal" autocomplete="off" placeholder="from your drug reference">
+              <span class="suffix" id="sf-max-unit">mg</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Check</button>
+            <button type="button" id="sf-clear" class="ghost">Clear</button>
+          </div>
+        </form>
+        <div id="sf-result" aria-live="polite"></div>
+        <p class="muted pm-note">The app never knows safe doses. Type the range from your drug reference; the app does the arithmetic and compares.</p>
       </section>
     </section>
 
@@ -325,14 +583,14 @@
           <div class="field" id="cv-amount-row">
             <label for="cv-amount">Dose you have</label>
             <div class="pair">
-              <input id="cv-amount" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 150">
+              <input id="cv-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 150">
               <select id="cv-amount-unit" aria-label="Dose unit"><option value="mg">mg</option><option value="g">g</option><option value="mcg">mcg</option></select>
             </div>
           </div>
           <div class="field" id="cv-volume-row" hidden>
             <label for="cv-volume">Volume you have</label>
             <div class="pair single">
-              <input id="cv-volume" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 4">
+              <input id="cv-volume" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4">
               <span class="suffix">ml</span>
             </div>
           </div>
@@ -346,19 +604,19 @@
           <div class="field" id="cv-label-row">
             <label for="cv-s-amount">Strength on the label</label>
             <div class="pair">
-              <input id="cv-s-amount" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 250">
+              <input id="cv-s-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 250">
               <select id="cv-s-unit" aria-label="Strength unit"><option value="mg">mg</option><option value="g">g</option><option value="mcg">mcg</option></select>
             </div>
             <label class="cv-in" for="cv-s-vol">in how many ml?</label>
             <div class="pair single">
-              <input id="cv-s-vol" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 5">
+              <input id="cv-s-vol" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5">
               <span class="suffix">ml</span>
             </div>
           </div>
           <div class="field" id="cv-percent-row" hidden>
             <label for="cv-percent">Percentage strength</label>
             <div class="pair single">
-              <input id="cv-percent" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 2">
+              <input id="cv-percent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2">
               <span class="suffix">%</span>
             </div>
           </div>
@@ -377,21 +635,21 @@
         <form id="cv-units-form" novalidate>
           <div class="field">
             <label for="cv-u-value">Amount</label>
-            <input id="cv-u-value" class="plain-input" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 1.5">
+            <input id="cv-u-value" class="plain-input" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1.5">
           </div>
           <div class="field">
             <label for="cv-u-from">From</label>
             <select id="cv-u-from">
-              <optgroup label="Weight"><option>kg</option><option selected>g</option><option>mg</option><option>mcg</option><option>lb</option></optgroup>
-              <optgroup label="Volume"><option>L</option><option>ml</option></optgroup>
+              <optgroup label="Weight"><option>kg</option><option selected>g</option><option>mg</option><option>mcg</option><option>lb</option><option value="gr">grains</option></optgroup>
+              <optgroup label="Volume"><option>L</option><option>ml</option><option value="cc">cc</option><option value="ul">µL (microlitres)</option><option value="tsp">teaspoons</option><option value="tbsp">tablespoons</option><option value="oz">ounces</option><option value="cup">cups</option></optgroup>
               <optgroup label="Time"><option>hours</option><option>minutes</option></optgroup>
             </select>
           </div>
           <div class="field">
             <label for="cv-u-to">To</label>
             <select id="cv-u-to">
-              <optgroup label="Weight"><option>kg</option><option>g</option><option selected>mg</option><option>mcg</option><option>lb</option></optgroup>
-              <optgroup label="Volume"><option>L</option><option>ml</option></optgroup>
+              <optgroup label="Weight"><option>kg</option><option>g</option><option selected>mg</option><option>mcg</option><option>lb</option><option value="gr">grains</option></optgroup>
+              <optgroup label="Volume"><option>L</option><option>ml</option><option value="cc">cc</option><option value="ul">µL (microlitres)</option><option value="tsp">teaspoons</option><option value="tbsp">tablespoons</option><option value="oz">ounces</option><option value="cup">cups</option></optgroup>
               <optgroup label="Time"><option>hours</option><option>minutes</option></optgroup>
             </select>
           </div>
@@ -416,15 +674,15 @@
           <div class="field" id="cv-dec-row">
             <label for="cv-dec">Time in decimal hours</label>
             <div class="pair single">
-              <input id="cv-dec" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 6.75">
+              <input id="cv-dec" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6.75">
               <span class="suffix">hours</span>
             </div>
           </div>
           <div class="field" id="cv-hm-row" hidden>
             <span class="field-label" id="cv-hm-label">Time</span>
             <div class="time-pair" role="group" aria-labelledby="cv-hm-label">
-              <div class="pair single"><input id="cv-h" type="number" inputmode="decimal" step="any" min="0" placeholder="2" aria-label="Hours"><span class="suffix">hours</span></div>
-              <div class="pair single"><input id="cv-m" type="number" inputmode="decimal" step="any" min="0" placeholder="20" aria-label="Minutes"><span class="suffix">min</span></div>
+              <div class="pair single"><input id="cv-h" type="text" inputmode="decimal" autocomplete="off" placeholder="2" aria-label="Hours"><span class="suffix">hours</span></div>
+              <div class="pair single"><input id="cv-m" type="text" inputmode="decimal" autocomplete="off" placeholder="20" aria-label="Minutes"><span class="suffix">min</span></div>
             </div>
           </div>
           <div class="actions">
@@ -480,8 +738,8 @@
       <div class="ref-card">
         <h2>The formulas</h2>
         <dl class="steps">
-          <div><dt>Liquids and injections</dt><dd>Ordered ÷ Stock × Volume</dd></div>
-          <div><dt>Tablets</dt><dd>Ordered ÷ Stock</dd></div>
+          <div><dt>Liquids and injections</dt><dd>Desired dose ÷ Dose on hand × Quantity</dd></div>
+          <div><dt>Tablets</dt><dd>Desired dose ÷ Dose on hand</dd></div>
         </dl>
       </div>
 
@@ -498,9 +756,9 @@
 
       <div class="ref-card">
         <h2>A worked example</h2>
-        <p class="ask">Ordered: 500 mg. Stock: 1000 mg in 2 ml. How much do you give?</p>
+        <p class="ask">Desired dose: 500 mg. Dose on hand: 1000 mg in 2 ml. How much do you give?</p>
         <dl class="steps">
-          <div><dt>Formula</dt><dd>Ordered ÷ Stock × Volume</dd></div>
+          <div><dt>Formula</dt><dd>Desired dose ÷ Dose on hand × Quantity</dd></div>
           <div><dt>Put in the numbers</dt><dd>500 ÷ 1000 × 2</dd></div>
           <div><dt>Answer</dt><dd class="answer">1 ml</dd></div>
         </dl>
@@ -584,11 +842,11 @@
       <div class="ref-card safety">
         <h2>For learning only</h2>
         <p>This app is a study aid. Always check doses with your tutor and your hospital’s protocol before giving any medicine.</p>
-        <p>Practice questions marked <strong>Draft</strong> are still waiting for tutor review.</p>
+        <p>The formulas, lessons and practice questions were reviewed by a nursing tutor and a pharmacist (December 2026). New content shows a <strong>Draft</strong> label until it is reviewed.</p>
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
-      <p class="brand">Powered by FWXplus <span class="build">· v0.20</span></p>
-      <p class="muted">Version 0.20 (Saved items, mistake history, ratio and proportion everywhere)</p>
+      <p class="brand">Powered by FWXplus <span class="build">· v0.25</span></p>
+      <p class="muted">Version 0.25 (Study guide: Fried, BSA, safe dose, drips, more IV, household units)</p>
     </section>
   </main>
 
@@ -596,7 +854,7 @@
 
   <footer>
     <p class="note">For learning only. Always check doses with your tutor and your hospital’s protocol.</p>
-    <p class="brand">Powered by FWXplus <span class="build">· v0.20</span></p>
+    <p class="brand">Powered by FWXplus <span class="build">· v0.25</span></p>
   </footer>
 
   <script src="js/mode.js"></script>
@@ -607,6 +865,9 @@
   <script src="js/units.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/iv.js"></script>
+  <script src="js/childdose.js"></script>
+  <script src="js/safedose.js"></script>
+  <script src="js/drip.js"></script>
   <script src="js/weight.js"></script>
   <script src="js/convert.js"></script>
   <script src="js/qkinds.js"></script>
@@ -619,6 +880,8 @@
   <script src="js/practice.js"></script>
   <script src="js/ivscreen.js"></script>
   <script src="js/toolscreens.js"></script>
+  <script src="js/childscreen.js"></script>
+  <script src="js/safescreen.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/lessons.js"></script>
   <script src="js/formulas.js"></script>
