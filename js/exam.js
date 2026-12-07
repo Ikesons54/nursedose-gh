@@ -15,6 +15,7 @@
     { key: 'injections', label: 'Injections', count: 10 },
     { key: 'weight', label: 'Weight-based', count: 8 },
     { key: 'mgml', label: 'mg and ml', count: 8 },
+    { key: 'child', label: 'Child dose rules', count: 8 },
     { key: 'iv', label: 'IV and time', count: 8 }
   ];
 
@@ -24,6 +25,14 @@
 
   var bank = [];
   var category = 'all';
+  var level = 'any';
+  var fresh = false;
+  var LEVELS = [
+    { key: 'any', label: 'Any level' },
+    { key: 'easy', label: 'Easy' },
+    { key: 'intermediate', label: 'Intermediate' },
+    { key: 'difficult', label: 'Difficult' }
+  ];
   var exam = null;          // the exam in progress
   var lastResults = null;   // the last finished exam (kept in memory for this visit)
   var timerId = null;
@@ -40,7 +49,12 @@
   }
   function poolFor(cat) { return bank.filter(function (q) { return cat === 'all' || q.category === cat; }); }
   function catInfo(key) { return CATS.filter(function (c) { return c.key === key; })[0]; }
-  function examSize(cat) { return Math.min(catInfo(cat).count, poolFor(cat).length); }
+  // With a level or fresh numbers, the exam is topped up with fresh-number questions,
+  // so it always has its full length.
+  function examSize(cat) {
+    if (level !== 'any' || fresh) return catInfo(cat).count;
+    return Math.min(catInfo(cat).count, poolFor(cat).length);
+  }
 
   function show(which) {
     setupEl.hidden = which !== 'setup';
@@ -65,6 +79,7 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         ids: exam.items.map(function (q) { return q.id; }),
+        fresh: exam.items.filter(function (q) { return q.generated; }),
         answers: exam.answers, idx: exam.idx, endAt: exam.endAt, startedAt: exam.startedAt, category: exam.category
       }));
     } catch (e) { /* storage blocked: the exam still works, it just cannot be resumed */ }
@@ -93,6 +108,26 @@
     });
     setupEl.appendChild(chips);
 
+    setupEl.appendChild(el('h2', 'pm-label', 'Level'));
+    var lv = el('div', 'chips');
+    LEVELS.forEach(function (c) {
+      var b = el('button', 'chip', c.label);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(c.key === level));
+      b.addEventListener('click', function () { level = c.key; renderSetup(); });
+      lv.appendChild(b);
+    });
+    setupEl.appendChild(lv);
+
+    var sw = el('label', 'pm-switch');
+    var box = el('input');
+    box.type = 'checkbox';
+    box.checked = fresh;
+    box.addEventListener('change', function () { fresh = box.checked; renderSetup(); });
+    sw.appendChild(box);
+    sw.appendChild(el('span', null, 'Fresh numbers: new numbers every time you sit the exam'));
+    setupEl.appendChild(sw);
+
     var n = bank.length ? examSize(category) : 0;
     var secs = logic.totalSeconds(n);
     var info = el('p', 'ex-info', n ? n + ' questions \u00B7 ' + minutesText(secs) : 'Loading questions\u2026');
@@ -109,21 +144,25 @@
     start.disabled = !n;
     start.addEventListener('click', function () { begin(category); });
     setupEl.appendChild(start);
-    setupEl.appendChild(el('p', 'muted pm-note', 'Questions marked Draft are still waiting for tutor review.'));
+    setupEl.appendChild(el('p', 'muted pm-note', 'Questions reviewed by a nursing tutor and a pharmacist.'));
   }
 
   function begin(cat) {
-    var n = examSize(cat);
+    var items = NS.drills ? NS.drills.makeSet({ bank: bank, category: cat, level: level, count: examSize(cat), fresh: fresh })
+      : shuffle(poolFor(cat)).slice(0, examSize(cat));
+    if (!items.length) return;
+    var n = items.length;
     var now = Date.now();
     exam = {
       category: cat,
-      items: shuffle(poolFor(cat)).slice(0, n),
+      items: items,
       answers: [],
       idx: 0,
       startedAt: now,
       endAt: now + logic.totalSeconds(n) * 1000,
       finished: false
     };
+    exam.level = level;
     exam.items.forEach(function () { exam.answers.push(''); });
     announced = {};
     save();
@@ -296,12 +335,21 @@
   }
 
   // Keep the score (not the answers) so it shows under My progress.
+  function topicsOf(results) {
+    var t = {};
+    results.forEach(function (x) {
+      var c = t[x.q.category] || (t[x.q.category] = [0, 0]);
+      c[1]++;
+      if (x.status === 'correct') c[0]++;
+    });
+    return t;
+  }
   function saveScore(r) {
     if (!NS.results) return;
     var counts = {};
     r.analysis.mistakes.forEach(function (m) { counts[m.reason] = m.count; });
     NS.results.add({ kind: 'exam', category: r.category, total: r.analysis.total, correct: r.analysis.correct,
-      usedSeconds: r.usedMs / 1000, allowedSeconds: r.allowedMs / 1000, mistakes: counts });
+      usedSeconds: r.usedMs / 1000, allowedSeconds: r.allowedMs / 1000, mistakes: counts, topics: topicsOf(r.results) });
     if (NS.cloud) NS.cloud.syncSoon();
   }
 
@@ -411,8 +459,9 @@
     if (exam || lastResults) return;
     var saved = loadSaved();
     if (!saved || !saved.ids || !bank.length) return;
+    var made = saved.fresh || [];
     var items = saved.ids.map(function (id) {
-      return bank.filter(function (q) { return q.id === id; })[0];
+      return bank.filter(function (q) { return q.id === id; })[0] || made.filter(function (q) { return q.id === id; })[0];
     });
     if (items.some(function (q) { return !q; })) { clearSaved(); return; }
     exam = {
@@ -424,7 +473,8 @@
     announced = {};
     renderQuiz();
     startTimer();
-    show('setup');   // stays hidden until the student opens Exam mode
+    var view = document.getElementById('view-exam');
+    show(view && !view.hidden ? 'quiz' : 'setup');   // if Exam mode is open now, go straight back to the exam
   }
 
   function onShow() {

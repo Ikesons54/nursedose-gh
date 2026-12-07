@@ -27,6 +27,7 @@
   var ROUTES = [
     { id: 'calculator', chip: 'Dose', view: 'calculator', tab: 'calc' },
     { id: 'weight', chip: 'Weight', view: 'weight', tab: 'calc' },
+    { id: 'child', chip: 'Child', view: 'child', tab: 'calc' },
     { id: 'iv', chip: 'IV', view: 'iv', tab: 'calc' },
     { id: 'convert', chip: 'Convert', view: 'convert', tab: 'calc' },
 
@@ -43,6 +44,7 @@
     { id: 'practice-weight', view: 'practice', tab: 'practice', filter: 'weight', chipOf: 'practice', modes: ['student'] },
     { id: 'practice-mgml', view: 'practice', tab: 'practice', filter: 'mgml', chipOf: 'practice', modes: ['student'] },
     { id: 'practice-iv', view: 'practice', tab: 'practice', filter: 'iv', chipOf: 'practice', modes: ['student'] },
+    { id: 'practice-child', view: 'practice', tab: 'practice', filter: 'child', chipOf: 'practice', modes: ['student'] },
 
     { id: 'progress', chip: 'Progress', view: 'progress', tab: 'progress', modes: ['student'] },
     { id: 'saved', chip: 'Saved', view: 'saved', tab: 'progress', modes: ['student'] },
@@ -74,7 +76,7 @@
   var FORMULA_GROUPS = ['Doses', 'Units', 'IV fluids', 'Strengths'];
   var TOPICS = [
     ['practice', 'All questions'], ['practice-tablets', 'Tablets'], ['practice-syrups', 'Syrups'], ['practice-injections', 'Injections'],
-    ['practice-weight', 'Weight-based'], ['practice-mgml', 'mg and ml'], ['practice-iv', 'IV and time']
+    ['practice-weight', 'Weight-based'], ['practice-mgml', 'mg and ml'], ['practice-iv', 'IV and time'], ['practice-child', 'Child dose rules']
   ];
 
   var drawer = document.getElementById('drawer');

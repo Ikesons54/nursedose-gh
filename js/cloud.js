@@ -8,7 +8,7 @@
     root.NurseDose = root.NurseDose || {};
     var NS = root.NurseDose;
     NS.cloud = factory().create({
-      config: NS.config, results: NS.results,
+      config: NS.config, results: NS.results, saved: NS.saved,
       fetch: function () { return root.fetch.apply(root, arguments); },
       storage: {
         get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -64,6 +64,7 @@
     var listeners = [];
     var syncing = false;
     var lastSync = null;
+    var soonTimer = null;
     var pending = null;            // message from an email link (recovery / error)
 
     function emit() { listeners.slice().forEach(function (cb) { cb(); }); }
@@ -195,16 +196,49 @@
       return push.then(function (p) {
         if (!p.ok) return p;
         if (todo.length) results.markSynced(todo.map(function (r) { return r.id; }));
-        return authed('GET', '/rest/v1/results?select=id,kind,category,total,correct,used_seconds,allowed_seconds,mistakes,created_at&order=created_at.desc&limit=100').then(function (g) {
+        return authed('GET', '/rest/v1/results?select=id,kind,category,total,correct,used_seconds,allowed_seconds,mistakes,topics,created_at&order=created_at.desc&limit=100').then(function (g) {
           if (!g.ok) return g;
           results.mergeRemote(g.data);
-          return { ok: true, pushed: todo.length };
+          return syncStudy(u).then(function (s) { return s.ok ? { ok: true, pushed: todo.length } : s; });
         });
       }).then(function (r) {
         syncing = false;
         if (r.ok) lastSync = new Date(deps.now()).toISOString();
         emit();
         return r.ok ? r : { ok: false, error: r.error || 'Could not back up right now.' };
+      });
+    }
+
+    /* Saved items, mistakes and mastered counts: one row per student.
+       nd_study_seen = the copy of the account row this phone last matched. */
+    var SEEN_KEY = 'nd_study_seen';
+    function syncStudy(u) {
+      var sv = deps.saved;
+      if (!sv) return Promise.resolve({ ok: true });
+      return authed('GET', '/rest/v1/study_items?user_id=eq.' + encodeURIComponent(u.id) + '&select=saved,mistakes,mastered,updated_at').then(function (g) {
+        if (!g.ok) return g;
+        var row = Array.isArray(g.data) && g.data[0] ? g.data[0] : null;
+        var seen = store.get(SEEN_KEY);
+        var remoteChanged = !!row && Date.parse(row.updated_at) !== Date.parse(seen || '');
+        var dirty = sv.isDirty();
+        if (!dirty) {
+          if (remoteChanged) sv.importAll(row);
+          if (row) { store.set(SEEN_KEY, row.updated_at); return { ok: true }; }
+          if (sv.isEmpty()) return { ok: true };
+        } else if (remoteChanged) {
+          sv.importAll(sv.merge(sv.exportAll(), row));
+        }
+        var data = sv.exportAll();
+        var at = new Date(deps.now()).toISOString();
+        return authed('POST', '/rest/v1/study_items?on_conflict=user_id', {
+          body: { user_id: u.id, saved: data.saved, mistakes: data.mistakes, mastered: data.mastered, updated_at: at },
+          prefer: 'resolution=merge-duplicates,return=minimal'
+        }).then(function (p) {
+          if (!p.ok) return p;
+          sv.markClean();
+          store.set(SEEN_KEY, at);
+          return { ok: true };
+        });
       });
     }
 
@@ -249,7 +283,7 @@
       getSession: getSession, user: user, signUp: signUp, signIn: signIn, signOut: signOut, resetPassword: resetPassword, setPassword: setPassword,
       getProfile: getProfile, updateProfile: updateProfile, sync: sync, deleteMyScores: deleteMyScores,
       handleRedirect: handleRedirect, takePending: takePending, peekPending: peekPending, onChange: onChange,
-      lastSync: function () { return lastSync; }, syncSoon: function () { if (user()) setTimeout(sync, 300); }
+      lastSync: function () { return lastSync; }, syncSoon: function () { if (!user()) return; clearTimeout(soonTimer); soonTimer = setTimeout(function () { sync().then(function (r) { if (r && r.reason === 'busy') { clearTimeout(soonTimer); soonTimer = setTimeout(sync, 2000); } }); }, 800); }
     };
   }
 

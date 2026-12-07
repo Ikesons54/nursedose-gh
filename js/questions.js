@@ -11,9 +11,10 @@
     { key: 'injections', label: 'Injections' },
     { key: 'weight', label: 'Weight-based' },
     { key: 'mgml', label: 'mg and ml' },
+    { key: 'child', label: 'Child dose rules' },
     { key: 'iv', label: 'IV and time' }
   ];
-  var FILES = ['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv'];
+  var FILES = ['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'];
 
   var chipsEl = document.getElementById('chips');
   var listEl = document.getElementById('qlist');

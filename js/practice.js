@@ -24,7 +24,8 @@
     { key: 'injections', label: 'Injections' },
     { key: 'weight', label: 'Weight-based' },
     { key: 'mgml', label: 'mg and ml' },
-    { key: 'iv', label: 'IV and time' }
+    { key: 'iv', label: 'IV and time' },
+    { key: 'child', label: 'Child dose rules' }
   ];
   var LEVELS = [
     { key: 'any', label: 'Any level' },
@@ -37,7 +38,7 @@
     { key: 'mastery', label: 'Mastery', about: 'A wrong answer comes back a little later. Get it right twice to master it.' },
     { key: 'timed', label: 'Timed challenge', about: 'Answer as many as you can before the time runs out. Fresh numbers every time.' }
   ];
-  var NAMES = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time' };
+  var NAMES = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time', child: 'Child dose rules' };
 
   var setupEl = document.getElementById('pm-setup');
   var quizEl = document.getElementById('pm-quiz');
@@ -149,7 +150,7 @@
     start.addEventListener('click', startChosen);
     setupEl.appendChild(start);
 
-    setupEl.appendChild(el('p', 'muted pm-note', 'Questions marked Draft are still waiting for tutor review. Fresh-number questions keep the medicine, its strength and its dose per kg from a question in the bank.'));
+    setupEl.appendChild(el('p', 'muted pm-note', 'Questions reviewed by a nursing tutor and a pharmacist. Fresh-number questions keep the medicine, its strength and its dose per kg from a question in the bank.'));
   }
 
   function startChosen() {
@@ -384,7 +385,13 @@
     var right = mastery ? session.m.firstTryRight : session.score;
     if (NS.results && !session.saved && total > 0) {
       session.saved = true;
-      NS.results.add({ kind: 'practice', category: session.category, total: total, correct: right });
+      var topics = {};
+      session.results.forEach(function (r) {
+        var t = topics[r.q.category] || (topics[r.q.category] = [0, 0]);
+        t[1]++;
+        if (r.status === 'correct') t[0]++;
+      });
+      NS.results.add({ kind: 'practice', category: session.category, total: total, correct: right, topics: topics });
       if (NS.cloud) NS.cloud.syncSoon();
     }
     var newBest = session.style === 'timed' ? setBest(session.category, session.level, session.score) : false;

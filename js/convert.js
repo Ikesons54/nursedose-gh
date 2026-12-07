@@ -30,17 +30,20 @@
   /* ---------------- units ---------------- */
   // Size of each unit inside its own family (grams, millilitres, minutes).
   var FAMILIES = {
-    mass:   { kg: 1000, g: 1, mg: 0.001, mcg: 0.000001, lb: 1000 / LB_PER_KG },
-    volume: { l: 1000, ml: 1 },
+    mass:   { kg: 1000, g: 1, mg: 0.001, mcg: 0.000001, lb: 1000 / LB_PER_KG, gr: 0.06 },
+    volume: { l: 1000, ml: 1, cc: 1, ul: 0.001, tsp: 5, tbsp: 15, oz: 30, cup: 240 },
     time:   { hours: 60, minutes: 1 }
   };
   var ALIASES = {
     kg: 'kg', kilogram: 'kg', kilograms: 'kg', g: 'g', gram: 'g', grams: 'g', mg: 'mg', milligram: 'mg', milligrams: 'mg',
     mcg: 'mcg', ug: 'mcg', '\u00B5g': 'mcg', microgram: 'mcg', micrograms: 'mcg', lb: 'lb', lbs: 'lb', pound: 'lb', pounds: 'lb',
-    l: 'l', litre: 'l', liter: 'l', litres: 'l', ml: 'ml', millilitre: 'ml', milliliter: 'ml',
+    l: 'l', litre: 'l', liter: 'l', litres: 'l', ml: 'ml', millilitre: 'ml', milliliter: 'ml', millilitres: 'ml',
+    gr: 'gr', grain: 'gr', grains: 'gr', cc: 'cc', ul: 'ul', '\u00B5l': 'ul', mcl: 'ul', microlitre: 'ul', microlitres: 'ul',
+    tsp: 'tsp', teaspoon: 'tsp', teaspoons: 'tsp', tbsp: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp',
+    oz: 'oz', ounce: 'oz', ounces: 'oz', cup: 'cup', cups: 'cup',
     h: 'hours', hr: 'hours', hrs: 'hours', hour: 'hours', hours: 'hours', min: 'minutes', mins: 'minutes', minute: 'minutes', minutes: 'minutes'
   };
-  var LABELS = { kg: 'kg', g: 'g', mg: 'mg', mcg: 'mcg', lb: 'lb', l: 'L', ml: 'ml', hours: 'hours', minutes: 'minutes' };
+  var LABELS = { kg: 'kg', g: 'g', mg: 'mg', mcg: 'mcg', lb: 'lb', gr: 'grains', l: 'L', ml: 'ml', cc: 'cc', ul: '\u00B5L', tsp: 'teaspoons', tbsp: 'tablespoons', oz: 'ounces', cup: 'cups', hours: 'hours', minutes: 'minutes' };
 
   function normUnit(u) {
     if (u === undefined || u === null) return null;
@@ -52,12 +55,19 @@
     return f;
   }
   function label(u) { return LABELS[u] || u; }
+  var ONE = { grains: 'grain', teaspoons: 'teaspoon', tablespoons: 'tablespoon', ounces: 'ounce', cups: 'cup', hours: 'hour', minutes: 'minute' };
+  function labelFor(v, u) { var l = label(u); return Math.abs(v - 1) < 1e-9 && ONE[l] ? ONE[l] : l; }
 
   // One hop between two units in the same family -> { value, text, why }
   function hop(value, from, to) {
     var fam = familyOf(from);
     if (from === 'lb' && to === 'kg') return { value: value / LB_PER_KG, text: fmt(value) + ' lb \u00F7 2.2', why: 'To change pounds to kg, divide by 2.2.' };
     if (from === 'kg' && to === 'lb') return { value: value * LB_PER_KG, text: fmt(value) + ' kg \u00D7 2.2', why: 'To change kg to pounds, multiply by 2.2.' };
+    // The study guide's two grain rules: 1 grain = 60 mg, and 15 grains = 1 g
+    if (from === 'gr' && to === 'mg') return { value: value * 60, text: fmtSmart(value) + ' grains \u00D7 60', why: '1 grain = 60 mg. To change grains to mg, multiply by 60.' };
+    if (from === 'mg' && to === 'gr') return { value: value / 60, text: fmtSmart(value) + ' mg \u00F7 60', why: '1 grain = 60 mg. To change mg to grains, divide by 60.' };
+    if (from === 'gr' && to === 'g') return { value: value / 15, text: fmtSmart(value) + ' grains \u00F7 15', why: '15 grains = 1 g. To change grains to g, divide by 15.' };
+    if (from === 'g' && to === 'gr') return { value: value * 15, text: fmtSmart(value) + ' g \u00D7 15', why: '15 grains = 1 g. To change g to grains, multiply by 15.' };
     var ratio = FAMILIES[fam][from] / FAMILIES[fam][to];
     if (ratio >= 1) {
       return { value: value * ratio, text: fmtSmart(value) + ' \u00D7 ' + fmtSmart(ratio),
@@ -88,6 +98,12 @@
     var path = [f, t];
     if (f === 'lb' && t !== 'kg') path = ['lb', 'kg', t];
     if (t === 'lb' && f !== 'kg') path = [f, 'kg', 'lb'];
+    // grains only talk to mg directly (1 grain = 60 mg); household measures go through ml
+    if (f === 'gr' && t !== 'mg' && t !== 'g') path = t === 'lb' ? ['gr', 'g', 'kg', 'lb'] : ['gr', 'g', t];
+    if (t === 'gr' && f !== 'mg' && f !== 'g') path = f === 'lb' ? ['lb', 'kg', 'g', 'gr'] : [f, 'g', 'gr'];
+    var HOUSE = ['tsp', 'tbsp', 'oz', 'cup'];
+    if (HOUSE.indexOf(f) !== -1 && t !== 'ml') path = ['ml'].indexOf(t) === -1 ? [f, 'ml', t] : path;
+    if (HOUSE.indexOf(t) !== -1 && f !== 'ml' && path.length === 2) path = [f, 'ml', t];
     var v = value;
     for (var i = 0; i < path.length - 1; i++) {
       var h = hop(v, path[i], path[i + 1]);
@@ -95,9 +111,13 @@
       steps.push(step(path.length > 2 ? 'Step ' + (i + 1) + ': ' + label(path[i]) + ' to ' + label(path[i + 1]) : 'Change the unit',
         h.text + ' = ' + fmtSmart(v) + ' ' + label(path[i + 1]), h.why));
     }
-    var answerText = fmtSmart(v) + ' ' + label(t);
+    v = Number(v.toPrecision(12));   // tidy floating-point dust (200000.00000000003)
+    var answerText = fmtSmart(v) + ' ' + labelFor(v, t);
     steps.push(step('Answer', answerText, 'This is the same amount, written in ' + label(t) + '.'));
-    return { ok: true, label: 'Answer', answer: v, answerText: answerText, steps: steps, warnings: [] };
+    var warnings = [];
+    if (f === 'gr' || t === 'gr') warnings.push('Grains are an old unit. The study guide uses two rules: 1 grain = 60 mg (for mg) and 15 grains = 1 g (for g). They do not match exactly (15 × 60 = 900 mg, not 1000), so mg and g answers can differ a little. Use the rule your question or tutor gives.');
+    if (['tsp', 'tbsp', 'oz', 'cup'].indexOf(f) !== -1 || ['tsp', 'tbsp', 'oz', 'cup'].indexOf(t) !== -1) warnings.push('Household spoons and cups vary in size. Give liquid medicine with an oral syringe or a marked measuring cup.');
+    return { ok: true, label: 'Answer', answer: v, answerText: answerText, steps: steps, warnings: warnings };
   }
 
   /* ---------------- mg <-> ml ---------------- */

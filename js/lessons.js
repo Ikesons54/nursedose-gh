@@ -68,7 +68,8 @@
       card.addEventListener('click', function () { open(l.id); });
       listEl.appendChild(card);
     });
-    listEl.appendChild(el('p', 'q-draft', 'Draft: waiting for tutor review'));
+    if (lessons.some(function (l) { return l.status === 'draft'; })) listEl.appendChild(el('p', 'q-draft', 'Draft: waiting for tutor review'));
+    else listEl.appendChild(el('p', 'muted pm-note', 'Lessons reviewed by a nursing tutor and a pharmacist.'));
   }
 
   /* ---------- opening a lesson ---------- */
@@ -252,7 +253,12 @@
         NS.practice.startLesson(lesson.set, lesson.title, lesson.practise && lesson.practise.category);
       }));
     }
-    actions.appendChild(button(current.try.label, lesson.set ? 'ghost' : 'primary', function () { go(current.try.route); }));
+    actions.appendChild(button(current.try.label, lesson.set ? 'ghost' : 'primary', function () {
+      var t = lesson.try;
+      go(t.route);
+      var screen = { weight: NS.weightscreen, iv: NS.ivscreen, child: NS.childscreen }[t.route];
+      if (t.part && screen) screen.open(t.part);
+    }));
     actions.appendChild(button(current.practise.label, 'ghost', function () {
       go(current.practise.route);
       if (current.practise.category && NS.practice && NS.practice.selectCategory) NS.practice.selectCategory(current.practise.category);

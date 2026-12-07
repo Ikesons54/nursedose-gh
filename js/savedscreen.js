@@ -98,7 +98,7 @@
 
   /* ---------- Mistakes ---------- */
   var mistakesRoot = document.getElementById('mk-root');
-  var NAMES = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time' };
+  var NAMES = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time', child: 'Child dose rules' };
   var confirmClear = false;
 
   function renderMistakes() {
@@ -175,6 +175,7 @@
 
   function visible(id) { var v = document.getElementById(id); return v && !v.hidden; }
   store.onChange(function () {
+    if (NS.cloud && NS.cloud.user && NS.cloud.user() && store.isDirty()) NS.cloud.syncSoon();
     if (visible('view-saved')) renderSaved();
     if (visible('view-mistakes')) renderMistakes();
   });

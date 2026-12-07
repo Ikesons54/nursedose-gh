@@ -65,8 +65,13 @@
     container.appendChild(list);
   }
 
+  // Accepts 2.5, 2,5 and spaces. Empty counts as 0 (as before); the calculator then explains what to type.
+  function readNumber(v) {
+    v = String(v == null ? '' : v).trim().replace(/\s+/g, '').replace(',', '.');
+    return v === '' ? 0 : Number(v);
+  }
   function num(id) {
-    return Number(document.getElementById(id).value);
+    return readNumber(document.getElementById(id).value);
   }
 
   // Put a practice question's numbers into the calculator.

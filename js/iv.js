@@ -1,5 +1,6 @@
 /* NurseDose GH - IV fluid calculations. Works in the browser and in Node.
-   Three jobs:  flow rate (ml/hr),  drops per minute,  time to finish.
+   Jobs: flow rate (ml/hr), drops per minute (from volume and time, or from ml/hr), time to finish
+   (from ml/hr or from drops per minute), and volume given in a time.
    For learning only. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -37,7 +38,73 @@
     }
     returns { ok, label, answer, answerText, steps[], warnings[] } or { ok:false, errors[] }
   */
+  /* More IV jobs from the study guide:
+       dropsFromRate:   Drops per minute = Flow rate (ml per hour) × Drop factor ÷ 60
+       volumeFromRate:  Volume = Flow rate (ml per hour) × Time (hours)
+       volumeFromDrops: Volume = Drops per minute × Time (minutes) ÷ Drop factor
+       timeFromDrops:   Time (minutes) = Volume × Drop factor ÷ Drops per minute */
+  var MORE = ['dropsFromRate', 'volumeFromRate', 'volumeFromDrops', 'timeFromDrops'];
+  function calculateMore(input) {
+    var i = input || {}, mode = i.mode, errors = [];
+    var hours = i.hours || 0, minutes = i.minutes || 0;
+    var needsTime = mode === 'volumeFromRate' || mode === 'volumeFromDrops';
+    var needsRate = mode === 'dropsFromRate' || mode === 'volumeFromRate';
+    var needsDrops = mode === 'volumeFromDrops' || mode === 'timeFromDrops';
+    var needsFactor = mode !== 'volumeFromRate';
+    if (needsRate && !positive(i.rate)) errors.push('Enter the flow rate in ml per hour as a number above 0.');
+    if (needsDrops && !positive(i.dropsPerMin)) errors.push('Enter the drops per minute as a number above 0.');
+    if (needsFactor && !positive(i.dropFactor)) errors.push('Choose the drop factor (drops per ml) from the giving set packet.');
+    if (mode === 'timeFromDrops' && !positive(i.volume)) errors.push('Enter the volume in ml as a number above 0.');
+    if (needsTime) {
+      if (!notNegative(hours) || !notNegative(minutes)) errors.push('Enter the time as hours and/or minutes (0 or more).');
+      else if (hours * 60 + minutes <= 0) errors.push('Enter how long the fluid runs.');
+    }
+    if (errors.length) return { ok: false, errors: errors };
+    var steps = [], warnings = [];
+    var totalMin = hours * 60 + minutes, timeText = timeLabel(hours, minutes);
+
+    if (mode === 'dropsFromRate') {
+      var raw = i.rate * i.dropFactor / 60, d = Math.round(raw);
+      steps.push(step('Read the question', 'Flow rate: ' + fmt(i.rate) + ' ml per hour. Drop factor: ' + fmt(i.dropFactor) + ' drops per ml.', 'You know the ml per hour and want the drops to count each minute.'));
+      steps.push(step('Formula', 'Drops per minute = Flow rate (ml per hour) × Drop factor ÷ 60', 'An hour has 60 minutes, so divide by 60 to go from per hour to per minute.'));
+      steps.push(step('Put in the numbers', fmt(i.rate) + ' × ' + fmt(i.dropFactor) + ' ÷ 60 = ' + fmt(i.rate * i.dropFactor) + ' ÷ 60 = ' + fmt(raw), 'Multiply the flow rate by the drop factor, then divide by 60.'));
+      if (Math.abs(raw - d) > 1e-9) steps.push(step('Round to a whole drop', fmt(raw) + ' → ' + d, 'You cannot count part of a drop. Round to the nearest whole drop.'));
+      steps.push(step('Answer', d + ' drops per minute', 'Count the drops in the drip chamber for one minute and adjust the roller clamp.'));
+      if (i.dropFactor === 60) steps.push(step('Check it makes sense', 'With a microdrip set (60 drops per ml), the drops per minute equal the ml per hour: ' + fmt(i.rate) + '.', 'This is a quick check for microdrip sets.'));
+      return { ok: true, mode: mode, label: 'Drip rate', answer: d, answerText: d + ' drops per minute', steps: steps, warnings: warnings };
+    }
+    if (mode === 'volumeFromRate') {
+      var v = i.rate * totalMin / 60;
+      steps.push(step('Read the question', 'Flow rate: ' + fmt(i.rate) + ' ml per hour. Time: ' + timeText + '.', 'You want the amount of fluid given in that time.'));
+      if (minutes) steps.push(step('Change the time to hours', timeText + ' = ' + fmt(totalMin / 60) + ' hours', 'Divide the minutes by 60.'));
+      steps.push(step('Formula', 'Volume = Flow rate (ml per hour) × Time (hours)', 'Every hour, the flow rate in ml goes in.'));
+      steps.push(step('Put in the numbers', fmt(i.rate) + ' × ' + fmt(totalMin / 60) + ' = ' + fmt(v) + ' ml', 'Multiply the ml per hour by the number of hours.'));
+      steps.push(step('Answer', fmt(v) + ' ml', 'This is the volume given in ' + timeText + '.'));
+      return { ok: true, mode: mode, label: 'Volume given', answer: Number(v.toFixed(2)), answerText: fmt(v) + ' ml', steps: steps, warnings: warnings };
+    }
+    if (mode === 'volumeFromDrops') {
+      var drops = i.dropsPerMin * totalMin, vol = drops / i.dropFactor;
+      steps.push(step('Read the question', 'Drip rate: ' + fmt(i.dropsPerMin) + ' drops per minute. Drop factor: ' + fmt(i.dropFactor) + ' drops per ml. Time: ' + timeText + '.', 'You want the amount of fluid given in that time.'));
+      steps.push(step('1. Change the time to minutes', timeText + ' = ' + fmt(totalMin) + ' minutes', '1 hour = 60 minutes.'));
+      steps.push(step('2. Total drops', fmt(i.dropsPerMin) + ' drops per minute × ' + fmt(totalMin) + ' minutes = ' + fmt(drops) + ' drops', 'Multiply the drops per minute by the number of minutes.'));
+      steps.push(step('3. Change drops to ml', fmt(drops) + ' ÷ ' + fmt(i.dropFactor) + ' = ' + fmt(vol) + ' ml', 'The drop factor is the number of drops in 1 ml, so divide by it.'));
+      steps.push(step('Answer', fmt(vol) + ' ml', 'This is the volume given in ' + timeText + '.'));
+      return { ok: true, mode: mode, label: 'Volume given', answer: Number(vol.toFixed(2)), answerText: fmt(vol) + ' ml', steps: steps, warnings: warnings };
+    }
+    // timeFromDrops
+    var mins = i.volume * i.dropFactor / i.dropsPerMin, hrs = mins / 60;
+    var h = Math.floor(hrs + 1e-9), m = Math.round((hrs - h) * 60);
+    if (m === 60) { h++; m = 0; }
+    steps.push(step('Read the question', 'Volume: ' + fmt(i.volume) + ' ml. Drop factor: ' + fmt(i.dropFactor) + ' drops per ml. Drip rate: ' + fmt(i.dropsPerMin) + ' drops per minute.', 'You want how long the fluid takes to run in.'));
+    steps.push(step('1. Total drops', fmt(i.volume) + ' ml × ' + fmt(i.dropFactor) + ' = ' + fmt(i.volume * i.dropFactor) + ' drops', 'Every ml is ' + fmt(i.dropFactor) + ' drops.'));
+    steps.push(step('2. Minutes', fmt(i.volume * i.dropFactor) + ' ÷ ' + fmt(i.dropsPerMin) + ' = ' + fmt(mins) + ' minutes', 'Divide the total drops by the drops that fall each minute.'));
+    steps.push(step('3. Hours', fmt(mins) + ' ÷ 60 = ' + fmt(hrs) + ' hours', 'Divide by 60 to change minutes to hours.'));
+    steps.push(step('Answer', fmt(hrs) + ' hours (' + timeLabel(h, m) + ')', 'This is how long it takes.'));
+    return { ok: true, mode: mode, label: 'Time to finish', answer: Number(hrs.toFixed(2)), answerText: fmt(hrs) + ' hours', extra: timeLabel(h, m), steps: steps, warnings: warnings };
+  }
+
   function calculateIV(input) {
+    if (input && MORE.indexOf(input.mode) !== -1) return calculateMore(input);
     var errors = [];
     var mode = input && input.mode;
     var volume = input ? input.volume : NaN;

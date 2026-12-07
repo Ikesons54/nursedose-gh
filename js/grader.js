@@ -40,6 +40,11 @@
     if (near(value, expected)) {
       return { status: 'correct', reason: null, title: 'Correct', message: 'Well done. Your answer matches.', value: value };
     }
+    // The study guide rounds medicine answers to the nearest tenth, so accept that too.
+    var tenth = Math.round(expected * 10) / 10;
+    if (Math.abs(tenth - expected) > 1e-9 && Math.abs(value - tenth) < 1e-9) {
+      return { status: 'correct', reason: null, title: 'Correct', message: 'Well done. ' + tenth + ' is the answer rounded to the nearest tenth (exact: ' + expected + ').', value: value };
+    }
 
     // Common wrong answers that come with their own hint (written into the question data)
     var traps = q.traps || [];
@@ -67,10 +72,10 @@
     var noVolume = q.ordered / q.stock;                      // forgot to multiply by volume
 
     if (!sameUnits && near(value, unconverted) && !near(unconverted, expected)) {
-      hint = 'You may have forgotten to make the units match first. Change the ordered dose to the unit on the label.';
+      hint = 'You may have forgotten to make the units match first. Change the desired dose to the unit on the label.';
       reason = 'units';
     } else if (sameUnits && near(value, inverted) && !near(inverted, expected)) {
-      hint = 'It looks like you divided the wrong way round. Ordered goes on top and stock goes underneath.';
+      hint = 'It looks like you divided the wrong way round. The desired dose goes on top and the dose on hand goes underneath.';
       reason = 'inverted';
     } else if (isLiquid && sameUnits && near(value, noVolume) && !near(noVolume, expected)) {
       hint = 'You may have forgotten the last step: multiply by the volume the stock comes in.';

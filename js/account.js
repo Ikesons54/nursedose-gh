@@ -74,7 +74,7 @@
 
   /* ---------- signed out ---------- */
   function renderSignedOut() {
-    root.appendChild(el('p', 'muted', 'You do not need an account to use NurseDose GH. An account backs up your progress and keeps it safe if you change phone.'));
+    root.appendChild(el('p', 'muted', 'You do not need an account to use NurseDose GH. An account backs up your scores, saved items and mistakes, and keeps them safe if you change phone.'));
 
     var seg = el('fieldset', 'seg');
     seg.appendChild(el('legend', 'sr', 'Sign in or create an account'));

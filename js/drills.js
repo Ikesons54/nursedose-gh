@@ -50,6 +50,16 @@
       if (inp.strengthType === 'percent') s++;
       if (inp.amountUnit && inp.strengthUnit && inp.amountUnit !== inp.strengthUnit) s++;
       if (!exactTo(ans, 0)) s++;
+    } else if (k === 'safe') {
+      s = 1;
+      if (inp.weightUnit === 'lb') s++;
+    } else if (k === 'drip') {
+      s = 1;
+      if (inp.perKg || inp.drugUnit !== inp.doseUnit) s++;
+    } else if (k === 'child') {
+      if (inp.rule === 'bsa') s++;
+      if (inp.rule === 'clark' && inp.weightUnit === 'kg') s++;
+      if (!exactTo(ans, 0)) s++;
     } else if (k === 'iv') {
       if (inp.mode === 'drops') s++;
       if (inp.minutes) s++;
@@ -292,15 +302,22 @@
     var bi = base.input;
     var steps = level === 'easy' ? range(1, 12, 0.5) : level === 'intermediate' ? range(0.25, 12, 0.25) : range(0.1, 12, 0.1);
     if (bi.from === 'minutes') steps = level === 'easy' ? range(30, 720, 30) : range(15, 720, 15);
+    var SIZE = { tsp: 5, tbsp: 15, oz: 30, cup: 240 };
+    if (bi.from === 'ml' && SIZE[bi.to]) steps = range(1, 8, 1).map(function (n) { return n * SIZE[bi.to]; });
+    if (bi.from === 'ul') steps = range(500, 100000, 500);
+    if (SIZE[bi.from]) steps = range(0.5, 8, 0.5);
+    if (bi.from === 'mg' && bi.to === 'mcg') steps = range(0.5, 500, 0.5);
+    if (bi.from === 'g' && bi.to === 'kg') steps = range(50, 5000, 50);
     var tries = shuffle(steps, rand);
     for (var i = 0; i < tries.length; i++) {
       var q = clone(base);
       q.input.value = tries[i];
       if (q.input.value === bi.value) continue;
-      if (level !== 'easy' && exactTo(q.input.value, 0)) continue;
+      if (level !== 'easy' && exactTo(q.input.value, 0) && (bi.from === 'hours' || bi.from === 'minutes')) continue;
       var done = finish(base, q, level, Math.floor(rand() * 1e6));
       if (!done || !exactTo(done.expected, 2)) continue;
-      done.text = 'Change ' + fmt(tries[i]) + ' ' + bi.from + ' to ' + bi.to + '.';
+      var NICE = { gr: 'grains', ul: 'microlitres (\u00B5L)', tsp: 'teaspoons', tbsp: 'tablespoons', oz: 'ounces', cup: 'cups', l: 'L' };
+      done.text = 'Change ' + fmt(tries[i]) + ' ' + (NICE[bi.from] || bi.from) + ' to ' + (NICE[bi.to] || bi.to) + '.';
       return done;
     }
     return null;
@@ -323,13 +340,158 @@
     return null;
   }
 
+  // Young's and Clark's rules: keep the adult dose, change the age or the weight.
+  function friedVariant(base, level, rand) {
+    var bi = base.input;
+    var tries = shuffle(range(1, 11, 1), rand);
+    for (var i = 0; i < tries.length; i++) {
+      var q = clone(base), m = tries[i];
+      q.input.ageMonths = m;
+      if (m === bi.ageMonths) continue;
+      var a = m / 150 * bi.adultDose;
+      if (level === 'easy' && !exactTo(a, 0)) continue;
+      q.text = 'A baby is ' + m + (m === 1 ? ' month' : ' months') + ' old and needs ' + base.drug.toLowerCase() + '. The average adult dose is ' + fmt(bi.adultDose) + ' ' + bi.unit + '. Use Fried\u2019s rule. How many ' + bi.unit + '?' + (exactTo(a, 2) ? '' : ' Round to 2 decimal places.');
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+  function bsaVariant(base, level, rand) {
+    var bi = base.input, known = bi.bsa > 0;
+    var cands = known ? range(0.4, 1.6, 0.01) : range(10, 45, 0.5);
+    var tries = shuffle(cands, rand);
+    for (var i = 0; i < tries.length; i++) {
+      var q = clone(base), inp = q.input, v = tries[i];
+      if (known) inp.bsa = v; else inp.weight = v;
+      if (sameNumbers(inp, bi)) continue;
+      var r = kinds.solve(q);
+      if (!r.ok) continue;
+      if (level === 'easy' && !exactTo(r.answer, 1)) continue;
+      var who = known ? 'A child has a BSA of ' + fmt(v) + ' m\u00B2.'
+        : 'A patient weighs ' + fmt(v) + (inp.weightUnit === 'lb' ? ' pounds' : ' kg') + ' and is ' +
+          (inp.heightUnit === 'ftin' ? inp.feet + ' feet ' + inp.inches + ' inches' : fmt(inp.height) + (inp.heightUnit === 'in' ? ' inches' : inp.heightUnit === 'm' ? ' m' : ' cm')) + ' tall.';
+      var ask = inp.use === 'bsaOnly' ? ' What is the BSA in m\u00B2?'
+        : inp.use === 'perM2' ? ' The order is ' + fmt(inp.dosePerM2) + ' ' + inp.unit + ' per m\u00B2. What dose in ' + inp.unit + '? (Round the BSA to 2 decimal places first.)'
+          : ' The average adult dose is ' + fmt(inp.adultDose) + ' ' + inp.unit + '. Use the BSA rule. How many ' + inp.unit + '?' + (known ? '' : ' (Round the BSA to 2 decimal places first.)');
+      q.text = who + ask + (inp.use !== 'bsaOnly' && !exactTo(r.answer, 1) ? ' Round to 2 decimal places.' : '');
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+  function childVariant(base, level, rand) {
+    if (base.input.rule === 'fried') return friedVariant(base, level, rand);
+    if (base.input.rule === 'bsa') return bsaVariant(base, level, rand);
+    var bi = base.input, young = bi.rule === 'young';
+    var cands = young ? range(1, 12, 1) : (level === 'difficult' ? range(8, 40, 1) : range(15, 90, 1));
+    var tries = shuffle(cands, rand);
+    for (var i = 0; i < tries.length; i++) {
+      var q = clone(base), inp = q.input, v = tries[i];
+      if (young) inp.age = v;
+      else { inp.weight = v; inp.weightUnit = level === 'difficult' ? 'kg' : 'lb'; }
+      if (sameNumbers(inp, bi)) continue;
+      var a = young ? v / (v + 12) * inp.adultDose : (inp.weightUnit === 'kg' ? v / 68 : v / 150) * inp.adultDose;
+      if (level === 'easy' && !exactTo(a, 0)) continue;
+      if (level !== 'easy' && young && exactTo(a, 0)) continue;     // Young: harder levels need rounding
+      if (level === 'intermediate' && !young && !exactTo(a, 1)) continue;
+      if (level === 'difficult' && !young && !exactTo(a, 0) && false) continue;
+      var exact = exactTo(a, 1);
+      var who = young ? (v === 8 || v === 11 ? 'An ' : 'A ') + fmt(v) + '-year-old child needs ' + base.drug.toLowerCase()
+        : 'A child weighs ' + fmt(v) + (inp.weightUnit === 'kg' ? ' kg' : ' pounds') + ' and needs ' + base.drug.toLowerCase();
+      q.text = who + '. The adult dose is ' + fmt(inp.adultDose) + ' ' + inp.unit + '. Using ' + (young ? 'Young' : 'Clark') + '\u2019s rule' + (!young && inp.weightUnit === 'kg' ? ' (kg version)' : '') + ', what is the child\u2019s dose?' + (exactTo(a, 2) ? '' : ' Round to 2 decimal places.');
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+
+  // Safe dose: keep the safe range and how often it is given; change the weight.
+  function safeVariant(base, level, rand) {
+    var bi = base.input;
+    var tries = shuffle(level === 'difficult' ? range(11, 66, 2.2) : range(4, 40, 1), rand);
+    for (var i = 0; i < tries.length; i++) {
+      var q = clone(base), inp = q.input, w = tries[i];
+      if (level === 'difficult') { inp.weightUnit = 'lb'; inp.weight = round(w, 1); } else { inp.weightUnit = 'kg'; inp.weight = w; }
+      if (sameNumbers(inp, bi)) continue;
+      var r = kinds.solve(q);
+      if (!r.ok) continue;
+      var a = q.ask === 'low' ? r.low : r.high;
+      if (!exactTo(a, level === 'easy' ? 0 : 1)) continue;
+      var freq = inp.everyHours ? 'every ' + inp.everyHours + ' hours' : inp.dosesPerDay === 1 ? 'once a day' : inp.dosesPerDay + ' times a day';
+      q.text = 'A patient weighs ' + fmt(inp.weight) + (inp.weightUnit === 'lb' ? ' pounds' : ' kg') + '. ' + base.drug + ' is given ' + freq + '. The safe dose is ' + fmt(inp.low) +
+        (inp.high && inp.high !== inp.low ? ' to ' + fmt(inp.high) : '') + ' ' + inp.unit + ' per kg per ' + inp.per + '. What is the ' + (q.ask === 'low' ? 'lowest' : 'highest') + ' safe single dose in ' + inp.unit + '?';
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+
+  // Drug drips: keep the bag; change the order or the pump rate.
+  function dripVariant(base, level, rand) {
+    var bi = base.input;
+    var cands = bi.find === 'dose' ? range(1, 40, 1) : bi.perKg ? range(40, 110, 1) : bi.doseRate * 1 > 0 ? [0.25, 0.5, 0.75, 1.25, 1.5, 2, 2.5, 3].map(function (m) { return round(bi.doseRate * m, 4); }) : [];
+    var tries = shuffle(cands, rand);
+    for (var i = 0; i < tries.length; i++) {
+      var q = clone(base), inp = q.input, v = tries[i];
+      if (bi.find === 'dose') inp.rate = v; else if (bi.perKg) inp.weight = v; else inp.doseRate = v;
+      if (sameNumbers(inp, bi)) continue;
+      var r = kinds.solve(q);
+      if (!r.ok) continue;
+      if (level === 'easy' && !exactTo(r.answer, 0)) continue;
+      var bag = fmt(inp.drugAmount) + ' ' + inp.drugUnit + ' in ' + fmt(inp.fluidVolume) + ' ml';
+      if (bi.find === 'dose') {
+        q.text = 'A ' + base.drug.toLowerCase() + ' drip of ' + bag + ' runs at ' + fmt(v) + ' ml per hour. How many ' + inp.outUnit + ' per hour is the patient getting?' + (exactTo(r.answer, 2) ? '' : ' Round to 2 decimal places.');
+      } else {
+        q.text = (inp.perKg ? 'A patient weighs ' + fmt(inp.weight) + (inp.weightUnit === 'lb' ? ' pounds' : ' kg') + '. ' : '') + 'The order is ' + base.drug.toLowerCase() + ' ' + fmt(inp.doseRate) + ' ' + inp.doseUnit +
+          (inp.perKg ? ' per kg' : '') + ' per ' + inp.per + '. The bag is ' + bag + '. What rate in ml per hour do you set?' + (exactTo(r.answer, 0) ? '' : ' Round to the nearest tenth.');
+      }
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+
+  // More IV jobs: change one number and rebuild the question.
+  function ivMoreVariant(base, level, rand) {
+    var bi = base.input, mode = bi.mode;
+    var factors = [10, 15, 20, 60];
+    var tries = [];
+    if (mode === 'dropsFromRate') { [50, 60, 75, 80, 100, 120, 125, 150, 200].forEach(function (r) { factors.forEach(function (f) { tries.push({ rate: r, dropFactor: f }); }); }); }
+    else if (mode === 'volumeFromRate') { [50, 75, 80, 100, 120, 125, 150].forEach(function (r) { range(1, 12, 1).forEach(function (h) { tries.push({ rate: r, hours: h }); }); }); }
+    else if (mode === 'volumeFromDrops') { [15, 20, 25, 30, 40, 60].forEach(function (d) { factors.forEach(function (f) { range(1, 8, 1).forEach(function (h) { tries.push({ dropsPerMin: d, dropFactor: f, hours: h }); }); }); }); }
+    else if (mode === 'timeFromDrops') { [250, 500, 1000].forEach(function (v) { [15, 20, 25, 30, 40, 60].forEach(function (d) { factors.forEach(function (f) { tries.push({ volume: v, dropsPerMin: d, dropFactor: f }); }); }); }); }
+    tries = shuffle(tries, rand);
+    for (var i = 0; i < tries.length; i++) {
+      var q = clone(base), inp = q.input, c = tries[i];
+      Object.keys(c).forEach(function (k) { inp[k] = c[k]; });
+      if (sameNumbers(inp, bi)) continue;
+      var r = kinds.solve(q);
+      if (!r.ok) continue;
+      var exact = mode === 'dropsFromRate' ? exactTo(inp.rate * inp.dropFactor / 60, 0) : exactTo(r.answer, mode === 'timeFromDrops' ? 2 : 1);
+      if (level === 'easy' && !exact) continue;
+      if (mode === 'timeFromDrops' && !exactTo(inp.volume * inp.dropFactor / inp.dropsPerMin / 60, 2) && level !== 'difficult') continue;
+      if (mode === 'dropsFromRate') q.text = 'The flow rate is ' + inp.rate + ' ml per hour. The drop factor is ' + inp.dropFactor + ' drops per ml. How many drops per minute?' + (exact ? '' : ' Round to the nearest whole drop.');
+      else if (mode === 'volumeFromRate') q.text = 'A drip runs at ' + inp.rate + ' ml per hour. How many ml does the patient get in ' + timeText(inp.hours, 0) + '?';
+      else if (mode === 'volumeFromDrops') q.text = 'The drip rate is ' + inp.dropsPerMin + ' drops per minute and the set delivers ' + inp.dropFactor + ' drops per ml. How many ml does the patient get in ' + timeText(inp.hours, 0) + '?' + (exactTo(r.answer, 1) ? '' : ' Round to the nearest tenth.');
+      else q.text = fmt(inp.volume) + ' ml runs at ' + inp.dropsPerMin + ' drops per minute with a drop factor of ' + inp.dropFactor + ' drops per ml. How many hours will it take?' + (exactTo(r.answer, 0) ? '' : ' Round to 2 decimal places.');
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+
   function variant(base, level, rand) {
     rand = rand || Math.random;
     level = LEVELS.indexOf(level) !== -1 ? level : levelOf(base);
     var k = kinds.kindOf(base);
     if (k === 'time' && base.input.mode !== 'toDecimal') return null;
-    var fn = { dose: doseVariant, weight: weightVariant, mgml: mgmlVariant, iv: ivVariant, unit: unitVariant, time: timeVariant }[k];
-    return fn ? fn(base, level, rand) : null;
+    var fn = { dose: doseVariant, weight: weightVariant, mgml: mgmlVariant, iv: ['rate', 'drops', 'time'].indexOf(base.input && base.input.mode) !== -1 ? ivVariant : ivMoreVariant, unit: unitVariant, time: timeVariant, child: childVariant, safe: safeVariant, drip: dripVariant }[k];
+    if (!fn) return null;
+    var out = fn(base, level, rand);
+    // Some questions cannot be made harder or easier with sensible numbers (for example a bag
+    // that only gives whole answers). Then any fresh numbers will do, labelled at the level asked.
+    if (!out) { out = fn(base, level === 'easy' ? 'intermediate' : 'easy', rand); if (out) out.level = level; }
+    return out;
   }
 
   /* ---------- building a session ---------- */
@@ -370,6 +532,7 @@
       if (spec.categories && spec.categories.indexOf(q.category) === -1) return false;
       if (spec.kinds && spec.kinds.indexOf(k) === -1) return false;
       if (spec.modes && spec.modes.indexOf(inp.mode) === -1) return false;
+      if (spec.rules && spec.rules.indexOf(inp.rule) === -1) return false;
       if (spec.conversion) {
         var conv = k === 'dose' ? q.orderedUnit !== q.stockUnit
           : k === 'mgml' ? (inp.amountUnit && inp.strengthUnit && inp.amountUnit !== inp.strengthUnit) || inp.strengthType === 'label'
@@ -426,7 +589,7 @@
   function masteryFinished(st) { return st.queue.length === 0; }
 
   /* ---------- timed challenges ---------- */
-  var TIMED_SECONDS = { all: 180, tablets: 120, syrups: 150, injections: 150, weight: 180, mgml: 150, iv: 180 };
+  var TIMED_SECONDS = { all: 180, tablets: 120, syrups: 150, injections: 150, weight: 180, mgml: 150, iv: 180, child: 150 };
   function timedSeconds(cat) { return TIMED_SECONDS[cat] || 180; }
 
   return {

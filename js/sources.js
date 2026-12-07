@@ -15,11 +15,13 @@
       card.appendChild(el('p', null, s.publisher + ' \u00B7 ' + s.edition));
       card.appendChild(el('p', 'muted', s.note));
       card.appendChild(el('p', 'src-status', s.usedInApp ? 'Used in app content' : 'Reference only: not yet used in app content'));
-      var a = el('a', 'textlink', 'Open the official page \u2192');
-      a.href = s.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      card.appendChild(a);
+      if (s.url) {
+        var a = el('a', 'textlink', 'Open the official page \u2192');
+        a.href = s.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        card.appendChild(a);
+      }
       listEl.appendChild(card);
     });
     noteEl.textContent = 'Links last checked ' + data.checked + '. Editions change, so always confirm you are using the current one.';
