@@ -82,12 +82,12 @@ footer { padding-top: 2rem; padding-bottom: 2rem; }
 .pair { display: grid; grid-template-columns: 1fr 5.5rem; gap: .5rem; }
 .pair.single { grid-template-columns: 1fr 3rem; align-items: center; }
 .suffix { color: var(--muted); font-weight: 600; }
-input[type="number"], select {
+input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"], select {
   width: 100%; min-height: 3rem; padding: .5rem .75rem;
   font: inherit; font-size: 1.1rem; color: var(--ink);
   background: var(--paper); border: 2px solid var(--line); border-radius: .6rem;
 }
-input[type="number"]:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--green); }
+input[type="number"]:focus, input[inputmode="decimal"]:focus, input[inputmode="numeric"]:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--green); }
 
 .actions { display: grid; grid-template-columns: 2fr 1fr; gap: .5rem; margin-top: 1.5rem; }
 button { font: inherit; font-weight: 700; min-height: 3.1rem; border-radius: .6rem; cursor: pointer; }
@@ -561,3 +561,23 @@ summary .lv-tag { margin-left: .4rem; }
 .sv-row { display: flex; gap: .5rem; align-items: center; }
 .sv-open { flex: 1 1 auto; text-align: left; justify-content: flex-start; }
 .sv-clear { margin-top: 1rem; }
+
+/* ---------- Streak and readiness (0.21) ---------- */
+.pg-ready .pm-bar { margin-top: .5rem; }
+.pg-ready-more { margin: .25rem 0 1rem; }
+.pg-ready-more summary { cursor: pointer; font-weight: 600; color: var(--green); padding: .4rem 0; }
+.pg-top .pg-stat:first-child { grid-column: auto; }
+.pg-top { margin-bottom: .25rem; }
+
+/* ---------- Study guide tools (0.25) ---------- */
+.view-switch { margin: .25rem 0 .75rem; }
+.seg4 { grid-template-columns: repeat(4, 1fr); }
+.seg4 span { padding: .75rem .2rem; font-size: .9rem; }
+.ch-formula { font-weight: 600; color: var(--green); margin: .25rem 0 .75rem; line-height: 1.4; }
+.ch-when { margin: .25rem 0 0; }
+.suffix.pre { padding-right: .25rem; }
+#iv-mode { width: 100%; }
+.answer-card.safe-ok { border-color: var(--green); }
+.answer-card.safe-no { border-color: var(--error); background: rgba(179, 38, 30, .08); }
+.answer-card.safe-no .give-extra { color: var(--error); font-weight: 700; }
+.answer-card.safe-ok .give-extra { color: var(--green); font-weight: 700; }
