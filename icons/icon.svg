@@ -1,19 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
   <title id="title">NurseDose GH app icon</title>
-  <desc id="desc">A simplified nursing cap and stethoscope above an open book, with a Ghana-colour accent.</desc>
+  <desc id="desc">A nursing cap with a red cross and a stethoscope above an open book, with a capsule, a medicine vial and a syringe, on navy with Ghana-colour accents.</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D496B"/><stop offset="1" stop-color="#102A43"/></linearGradient></defs>
   <rect x="18" y="18" width="476" height="476" rx="112" fill="url(#bg)"/>
-  <path d="M112 315 Q184 283 256 315 V394 Q184 362 112 394 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M256 315 Q328 283 400 315 V394 Q328 362 256 394 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M256 315 V394" stroke="#B8D9DF" stroke-width="8"/>
-  <path d="M143 340 Q188 325 224 341 M288 341 Q332 325 369 340" fill="none" stroke="#B8D9DF" stroke-width="7" stroke-linecap="round"/>
-  <path d="M132 154 Q256 75 380 154 L362 205 Q256 176 150 205 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="11" stroke-linejoin="round"/>
-  <path d="M256 111 V178 M225 145 H287" stroke="#D83A45" stroke-width="15" stroke-linecap="round"/>
-  <path d="M145 205 Q256 233 367 205" fill="none" stroke="#21B7A5" stroke-width="10" stroke-linecap="round"/>
-  <path d="M170 216 V247 C170 289 207 309 256 309 C305 309 342 289 342 247 V216" fill="none" stroke="#21B7A5" stroke-width="13" stroke-linecap="round"/>
-  <path d="M256 309 V326" stroke="#21B7A5" stroke-width="13" stroke-linecap="round"/>
-  <circle cx="256" cy="340" r="16" fill="#FFFFFF" stroke="#21B7A5" stroke-width="10"/>
-  <path d="M130 438 H212" stroke="#D83A45" stroke-width="9" stroke-linecap="round"/>
-  <path d="M222 438 H290" stroke="#D6A52B" stroke-width="9" stroke-linecap="round"/>
-  <path d="M300 438 H382" stroke="#168B55" stroke-width="9" stroke-linecap="round"/>
+  <!-- open book -->
+  <g transform="translate(256 360) scale(.82) translate(-256 -360)">
+  <path d="M104 318 Q180 284 256 318 V400 Q180 366 104 400 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 318 Q332 284 408 318 V400 Q332 366 256 400 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 318 V400" stroke="#B8D9DF" stroke-width="8"/>
+  <path d="M136 344 Q182 328 222 344 M290 344 Q332 328 376 344" fill="none" stroke="#B8D9DF" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- nurse cap -->
+  <path d="M146 150 Q256 78 366 150 L350 196 Q256 170 162 196 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 108 V170 M227 139 H285" stroke="#D83A45" stroke-width="15" stroke-linecap="round"/>
+  <path d="M156 198 Q256 222 356 198" fill="none" stroke="#21B7A5" stroke-width="10" stroke-linecap="round"/>
+  <!-- stethoscope -->
+  <path d="M184 208 V232 C184 270 214 290 256 290 C298 290 328 270 328 232 V208" fill="none" stroke="#21B7A5" stroke-width="13" stroke-linecap="round"/>
+  <path d="M256 290 V300" stroke="#21B7A5" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="256" cy="312" r="14" fill="#FFFFFF" stroke="#21B7A5" stroke-width="9"/>
+  <!-- capsule, left -->
+  <g transform="translate(66 300) rotate(-38)">
+    <rect x="0" y="0" width="92" height="40" rx="20" fill="#FFFFFF"/>
+    <path d="M20 0 H46 V40 H20 A20 20 0 0 1 20 0 Z" fill="#D83A45"/>
+    <path d="M46 2 V38" stroke="#D6A52B" stroke-width="6"/>
+  </g>
+  <!-- vial, right -->
+  <g transform="translate(372 176) rotate(14)">
+    <rect x="0" y="22" width="58" height="86" rx="12" fill="#E9F8F6" stroke="#D9F0F0" stroke-width="6"/>
+    <rect x="11" y="0" width="36" height="27" rx="6" fill="#21B7A5"/>
+    <rect x="8" y="50" width="42" height="26" rx="4" fill="#FFFFFF"/>
+    <path d="M14 63 H44" stroke="#D83A45" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- syringe, drawing up from the vial -->
+  <g transform="translate(398 326) rotate(52) scale(.8)">
+    <rect x="0" y="-15" width="118" height="30" rx="7" fill="#E9F8F6"/>
+    <rect x="62" y="-15" width="56" height="30" rx="7" fill="#21B7A5"/>
+    <path d="M20 -15 V-4 M38 -15 V-4 M56 -15 V-4 M74 -15 V-4 M92 -15 V-4" stroke="#102A43" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-16" y="-7" width="18" height="14" rx="3" fill="#D9F0F0"/>
+    <path d="M-16 0 H-54" stroke="#D9F0F0" stroke-width="5" stroke-linecap="round"/>
+    <rect x="118" y="-26" width="12" height="52" rx="4" fill="#D9F0F0"/>
+    <path d="M130 0 H150" stroke="#D9F0F0" stroke-width="10" stroke-linecap="round"/>
+    <rect x="150" y="-19" width="11" height="38" rx="4" fill="#D9F0F0"/>
+  </g>
+  <!-- Ghana colour underline -->
+  <path d="M130 444 H212" stroke="#D83A45" stroke-width="10" stroke-linecap="round"/>
+  <path d="M222 444 H290" stroke="#D6A52B" stroke-width="10" stroke-linecap="round"/>
+  <path d="M300 444 H382" stroke="#168B55" stroke-width="10" stroke-linecap="round"/>
 </svg>
