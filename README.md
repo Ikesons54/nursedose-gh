@@ -1,12 +1,16 @@
 # NurseDose GH
 
-*Calculate. Understand. Practice. Improve.*
+<img src="icons/logo.svg" alt="NurseDose GH logo" width="420">
+
+*Learn. Calculate. Practise.*
 
 A mobile-first, offline-first web app (PWA) that teaches medication and drug calculations step by step to nursing and midwifery students in Ghana. It shows every step with the reason behind it, the way students are taught in class.
 
+**One platform. Multiple disciplines. Connected healthcare learning.** The nursing calculation MVP is complete; NurseDose GH is now growing into a multi-discipline healthcare learning platform, starting with visual learning, then Nursing and Pharmacy modes, then interactive clinical simulations.
+
 Powered by FWXplus (Frameworks x+).
 
-**Build 0.27** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
+**Build 0.27.3** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
 
 ## What it does
 - **Which formula do I use?** answer two questions (or search) and the app names the formula and opens the right calculator.
@@ -15,6 +19,20 @@ Powered by FWXplus (Frameworks x+).
 - **Practice:** 111 questions in 7 topics (including multi-step questions answered part by part), Easy / Intermediate / Difficult levels, fresh numbers, Mastery mode, timed challenges and Exam mode.
 - **Progress:** study streak, exam readiness, saved items and a mistake list, backed up to an optional account.
 - Works offline once opened. Student and Professional modes.
+
+## Roadmap
+| Version | Focus | Status |
+|---|---|---|
+| V1 | Nursing calculation foundation (the MVP and more) | Done |
+| V1.5 | Visual learning, reconstitution and dilution | Next |
+| V2 | Nursing and Pharmacy learning modes | Planned |
+| V2.5 | Interactive Clinical Learning and Simulation (Medication Preparation Lab first) | Planned |
+| V3 | Clinical scenario games and learning intelligence | Planned |
+| V4 | Midwifery, Medical Laboratory Science, more nursing subjects | Planned |
+| V5 | Tutors and institutions | Planned |
+| V6+ | Community, careers, West Africa | Planned |
+
+The day-by-day build plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Content sources
 - A Ghana nursing school textbook (dose calculation chapter: D/H × Q, Young’s and Clark’s rules).
@@ -28,9 +46,9 @@ Powered by FWXplus (Frameworks x+).
 | `js/` | Logic modules (calculator, iv, drip, weight, safedose, childdose, convert, grader, drills, results, saved, cloud) and screens. `config.js` holds the Supabase URL and the **publishable** key; the app needs it to load |
 | `css/` | `styles.css` |
 | `data/` | `formulas.json`, `lessons.json`, `sources.json`, and `questions/` (one file per topic) |
-| `icons/` | App icons |
+| `icons/` | App icons and logo: `icon.svg` (app icon), `logo.svg` (full logo), PNG icons for phones (192, 512, maskable 512, iPhone 180) |
 | `tests/` | Automatic tests (run with Node) |
-| `docs/` | `PRD.md` (product requirements and status), `ROADMAP.md` (to-do list), `supabase/` (database setup and updates) |
+| `docs/` | `PRD.md` (product requirements and status), `ROADMAP.md` (build plan and to-do list), `ARCHITECTURE.md` (how the app is built and how disciplines fit in), `CONTENT_GOVERNANCE.md` (how content is reviewed), `supabase/` (database setup and updates) |
 
 ## Run it
 - **Online:** turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
@@ -47,4 +65,4 @@ Powered by FWXplus (Frameworks x+).
 Supabase project "NurseDose". The app uses only the publishable key in `js/config.js`, which is meant to be public; row level security protects each person’s data. **Never put the secret or `service_role` key in this repo.** Setup steps are in `docs/supabase/README.md`.
 
 ## Safety
-For learning only. NurseDose GH never suggests a dose or a safe range: students type them from the drug reference, and the app does the arithmetic and explains it. Always check doses with a tutor, a second nurse and hospital protocol. No patient data is stored.
+For learning only. NurseDose GH never suggests a dose or a safe range: students type them from the drug reference, and the app does the arithmetic and explains it. Always check doses with a tutor, a second nurse and hospital protocol. No patient data is stored. Training labels are drawn for fictional medicines, and simulations teach knowledge and decisions, not hands-on competence or certification.

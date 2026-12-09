@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">NurseDose GH</title>
+  <desc id="desc">NurseDose GH logo with a nursing cap, stethoscope, medicine vial, capsule and open book in navy, teal and Ghana flag accents.</desc>
+  <defs>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17B6A4"/><stop offset="1" stop-color="#087F83"/></linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#183B5B"/><stop offset="1" stop-color="#102A43"/></linearGradient>
+  </defs>
+  <g transform="translate(30 24)">
+    <!-- open book -->
+    <path d="M38 222 Q112 190 184 222 L184 292 Q111 260 38 292 Z" fill="#FFFFFF" stroke="#183B5B" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M184 222 Q256 190 330 222 L330 292 Q257 260 184 292 Z" fill="#FFFFFF" stroke="#183B5B" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M184 222 V292" stroke="#183B5B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M64 245 Q112 226 153 245 M64 267 Q112 248 153 267 M215 245 Q260 226 305 245 M215 267 Q260 248 305 267" fill="none" stroke="#B8D9DF" stroke-width="7" stroke-linecap="round"/>
+    <!-- nurse cap -->
+    <path d="M84 92 Q184 26 284 92 L268 132 Q184 105 100 132 Z" fill="#FFFFFF" stroke="#183B5B" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M184 57 V111 M160 84 H208" stroke="#D83A45" stroke-width="13" stroke-linecap="round"/>
+    <path d="M82 132 Q184 157 286 132" fill="none" stroke="#17B6A4" stroke-width="10" stroke-linecap="round"/>
+    <!-- stethoscope -->
+    <path d="M105 140 V166 C105 215 142 236 184 236 C226 236 263 215 263 166 V140" fill="none" stroke="#17A99A" stroke-width="13" stroke-linecap="round"/>
+    <path d="M184 236 V253" stroke="#17A99A" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="184" cy="263" r="18" fill="#FFFFFF" stroke="#17A99A" stroke-width="11"/>
+    <!-- vial and capsule detail -->
+    <g transform="translate(268 150) rotate(12)">
+      <rect x="0" y="18" width="48" height="72" rx="10" fill="#E9F8F6" stroke="#087F83" stroke-width="8"/>
+      <rect x="9" y="0" width="30" height="23" rx="5" fill="#183B5B"/>
+      <path d="M8 55 H40" stroke="#D83A45" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(45 154) rotate(-28)">
+      <rect x="0" y="0" width="70" height="30" rx="15" fill="#FFFFFF" stroke="#183B5B" stroke-width="7"/>
+      <path d="M35 2 V28" stroke="#D6A52B" stroke-width="7"/>
+      <path d="M5 15 H35" stroke="#D83A45" stroke-width="25" opacity=".95"/>
+    </g>
+    <!-- Ghana colour underline -->
+    <path d="M45 320 H135" stroke="#D83A45" stroke-width="9" stroke-linecap="round"/>
+    <path d="M145 320 H235" stroke="#D6A52B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M245 320 H335" stroke="#168B55" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(430 0)">
+    <text x="0" y="165" font-family="Inter, Montserrat, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-3" fill="#183B5B">NurseDose</text>
+    <text x="6" y="245" font-family="Inter, Montserrat, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="12" fill="#0A9B91">GH</text>
+    <text x="6" y="292" font-family="Inter, Montserrat, Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="2.2" fill="#567184">LEARN · CALCULATE · PRACTISE</text>
+  </g>
+</svg>

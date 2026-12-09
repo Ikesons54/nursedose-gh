@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">NurseDose GH app icon</title>
+  <desc id="desc">A simplified nursing cap and stethoscope above an open book, with a Ghana-colour accent.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D496B"/><stop offset="1" stop-color="#102A43"/></linearGradient></defs>
+  <rect x="18" y="18" width="476" height="476" rx="112" fill="url(#bg)"/>
+  <path d="M112 315 Q184 283 256 315 V394 Q184 362 112 394 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 315 Q328 283 400 315 V394 Q328 362 256 394 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 315 V394" stroke="#B8D9DF" stroke-width="8"/>
+  <path d="M143 340 Q188 325 224 341 M288 341 Q332 325 369 340" fill="none" stroke="#B8D9DF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M132 154 Q256 75 380 154 L362 205 Q256 176 150 205 Z" fill="#FFFFFF" stroke="#D9F0F0" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M256 111 V178 M225 145 H287" stroke="#D83A45" stroke-width="15" stroke-linecap="round"/>
+  <path d="M145 205 Q256 233 367 205" fill="none" stroke="#21B7A5" stroke-width="10" stroke-linecap="round"/>
+  <path d="M170 216 V247 C170 289 207 309 256 309 C305 309 342 289 342 247 V216" fill="none" stroke="#21B7A5" stroke-width="13" stroke-linecap="round"/>
+  <path d="M256 309 V326" stroke="#21B7A5" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="256" cy="340" r="16" fill="#FFFFFF" stroke="#21B7A5" stroke-width="10"/>
+  <path d="M130 438 H212" stroke="#D83A45" stroke-width="9" stroke-linecap="round"/>
+  <path d="M222 438 H290" stroke="#D6A52B" stroke-width="9" stroke-linecap="round"/>
+  <path d="M300 438 H382" stroke="#168B55" stroke-width="9" stroke-linecap="round"/>
+</svg>
