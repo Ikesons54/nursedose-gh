@@ -3,7 +3,7 @@
 **Product line:** Learn. Calculate. Practise.
 **Direction:** One platform. Multiple disciplines. Connected healthcare learning.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v4, updated 9 December 2026. App build 0.27 (live on GitHub Pages, checked against the repository on 9 December 2026).
+**Version:** v4, updated 9 December 2026. App build 0.27.4.
 
 > **v4 changes:** the **MVP is complete** (section 4). NurseDose GH now grows from a nursing calculation app into a multi-discipline healthcare learning platform, in this order: visual learning and reconstitution (V1.5), then Nursing and Pharmacy modes (V2), then interactive clinical learning and simulation (V2.5). v4 adopts the new version numbers (section 5), which replace the v3 numbers. The detailed build plan, day by day, is in `docs/ROADMAP.md`. Status labels: **Done**, **Partly**, **Not started**.
 >
@@ -53,7 +53,7 @@ The v3 numbers (V2 exam preparation, V3 intelligent learning, V4 nursing platfor
 
 | Version | Theme | Contents | Status |
 |---|---|---|---|
-| **V1** | Nursing calculation foundation | Everything in section 4 and section 7. Carry-over (small, any time): saved items in Professional mode, WhatsApp result card, optional study reminder, achievements, mock papers from licensed past questions | **Done** (carry-over Not started) |
+| **V1** | Nursing calculation foundation | Everything in section 4 and section 7, plus (build 0.27.4) saved items in Professional mode, sharing answers and scores on WhatsApp, and an optional daily study reminder. Still to do (small, any time): achievements, mock papers from licensed past questions | **Done** (achievements and mock papers Not started) |
 | **V1.5** | Visual learning and reconstitution | Reconstitution calculator and lesson, dilution calculator and lesson, drawn training labels (vials, ampoules, powders, diluents), tap-to-explain label reading, syringe fill picture, visual library, label-reading questions, safety checkpoints | **Next** |
 | **V2** | Nursing and Pharmacy modes | One account, several disciplines, a discipline switcher, separate dashboards, progress, saved items and mistakes per discipline, shared calculators and lessons where they fit. Pharmacy first content: pharmaceutical calculations (percentage strength, ratio strength, alligation, mass and volume), dosage forms, dispensing basics, medication safety | Not started. Starts after V1.5, and pharmacy content starts only once a pharmacist reviewer agrees |
 | **V2.5** | Interactive Clinical Learning and Simulation (ICLS) | Shared step engine, then the **Medication Preparation Lab** as the first full simulation. Then equipment assembly, first aid, CPR and AED learning, clinical decision scenarios, dispensing simulations | Not started |
