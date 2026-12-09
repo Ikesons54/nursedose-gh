@@ -2,7 +2,7 @@
    Saves the app on the phone so it works without internet.
    Serves the saved copy straight away, then quietly updates it when online.
    To force everyone onto new files, change VERSION. */
-var VERSION = 'nursedose-v23';
+var VERSION = 'nursedose-v26';
 var ASSETS = [
   './',
   'index.html',
@@ -46,8 +46,10 @@ var ASSETS = [
   'data/questions/mgml.json',
   'data/questions/iv.json',
   'data/questions/child.json',
+  'icons/icon.svg',
   'icons/icon-192.png',
-  'icons/icon-512.png'
+  'icons/icon-512.png',
+  'icons/apple-touch-icon.png'
 ];
 
 // Install: cache each file on its own, so one missing file cannot stop the update.

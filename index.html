@@ -25,14 +25,15 @@
     }, true);
   </script>
   <meta name="description" content="A mobile-first nursing education platform for Ghanaian nursing and midwifery students: step-by-step medication calculations, practice and exams. Works offline.">
-  <meta name="theme-color" content="#0F5C4D" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B1F1B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#183B5B" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1B2A" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="NurseDose">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
   <script>try{var m=localStorage.getItem('nd_mode');document.documentElement.setAttribute('data-mode',m==='professional'?'professional':'student');if(sessionStorage.getItem('nd_splash'))document.documentElement.className+=' no-splash'}catch(e){document.documentElement.setAttribute('data-mode','student')}</script>
 </head>
@@ -40,7 +41,7 @@
   <div id="splash" class="splash" aria-hidden="true">
     <div id="splash-mascot"></div>
     <p class="splash-name">NurseDose GH</p>
-    <p class="splash-tag">Calculate. Understand. Practice. Improve.</p>
+    <p class="splash-tag">Learn. Calculate. Practise.</p>
     <p class="splash-brand">Powered by FWXplus</p>
   </div>
   <div id="onboarding" class="ob" role="dialog" aria-modal="true" aria-labelledby="ob-title" hidden></div>
@@ -50,7 +51,7 @@
       <button id="menuBtn" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
-      <span class="mark" aria-hidden="true">Rx</span>
+      <img class="app-logo" src="icons/icon.svg" alt="" width="36" height="36" style="display:block;width:2.2rem;height:2.2rem;flex:none">
       <span class="name">NurseDose GH</span>
     </div>
     <nav id="tabchips" class="tab-chips" aria-label="Sections" hidden></nav>
@@ -877,7 +878,7 @@
         <p>A mobile-first nursing education platform for Ghanaian nursing and midwifery students. It brings step-by-step calculation tools, practice questions, formula references and exam preparation into one place, and it works offline.</p>
       </div>
       <div class="ref-card philosophy">
-        <h2>Calculate. Understand. Practice. Improve.</h2>
+        <h2>Learn. Calculate. Practise.</h2>
         <p>The goal is not just to give answers. It is to help you understand the reasoning behind each calculation and build confidence through structured practice.</p>
       </div>
       <details class="ref-card coming">
@@ -898,7 +899,7 @@
         <p>The formulas, lessons and practice questions were reviewed by a nursing tutor and a pharmacist (December 2026). New content shows a <strong>Draft</strong> label until it is reviewed.</p>
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
-      <p class="brand">Powered by FWXplus <span class="build">· v0.27</span></p>
+      <p class="brand">Powered by FWXplus <span class="build">· v0.27.3</span></p>
       <p class="muted">Version 0.27 (Multi-step questions, half-life, temperature)</p>
     </section>
   </main>
@@ -907,7 +908,7 @@
 
   <footer>
     <p class="note">For learning only. Always check doses with your tutor and your hospital’s protocol.</p>
-    <p class="brand">Powered by FWXplus <span class="build">· v0.27</span></p>
+    <p class="brand">Powered by FWXplus <span class="build">· v0.27.3</span></p>
   </footer>
 
   <script src="js/mode.js"></script>
