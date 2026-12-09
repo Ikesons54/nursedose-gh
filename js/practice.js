@@ -483,6 +483,17 @@
       card.appendChild(el('span', 'pm-msg', pct + '%. ' + msg));
     }
     resultsEl.appendChild(card);
+    if (NS.share) {
+      var catLabel = (CATS.filter(function (c) { return c.key === session.category; })[0] || {}).label;
+      var info = {
+        kind: session.style === 'timed' ? 'timed' : 'practice',
+        right: session.style === 'timed' ? session.score : right, total: total,
+        topic: session.title || catLabel, level: drills.LEVEL_NAMES[session.level],
+        streak: NS.results && NS.results.streak ? NS.results.streak().current : 0
+      };
+      var sb = NS.share.bar(function () { return NS.share.scoreText(info); });
+      if (sb) resultsEl.appendChild(sb);
+    }
 
     function table(title, keyFn, nameFn) {
       var by = {};

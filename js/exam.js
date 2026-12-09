@@ -364,6 +364,7 @@
       results: results,
       analysis: logic.analyse(results),
       category: exam.category,
+      level: exam.level,
       timeUp: !!timeUp,
       usedMs: Math.min(Date.now(), exam.endAt) - exam.startedAt,
       allowedMs: exam.endAt - exam.startedAt
@@ -390,6 +391,14 @@
     card.appendChild(el('span', 'pm-msg', a.percent + '%. ' + a.message));
     card.appendChild(el('span', 'ex-time', 'Time used: ' + logic.clock(r.usedMs) + ' of ' + logic.clock(r.allowedMs)));
     resultsEl.appendChild(card);
+    if (NS.share) {
+      var exCat = (catInfo(lastResults.category || 'all') || {}).label;
+      var exLevel = (LEVELS.filter(function (c) { return c.key === lastResults.level; })[0] || {}).label;
+      var exInfo = { kind: 'exam', right: a.correct, total: a.total, topic: exCat, level: exLevel && exLevel !== 'Any level' ? exLevel : '',
+        streak: NS.results && NS.results.streak ? NS.results.streak().current : 0 };
+      var exBar = NS.share.bar(function () { return NS.share.scoreText(exInfo); });
+      if (exBar) resultsEl.appendChild(exBar);
+    }
 
     var types = Object.keys(a.byType);
     if (types.length > 1) {
