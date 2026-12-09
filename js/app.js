@@ -63,7 +63,19 @@
     });
     container.appendChild(el('h3', 'working-head', 'How we got it'));
     container.appendChild(list);
+
+    // Share button, on the Calculate screens only (not inside practice or exam reviews).
+    var view = container.closest ? container.closest('[data-view]') : null;
+    var share = window.NurseDose.share;
+    if (share && view && CALC_VIEWS.indexOf(view.getAttribute('data-view')) !== -1) {
+      var sec = container.closest('section');
+      var head = sec && (sec.querySelector('h2') || sec.querySelector('h1'));
+      var title = head ? head.textContent.trim() : '';
+      var shareBar = share.bar(function () { return share.resultText(r, title); });
+      if (shareBar) container.appendChild(shareBar);
+    }
   }
+  var CALC_VIEWS = ['calculator', 'weight', 'child', 'iv', 'convert'];
 
   // Accepts 2.5, 2,5 and spaces. Empty counts as 0 (as before); the calculator then explains what to type.
   function readNumber(v) {
