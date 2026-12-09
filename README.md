@@ -10,7 +10,7 @@ A mobile-first, offline-first web app (PWA) that teaches medication and drug cal
 
 Powered by FWXplus (Frameworks x+).
 
-**Build 0.27.3** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
+**Build 0.27.4** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
 
 ## What it does
 - **Which formula do I use?** answer two questions (or search) and the app names the formula and opens the right calculator.
@@ -18,6 +18,7 @@ Powered by FWXplus (Frameworks x+).
 - **Learn:** 14 short lessons and 33 formulas, each with checked worked examples.
 - **Practice:** 111 questions in 7 topics (including multi-step questions answered part by part), Easy / Intermediate / Difficult levels, fresh numbers, Mastery mode, timed challenges and Exam mode.
 - **Progress:** study streak, exam readiness, saved items and a mistake list, backed up to an optional account.
+- **Share and remind:** share any worked answer or score on WhatsApp; optional daily study reminder (added to the phone's calendar, plus a note in the app).
 - Works offline once opened. Student and Professional modes.
 
 ## Roadmap

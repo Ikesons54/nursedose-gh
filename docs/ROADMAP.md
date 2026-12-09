@@ -1,5 +1,5 @@
 # NurseDose GH: build plan and to-do list
-Updated 9 December 2026. App build 0.27. Product detail and status live in `docs/PRD.md` (v4).
+Updated 9 December 2026. App build 0.27.4. Product detail and status live in `docs/PRD.md` (v4).
 
 ## Where we are
 - **The MVP is complete.** Build 0.27 is live and matches the repository (checked 9 December 2026).
@@ -19,7 +19,7 @@ Updated 9 December 2026. App build 0.27. Product detail and status live in `docs
 | 8 | 0.31 | **Label-reading questions**: new question kind "label" (read the strength, the volume after mixing, the expiry) in Practice and Exam | Grader and tests updated |
 | 9 | 0.31 | **Safety checkpoints and review pack**: "stop and check" prompts in reconstitution answers; tutor and pharmacist review pack (PDF) for days 1 to 8; PRD and README updated | Pack sent; release checked on a real phone |
 
-**Carry-over (slot into any day with spare time):** saved items in Professional mode, WhatsApp result card, optional daily study reminder.
+**Carry-over: done in build 0.27.4** (saved items in Professional mode, WhatsApp sharing, optional daily study reminder). Still to slot in: achievements, mock papers (needs licensed past questions).
 
 ## V2 Nursing and Pharmacy modes (builds 0.32 to 0.36)
 Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacist reviewer agrees.
@@ -68,6 +68,8 @@ Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacis
 - Move to a paid plan before a public launch
 
 ## Build history
+- 0.27.4 (9 Dec): Share on WhatsApp (calculator answers, practice and exam scores), optional daily study reminder (calendar event plus a note in the app), Saved in Professional mode
+- 0.27.1 to 0.27.3 (9 Dec): new logo and icons, navy and teal look, "Learn. Calculate. Practise."
 - **9 Dec: MVP declared complete; PRD v4 (multi-discipline direction, new version numbers, ICLS), ARCHITECTURE.md and CONTENT_GOVERNANCE.md added**
 - 0.27 (7 Dec): multi-step questions, half-life calculator, °C and °F, lesson 14
 - 0.26 (7 Dec): "Which formula do I use?" problem solver
