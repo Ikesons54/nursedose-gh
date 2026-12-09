@@ -35,6 +35,7 @@
     { id: 'lessons', chip: 'Lessons', view: 'lessons', tab: 'learn', modes: ['student'] },
     { id: 'formulas', chip: 'Formulas', view: 'formulas', tab: 'learn' },
     { id: 'reference', chip: 'Reference', view: 'reference', tab: 'learn' },
+    { id: 'saved-pro', chip: 'Saved', view: 'saved', tab: 'learn', modes: ['professional'] },
 
     { id: 'practice-mode', chip: 'Practice', view: 'practice-mode', tab: 'practice', modes: ['student'] },
     { id: 'exam', chip: 'Exam', view: 'exam', tab: 'practice', modes: ['student'] },
