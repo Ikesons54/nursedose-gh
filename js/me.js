@@ -5,6 +5,7 @@
   var root = document.getElementById('me-root');
 
   var modeOpen = false;
+  var remindOpen = false;
   var shownName = null;
 
   var ICONS = {
@@ -15,7 +16,8 @@
     shield: '<path d="M12 3l8 3v6c0 4.500-3.200 7.500-8 9-4.800-1.500-8-4.500-8-9V6z"/>',
     book: '<path d="M12 6c-1.500-1.200-3.700-2-6.500-2v14c2.800 0 5 .8 6.500 2 1.500-1.200 3.700-2 6.500-2V4c-2.800 0-5 .8-6.500 2zM12 6v14"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-    replay: '<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>'
+    replay: '<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/>'
   };
   function icon(name) {
     var s = document.createElement('span');
@@ -52,7 +54,7 @@
     card.appendChild(avatar);
     var who = el('span', 'set-who');
     who.appendChild(el('strong', null, shownName || (user ? user.email : 'Guest')));
-    who.appendChild(el('span', null, modeName() + ' mode \u00B7 ' + (user ? 'Signed in' : 'Saved on this phone')));
+    who.appendChild(el('span', null, modeName() + ' mode · ' + (user ? 'Signed in' : 'Saved on this phone')));
     card.appendChild(who);
     card.appendChild(el('span', 'set-chev'));
     card.addEventListener('click', function () { go('account'); });
@@ -79,6 +81,12 @@
       panel.appendChild(el('p', 'ob-fine', 'Your choice is not checked yet. Later, professional access will need verification.'));
       group1.appendChild(panel);
     }
+    var rem = NS.reminder;
+    if (rem && NS.mode.get() === 'student') {
+      var st = rem.get();
+      group1.appendChild(row('Daily study reminder', st.on ? rem.label(st.time) : 'Off', 'bell', function () { remindOpen = !remindOpen; render(); }, remindOpen));
+      if (remindOpen) group1.appendChild(reminderPanel(rem, st));
+    }
     root.appendChild(group1);
 
     // account and data
@@ -98,7 +106,7 @@
     group3.appendChild(row('Replay the intro', '', 'replay', function () { var b = document.getElementById('replayBtn'); if (b) b.click(); }));
     root.appendChild(group3);
 
-    root.appendChild(el('p', 'set-version', 'NurseDose GH \u00B7 Powered by FWXplus'));
+    root.appendChild(el('p', 'set-version', 'NurseDose GH · Powered by FWXplus'));
 
     // fill in the saved name once, if signed in
     if (user && shownName === null && NS.cloud.getProfile) {
@@ -109,6 +117,68 @@
     }
     if (!user) shownName = null;
   }
+
+  // The reminder settings, opened from the Me list.
+  function reminderPanel(rem, st) {
+    var panel = el('div', 'set-modes rem-panel');
+    panel.appendChild(el('p', 'muted', 'Optional. A short practice every day keeps your streak going. Nothing is sent anywhere.'));
+
+    var tf = el('div', 'field');
+    var tl = el('label', null, 'Time');
+    tl.setAttribute('for', 'rem-time');
+    var ti = el('input');
+    ti.type = 'time'; ti.id = 'rem-time'; ti.value = st.time;
+    ti.style.cssText = 'width:100%;min-height:3rem;padding:.5rem .75rem;font:inherit;font-size:1.1rem;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:.6rem';
+    ti.addEventListener('change', function () { rem.set({ time: ti.value }); render(); var again = document.getElementById('rem-time'); if (again) again.focus(); });
+    tf.appendChild(tl); tf.appendChild(ti);
+    panel.appendChild(tf);
+
+    var lab = el('label', 'role');
+    var cb = el('input'); cb.type = 'checkbox'; cb.checked = st.on;
+    cb.addEventListener('change', function () { rem.set({ on: cb.checked, dismissed: '' }); render(); checkNudge(); });
+    lab.appendChild(cb);
+    var body = el('span', 'role-body');
+    body.appendChild(el('strong', null, 'Remind me inside the app'));
+    body.appendChild(el('small', null, 'After ' + rem.label(st.time) + ', if you have not practised yet that day, the app shows a short note when you open it.'));
+    lab.appendChild(body);
+    panel.appendChild(lab);
+
+    var add = el('button', 'primary install-btn', 'Add to my calendar');
+    add.type = 'button';
+    add.addEventListener('click', function () { rem.set({ on: true }); rem.download(rem.get().time); render(); });
+    panel.appendChild(add);
+    panel.appendChild(el('p', 'ob-fine', 'Your phone’s calendar then reminds you every day at ' + rem.label(st.time) + ', even when the app is closed. To stop it, delete the event in your calendar.'));
+    return panel;
+  }
+
+  // The in-app note, on days with no practice yet.
+  function checkNudge() {
+    var old = document.getElementById('rem-nudge');
+    if (old) old.parentNode.removeChild(old);
+    var rem = NS.reminder;
+    if (!rem || NS.mode.get() !== 'student' || !NS.results || !NS.results.streak) return;
+    var s = NS.results.streak();
+    if (!rem.shouldNudge(rem.get(), s.activeToday)) return;
+    var box = el('div', 'ex-banner rem-nudge');
+    box.id = 'rem-nudge';
+    box.setAttribute('role', 'status');
+    box.appendChild(el('p', null, s.current > 0
+      ? 'Time for today’s practice. Keep your ' + s.current + '-day streak going.'
+      : 'Time for today’s practice. Ten questions take about five minutes.'));
+    var acts = el('div', 'pm-actions');
+    var go1 = el('button', 'primary', 'Start practice'); go1.type = 'button';
+    go1.addEventListener('click', function () { rem.dismissToday(); checkNudge(); go('practice-mode'); });
+    var later = el('button', 'ghost', 'Not today'); later.type = 'button';
+    later.addEventListener('click', function () { rem.dismissToday(); checkNudge(); });
+    acts.appendChild(go1); acts.appendChild(later);
+    box.appendChild(acts);
+    var main = document.querySelector('main');
+    if (main) main.insertBefore(box, main.firstChild);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkNudge(); });
+  if (NS.results) NS.results.onChange(checkNudge);
+  NS.mode.onChange(checkNudge);
+  setTimeout(checkNudge, 1500);
 
   NS.me = { onShow: render };
   NS.mode.onChange(function () { if (!document.getElementById('view-me').hidden) render(); });
