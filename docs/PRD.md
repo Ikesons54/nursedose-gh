@@ -1,53 +1,117 @@
-# NurseDose GH: Product Requirements Document (v3)
+# NurseDose GH: Product Requirements Document (v4)
 
-**Product line:** Calculate. Understand. Practice. Improve.
+**Product line:** Learn. Calculate. Practise.
+**Direction:** One platform. Multiple disciplines. Connected healthcare learning.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v3, updated 7 December 2026. App build 0.27. Hosted on GitHub Pages (0.25 live on 7 December 2026).
+**Version:** v4, updated 9 December 2026. App build 0.27 (live on GitHub Pages, checked against the repository on 9 December 2026).
 
-> v3 adopts the new product definition and roadmap (V1.5 to V6+), keeps the v2 status tracking, and adds the first student feedback round. Status labels: **Done**, **Partly**, **Not started**.
+> **v4 changes:** the **MVP is complete** (section 4). NurseDose GH now grows from a nursing calculation app into a multi-discipline healthcare learning platform, in this order: visual learning and reconstitution (V1.5), then Nursing and Pharmacy modes (V2), then interactive clinical learning and simulation (V2.5). v4 adopts the new version numbers (section 5), which replace the v3 numbers. The detailed build plan, day by day, is in `docs/ROADMAP.md`. Status labels: **Done**, **Partly**, **Not started**.
+>
+> Companion documents: `docs/ARCHITECTURE.md` (how the app is built and how disciplines fit in), `docs/CONTENT_GOVERNANCE.md` (how content is reviewed and published).
 
 ---
 
 ## 1. Product summary
-NurseDose GH is a mobile-first nursing education platform for Ghanaian nursing and midwifery students. It helps them learn, practise and master medication and drug calculations.
+NurseDose GH is a mobile-first, offline-first healthcare education platform for Ghana. It started as a medication calculation app for nursing and midwifery students, and that remains its foundation.
 
-It combines step-by-step calculation tools, structured lessons, practice questions, formula references, progress tracking and exam preparation in one accessible experience. It is offline-first and built to grow from a focused medication-calculation tool into a broader nursing education platform.
+It combines step-by-step calculation tools, structured lessons, practice questions, formula references, progress tracking and exam preparation. Next it adds visual learning (drawn training labels, vials, ampoules and syringes), a Pharmacy learning mode, and interactive clinical simulations.
 
-**Philosophy:** the goal is not simply to give answers, but to help students understand the reasoning behind each calculation and gain confidence through structured practice. *Built for nursing students. Designed to grow into a nursing education ecosystem.*
+**Philosophy:** learn the science, understand the practice, build confidence. The app does not simply give answers; it explains why an answer is right, how the knowledge is used, and when to ask a tutor, a pharmacist or the hospital protocol.
 
 ## 2. Problem statement
-Nursing students in Ghana struggle with drug dosage calculations, unclear explanations, a lack of structured practice, offline learning limits and high failure rates in exams and practicals. Today they rely on PDFs on WhatsApp, data-heavy videos, and foreign apps that do not match Ghana exams.
+Nursing students in Ghana struggle with drug dosage calculations, unclear explanations, a lack of structured practice, offline learning limits and high failure rates in exams and practicals. They rely on PDFs on WhatsApp, data-heavy videos, and foreign apps that do not match Ghana exams. They also rarely get to see and handle medication packaging, vials and equipment before going on the wards. Pharmacy students face the same gap for pharmaceutical calculations and dispensing.
 
 ## 3. Target users
-- **Primary:** nursing students (Level 100 to 400), midwifery students, community health nursing students.
-- **Secondary:** nursing tutors and schools (V5).
-- **Scope note (changed in v3):** the product definition now centres on nursing and midwifery students. A self-declared **Professional mode** was built earlier and stays as it is. **Pharmacy mode** and the wider "whole health sector" vision from v2 move to V6+ (professional development) and are **not being built now**. Verified professional access is a long-term item.
+- **Primary now:** nursing students (Level 100 to 400), midwifery students, community health nursing students.
+- **Primary from V2:** pharmacy students and pharmacy trainees (see section 5B).
+- **Secondary:** newly qualified nurses and pharmacy staff (self-declared Professional mode, already built), tutors and schools (V5).
+- **Later (V4):** dedicated Midwifery mode, Medical Laboratory Science, and other disciplines after research.
+- Content for students must be kept apart from content for qualified professionals. Verified professional access is still a long-term item.
 
-## 4. Core MVP
+## 4. Core MVP: complete
+**The MVP is finished.** Every item in the original core list is Done, as built and tested in builds 0.1 to 0.27 and reviewed by a nursing tutor and a pharmacist in December 2026. From v4, work moves to the expansion in section 5.
+
 | Core MVP item | Status | Notes |
 |---|---|---|
 | Medication dose calculator | **Done** | Desired dose ÷ Dose on hand × Quantity (the Ghana textbook D/H × Q, written in full words), also called Ordered ÷ Stock × Volume. g, mg and mcg conversion. Every answer also shows ratio and proportion. |
 | Tablet, liquid and injection calculations | **Done** | Tablets and capsules: Desired dose ÷ Dose on hand. |
 | Step-by-step explanations | **Done** | Every step has a plain-English "why", and a "check it makes sense" step that works backwards. |
 | Unit conversion tools | **Done** | mg and ml (with strengths and percentages), units (kg, g, mg, mcg, lb, grains, L, ml, cc, µL, teaspoons, tablespoons, ounces, cups, °C, °F), hours and minutes, half-life. |
-| Medication calculation lessons | **Done** | **14 lessons** (86 pages): units, the dose formula, hours and minutes, IV rate and time, drops per minute, mg and ml, weight-based doses, child dose rules, body surface area, safe dose, drug drips, rounding rules, half-life, temperature and multi-step questions, and checking an answer. Each ends with "Practise this lesson". |
-| Practice question bank | **Done** | **111 questions** in 7 topics, including 6 multi-step questions answered part by part; 70 approved, 41 Draft awaiting tutor review. Fresh-number versions of every question, at three levels. |
-| Formula library | **Done** | **33 formulas** in four groups, searchable, each with a checked worked example. Written in full words, with no letter abbreviations. |
-| Mistake review | **Done** | Practice and Exam show what was missed, with hints and steps. My mistakes keeps a history; "Master my mistakes" runs Mastery mode. |
-| Bookmarks | **Done** | Saved items: star lessons, formulas and questions (Saved screen, Progress tab). |
-| Basic learning progress | **Done** | My progress: study streak, exam readiness, lessons done, averages, accuracy by topic, common mistakes, recent results. On the device and backed up to the account. |
-| Mobile-first responsive interface | **Done** | Tested from 320 px wide, light and dark mode, tap targets at least 44 px. |
-| Offline-capable core learning tools | **Done** | Service worker: internet first for app files (so updates never mix), saved copy when offline. |
+| Medication calculation lessons | **Done** | 14 lessons (86 pages), each ending with "Practise this lesson". |
+| Practice question bank | **Done** | 111 questions in 7 topics, including 6 multi-step questions answered part by part; 70 approved, 41 Draft awaiting tutor review. Fresh-number versions at three levels. |
+| Formula library | **Done** | 33 formulas in four groups, searchable, each with a checked worked example. Full words, no letter abbreviations. |
+| Mistake review | **Done** | Practice and Exam show what was missed. My mistakes keeps a history; "Master my mistakes" runs Mastery mode. |
+| Bookmarks | **Done** | Saved items: star lessons, formulas and questions. |
+| Basic learning progress | **Done** | Streak, exam readiness, accuracy by topic, common mistakes, recent results, backed up to the account. |
+| Mobile-first responsive interface | **Done** | From 320 px wide, light and dark mode, tap targets at least 44 px. |
+| Offline-capable core learning tools | **Done** | Internet-first service worker with a saved copy for offline use. |
 
-## 5. Roadmap
-| Version | Theme | Items and status |
-|---|---|---|
-| **V1.5** | Learning improvements | Expanded question bank (**Done**: 100 questions plus fresh numbers). Advanced mistake review (**Done**: mistake history and Mastery mode). Search and filtering (**Partly**: formula search, question filters by topic and level). Personalised practice recommendations (**Partly**: readiness points to the weakest topic; Exam mode shows weak areas). |
-| **V2** | Exam preparation | Timed exams (**Done**). Timed challenges per topic (**Done**). Mock examinations (**Partly**: mixed exam with levels; no official mock papers). Exam readiness score (**Done**). Advanced progress analytics (**Partly**). Study streaks (**Done**); achievements (Not started). |
-| **V3** | Intelligent learning | Advanced medication calculations (**Done**: IV fluids, drug drips, weight-based, safe dose, child dose rules and BSA). "Which formula do I use?" helper (**Done**, 0.26). AI nursing tutor, AI explanations, AI question generation, question scanning with user verification (Not started). |
-| **V4** | Nursing education platform | Pharmacology, clinical skills, anatomy and physiology, medical-surgical, community health, maternal and child health, mental health nursing, legally licensed or authorised past-question resources (Not started). |
-| **V5** | Tutor and school platform | Tutor dashboards, student management, assignments, quizzes, class analytics, school dashboards (Not started). |
-| **V6+** | Nursing ecosystem | Study groups, learning communities, career resources, professional development, country-specific curricula, West Africa expansion (Not started). |
+**Beyond the MVP, also done:** timed exams with levels, timed challenges, exam readiness, study streak, IV fluids (7 jobs), drug drips, weight-based dose and safe dose check, child dose rules (Young, Fried, Clark, body surface area), "Which formula do I use?" problem solver, multi-step questions, half-life and temperature. Details in section 7.
+
+## 5. Roadmap (new numbering, adopted in v4)
+The v3 numbers (V2 exam preparation, V3 intelligent learning, V4 nursing platform) are retired. Finished v3 items now sit in V1. Unfinished v3 items have moved to the version shown.
+
+| Version | Theme | Contents | Status |
+|---|---|---|---|
+| **V1** | Nursing calculation foundation | Everything in section 4 and section 7. Carry-over (small, any time): saved items in Professional mode, WhatsApp result card, optional study reminder, achievements, mock papers from licensed past questions | **Done** (carry-over Not started) |
+| **V1.5** | Visual learning and reconstitution | Reconstitution calculator and lesson, dilution calculator and lesson, drawn training labels (vials, ampoules, powders, diluents), tap-to-explain label reading, syringe fill picture, visual library, label-reading questions, safety checkpoints | **Next** |
+| **V2** | Nursing and Pharmacy modes | One account, several disciplines, a discipline switcher, separate dashboards, progress, saved items and mistakes per discipline, shared calculators and lessons where they fit. Pharmacy first content: pharmaceutical calculations (percentage strength, ratio strength, alligation, mass and volume), dosage forms, dispensing basics, medication safety | Not started. Starts after V1.5, and pharmacy content starts only once a pharmacist reviewer agrees |
+| **V2.5** | Interactive Clinical Learning and Simulation (ICLS) | Shared step engine, then the **Medication Preparation Lab** as the first full simulation. Then equipment assembly, first aid, CPR and AED learning, clinical decision scenarios, dispensing simulations | Not started |
+| **V3** | Clinical scenario games and learning intelligence | Virtual patients, branching scenarios, scoring and feedback, adaptive difficulty, weak-topic recommendations. AI tutor and AI explanations, AI question drafts and question scanning, all with human review | Not started |
+| **V4** | More disciplines and subjects | Midwifery mode (maternal and newborn care, labour and delivery scenarios), Medical Laboratory Science, more nursing subjects (pharmacology, clinical skills, anatomy and physiology, medical-surgical, community, mental health). Each needs its own short PRD, curriculum check and reviewers | Not started |
+| **V5** | Tutors and institutions | Tutor accounts, classes, assignments, quizzes, reports, school dashboards | Not started |
+| **V6+** | Community, careers, regions | Moderated study groups, career and professional development resources, Nigeria, Sierra Leone, Liberia, The Gambia after local review | Not started |
+
+**Priority rules**
+1. Working features must not break. Every build keeps all tests passing.
+2. Nursing stays the foundation.
+3. Build one complete experience at a time, never several half-built ones.
+4. Shared parts (discipline setup, step engine) are designed once and reused.
+5. Every new discipline needs its own reviewers before its content is published.
+6. A feature is finished only when it works on a phone, offline where it should, is tested, is documented, and its content is reviewed.
+
+## 5A. V1.5 Visual learning and reconstitution (next)
+**Reconstitution** (a powder made into a liquid). Not yet in the app. Students learn what it is and why some medicines need it, read a drawn training label, find the diluent and the volume to add from the product information, work out the resulting strength and the volume to draw up, and spot missing or unsafe information.
+- Strength after mixing = Amount of drug in the vial ÷ Final volume. Where the label gives a final volume larger than the diluent added (the powder takes up space), the final volume from the label is used.
+- Volume to draw up = Desired dose ÷ Strength after mixing.
+- As with every calculator, the student types the numbers from the label. The app never supplies a diluent, a volume or a dose.
+
+**Dilution.** The difference from reconstitution, stock strength, final strength, final volume. Stock strength × Stock volume = Final strength × Final volume, written in full words. Never one universal method for every medicine.
+
+**Visual learning.** Drawn (SVG) training labels for fictional medicines, each marked "Training only". Tap a part of the label (name, strength, volume, diluent, expiry, batch) for an explanation. A syringe picture that shows how far to fill for an answer. A visual library of vials, ampoules, powders, syringes, giving sets and dosage forms, each with a caption and a text description for screen readers. Pictures support the written steps; they never replace them. No photographs of real products and no copies of real labels.
+
+## 5B. V2 Nursing and Pharmacy modes
+- At onboarding, and later from the Me screen, the user picks one or more disciplines: Nursing, Pharmacy. Midwifery and Medical Laboratory Science show as "coming later".
+- A switcher changes the active discipline. Switching never creates a new account, deletes progress or mixes results.
+- Each discipline has its own home, tabs, lesson list, question topics, progress, saved items and mistakes. Calculators and lessons that apply to both (unit conversion, the dose formula, medication safety, label reading) are shared, not copied.
+- Pharmacy is a full discipline, not extra nursing lessons. First content: pharmaceutical calculations (percentage strength by weight in volume, weight in weight and volume in volume, ratio strength, alligation, dilution, mass and volume, quantity to dispense), dosage forms, prescription reading, labelling and counselling basics, medication safety. Later: pharmacology, pharmaceutics, compounding principles.
+- The existing Professional mode stays. It is a level of content, not a discipline.
+- **Open question:** whether the brand stays "NurseDose GH" once pharmacy and other disciplines arrive. To decide before V2 is released.
+
+## 5C. V2.5 Interactive Clinical Learning and Simulation (ICLS)
+**Principle:** don't just learn the procedure. Understand it, practise it, make decisions and learn from the outcome.
+
+**Shared step engine (decided 9 December 2026):** one engine runs every simulation. It is designed as a shared part from the start, but only the first simulation is built at first. It grows from the multi-step question code already in the app (parts, each checked, with steps and feedback). It handles loading a scenario, steps, choices, ordering tasks, numbers checked by the tested calculators, safety checkpoints, scoring, feedback that explains why an answer is wrong, and a completion report.
+
+**First flagship: Medication Preparation Lab.** Read a fictional medication order, inspect the training vial and label, find the product instructions, choose equipment, do the preparation steps in order, complete the calculation, spot the safety issues, get a detailed report.
+
+**Then:** equipment identification and assembly, first aid (bleeding, burns, choking, fractures, recognising emergencies), CPR and AED learning (adult, child, infant; hand position, compression timing), clinical decision scenarios, pharmacy dispensing simulations.
+
+**Three levels of learning (must be stated in the app):**
+| Level | What it can show |
+|---|---|
+| Visual demonstration | Understanding of a procedure |
+| Interactive simulation | Knowledge and decisions in a pretend setting |
+| Hands-on practical training | Real skill, under supervision |
+
+The app must never present a finished simulation (CPR, medication preparation or delivery) as proof of competence or certification. CPR and first aid must follow current recognised resuscitation guidance and be reviewed by a certified instructor. Maternal and newborn scenarios need midwifery review. The virtual version never replaces practice on a manikin.
+
+## 5D. Product pillars
+1. Clinical knowledge and lessons.
+2. Pharmaceutical and clinical calculations.
+3. Visual learning.
+4. Interactive clinical simulation.
+5. Assessment and learning intelligence.
 
 ## 6. Student feedback round 1 (November 2026)
 A student named three calculation difficulties. Each was researched and built.
@@ -65,7 +129,7 @@ A student named three calculation difficulties. Each was researched and built.
 ## 6A. Review round 1: tutor and pharmacist (December 2026)
 
 **Outcome (6 December 2026):** the reviewers confirmed the formulas, lessons and questions are right. All content is now marked approved. Rule from the review: write formulas in full words (Ordered, Stock, Volume, Desired, Have, Quantity), never as letters such as S or D/H. Units like mg, ml and kg stay as they are.
-Three reviews came back. The first two asked for deeper practice and local wording. A practising pharmacist added how these calculations are done in the field in Ghana. Items are **Planned** unless marked **Done**. Items marked "needs Ghana input" wait for the materials listed in section 13.
+Three reviews came back. The first two asked for deeper practice and local wording. A practising pharmacist added how these calculations are done in the field in Ghana. Items are **Planned** unless marked **Done**. Items marked "needs Ghana input" wait for the materials listed under "Needs Ghana input" in `docs/ROADMAP.md`.
 
 | Feedback | Plan | Needs Ghana input |
 |---|---|---|
@@ -114,52 +178,69 @@ Three reviews came back. The first two asked for deeper practice and local wordi
 ## 8. Non-functional requirements
 | Requirement | Status | Notes |
 |---|---|---|
-| Fast on low-end Android | **Partly** | Light page, no web fonts, older-phone fallbacks. Not yet timed on a real low-end phone. |
-| No patient data stored | **Done** | No patient data anywhere. With an account: email, name, mode, scores, saved items and mistakes only. |
-| Secure authentication | **Done** | Supabase email sign-in with row-level security. Dashboard setup (Site URL, email) still to do. |
-| Offline-first with graceful errors | **Done** | |
-| Accessibility | **Done** | Keyboard use, focus handling, contrast checked in light and dark. |
+| Fast on low-end Android | **Partly** | Light page, no web fonts, older-phone fallbacks. Not yet timed on a real low-end phone. Pictures must be drawn (SVG) and small, so the app stays light on data. |
+| No patient data stored | **Done** | No patient data anywhere. Scenario patients are always fictional. |
+| Secure authentication | **Done** | Supabase email sign-in with row-level security. Dashboard setup still to do. |
+| Offline-first with graceful errors | **Done** | Offline content shows its build number. |
+| Accessibility | **Done** | Keyboard use, focus handling, contrast checked. Every picture needs a text description. |
 
 ## 9. Technical architecture
+Summary only; the full plan is in `docs/ARCHITECTURE.md`.
+
 | Area | Built | Notes |
 |---|---|---|
-| Frontend | Progressive web app (HTML, CSS, JavaScript) | One build for iPhone and Android. Store apps can wrap it later. |
-| Hosting | GitHub Pages | |
-| Offline | Service worker (cache version 21) | Internet first for the page, scripts and data; the saved copy is used offline. Icons saved first. |
-| Content | Bundled JSON (`data/`) | Questions, formulas, lessons, sources. Questions have a **kind** (dose, weight, mgml, unit, time, iv, child, safe, drip, halflife, arith, multi), and each can list "trap" wrong answers with their own hints, so the question bank can grow without new code. |
-| Logic | Small tested modules (`js/`) | Calculator, IV, drip, weight, safe dose, child dose (Young, Fried, Clark, BSA), convert, grader, exam logic, drills (levels, fresh numbers, mastery), results, saved items. Screens are separate from logic. |
-| Backend | **Supabase project "NurseDose"** (London) | Database updates 001 (accounts), 002 (saved items, mistakes, topic scores) and 003 (child topic) applied and security-checked (`docs/supabase/`). The app talks to it over plain web requests with the publishable key only. |
-| Tests | **Over 320 automated checks across seventeen test files**: every study-guide and textbook worked example, 86 lesson calculations, over 3,000 fresh-number questions, and a pretend-internet test of every sign-in and backup request. Plus real-browser tests at phone sizes with a pretend Supabase. | |
+| Frontend | Progressive web app (plain HTML, CSS, JavaScript) | One build for iPhone and Android. No framework, and no rewrite planned. |
+| Hosting | GitHub Pages | Repository Ikesons54/nursedose-gh. |
+| Offline | Service worker (cache nursedose-v23) | Internet first for app files; saved copy offline. |
+| Content | Bundled JSON (`data/`) | Questions have a **kind** (dose, weight, mgml, unit, time, iv, child, safe, drip, halflife, arith, multi). From V2 each item also lists its **disciplines**; from V1.5 pictures live in `data/visuals/` with captions and review status. |
+| Logic | Small tested modules (`js/`) | Calculators stay separate from screens. New: reconstitution and dilution (V1.5), discipline setup (V2), step engine (V2.5). |
+| Backend | Supabase project "NurseDose" (London) | Updates 001 to 003 applied. Planned: 004 (reconstitution topic), 005 (disciplines: memberships, active discipline, a discipline column on results and saved items). |
+| Tests | Over 320 automated checks in 17 test files | Every new calculator gets tests before its screen is built. |
 
 ## 10. Accounts and progress (built, setup pending)
-**Built:** optional accounts on Supabase. Email sign-up and sign-in, password reset, a name and mode saved to the profile, automatic backup of scores (with topic scores), saved items, mistakes and mastered counts, all merged onto a new phone. The app stays fully usable without an account and offline. No patient data.
+**Built:** optional accounts on Supabase. Email sign-up and sign-in, password reset, a name and mode saved to the profile, automatic backup of scores (with topic scores), saved items, mistakes and mastered counts, all merged onto a new phone. The app stays fully usable without an account and offline. From V2, progress is kept per discipline.
 
 **Security (tested):** row-level security on every table. People see only their own rows, cannot change their own plan or verified status, cannot write for others, and signed-out visitors see nothing.
 
 **Still to do before real students sign up:**
-1. In the Supabase dashboard: set the Site URL and Redirect URL to the live app address, choose whether email confirmation is on, and add a custom email (SMTP) provider (see `docs/supabase/README.md`).
-2. Move the project to a paid plan before a public launch (free projects pause when unused).
+1. In the Supabase dashboard: set the Site URL and Redirect URL, choose whether email confirmation is on, add a custom email (SMTP) provider (see `docs/supabase/README.md`).
+2. Move the project to a paid plan before a public launch.
 3. Take advice on Ghana's Data Protection Act (2012) and publish a short privacy notice.
 4. A button to delete the whole account (needs a small server function).
-5. A professional verification screen (the table exists; approvals are done by hand in the dashboard).
+5. A professional verification screen.
 
 ## 11. Monetisation
-Unchanged and **not yet implemented**. Free: calculators, formula library and limited practice. Premium: full question bank, exams, progress and offline packs. Suggested 15 to 30 cedis a month. Needs accounts and a payment route first.
+**Not yet implemented.** Freemium:
+- **Free:** calculators, formula library, selected lessons and visuals, limited practice.
+- **NurseDose Plus:** full question banks, exams, progress analytics, all visual lessons and simulations, offline packs. Suggested 15 to 30 cedis a month.
+- **Discipline packs:** Nursing pack, Pharmacy pack, later packs.
+- **Institutions (V5):** tutor accounts, classes, assignments, reports.
+
+Prices must be tested with Ghanaian students first. Needs accounts and a payment route (for example mobile money) first.
 
 ## 12. Risks and mitigation
 | Risk | Mitigation | Status |
 |---|---|---|
-| Content accuracy | Tutor and pharmacist review; every worked example re-checked by tests; new content marked Draft until reviewed | Round 1 approved. 31 Draft questions waiting. |
-| Clinical safety | Learning-aid wording, backwards check on every answer, the app never suggests doses or safe ranges (the student types them), ward notes on Young, Fried and Clark | In place |
-| Partial uploads | Internet-first service worker, a notice when a file fails to load, and a full file list for each update | In place |
+| Content accuracy | Tutor and pharmacist review; every worked example re-checked by tests; new content marked Draft until reviewed (`docs/CONTENT_GOVERNANCE.md`) | Round 1 approved. 41 Draft questions waiting. |
+| Clinical safety | Learning-aid wording, backwards check on every answer, the app never suggests doses, ranges, diluents or volumes (the student types them), ward notes, fictional training labels only | In place, extended for V1.5 |
+| Review bottleneck | Each new discipline brings its own reviewer before content is published; one discipline at a time | New in v4 |
+| Doing too much at once | One complete experience at a time; day-by-day plan in `docs/ROADMAP.md` | New in v4 |
+| Simulation mistaken for competence | The three-levels table shown in the app; no certificates; CPR and first aid reviewed by a certified instructor | New in v4 |
+| Images and copyright | Drawn fictional labels only, no photos of real products, a source and licence recorded for every picture | New in v4 |
+| Brand fit for other disciplines | Name decision before V2 is released | Open |
+| Partial uploads | Internet-first service worker, failed-file notice, a full file list per update | In place |
 | Low adoption | Campus ambassadors, pilot with a few students | Not started |
-| Source and licensing | Sources screen credits the Ghana textbook and the Garden City study guide; questions in the app's own words; licensed past questions only (V4) | Started |
-| AI features (V3) | Human verification of scanned or generated questions, clear AI labelling | Not started |
-| Professional access | Verification before any "strictly professional" claim | Deferred |
+| Source and licensing | Sources screen credits the Ghana textbook and the Garden City study guide; questions in the app's own words | Started |
+| AI features (V3) | Human review of generated or scanned questions; AI never does the arithmetic | Not started |
 
-## 13. Next steps
-1. **Check the live site shows v0.25** after the 7 December upload, and test it on a real phone (iPhone Safari and an Android phone).
-2. **Tutor review round 2:** the 31 Draft questions (list in `docs/ROADMAP.md`), the automatic levels, Clark’s rule with kg (÷ 68 or pounds ÷ 150) and the two grain rules.
-3. **Next build:** saved items in Professional mode, WhatsApp result card, optional study reminder.
-4. **Supabase dashboard setup** (Site URL, email confirmation, custom email), then a delete-my-account button.
-5. **Pilot** with a few real students, then measure.
+## 13. Success measures
+- Active learners per discipline, lessons completed, practice sessions, return visits, offline use.
+- Content quality: review completion, reported errors, question accuracy, student feedback.
+- Completion percentages are learning measures, never a measure of clinical competence.
+
+## 14. Next steps
+1. Approve these documents, then start V1.5 Day 1 in `docs/ROADMAP.md` (reconstitution calculator).
+2. Tutor review round 2: the 41 Draft questions, the automatic levels, Clark's rule with kg, the two grain rules.
+3. Find a pharmacist reviewer for V2 Pharmacy content (the round 1 pharmacist may agree).
+4. Supabase dashboard setup, then a delete-my-account button.
+5. Test on a real phone (iPhone Safari and Android), then a pilot with a few students.
