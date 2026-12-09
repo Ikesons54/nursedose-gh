@@ -39,14 +39,21 @@
   var savedRoot = document.getElementById('sv-root');
   function renderSaved() {
     savedRoot.textContent = '';
-    var lessons = store.list('lessons'), formulas = store.list('formulas'), questions = store.list('questions');
+    // Professional mode has no lessons or questions, so it shows saved formulas only.
+    var pro = NS.mode && NS.mode.get() === 'professional';
+    var lessons = pro ? [] : store.list('lessons'), formulas = store.list('formulas'), questions = pro ? [] : store.list('questions');
     if (!lessons.length && !formulas.length && !questions.length) {
-      savedRoot.appendChild(el('p', 'muted', 'Nothing saved yet. Tap ☆ Save on a lesson, a formula or a question and it will show here, ready to open again, even offline.'));
+      savedRoot.appendChild(el('p', 'muted', pro
+        ? 'Nothing saved yet. Tap ☆ Save on a formula and it will show here, ready to open again, even offline.'
+        : 'Nothing saved yet. Tap ☆ Save on a lesson, a formula or a question and it will show here, ready to open again, even offline.'));
       var a = el('div', 'pm-actions');
       a.appendChild(button('Browse formulas', 'ghost', function () { go('formulas'); }));
-      a.appendChild(button('Browse questions', 'ghost', function () { go('practice'); }));
+      if (!pro) a.appendChild(button('Browse questions', 'ghost', function () { go('practice'); }));
       savedRoot.appendChild(a);
       return;
+    }
+    if (pro && (store.list('lessons').length || store.list('questions').length)) {
+      savedRoot.appendChild(el('p', 'muted', 'Saved lessons and questions show in Student mode.'));
     }
 
     if (lessons.length) {
