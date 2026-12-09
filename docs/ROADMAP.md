@@ -1,60 +1,84 @@
-# NurseDose GH: to-do list
-Updated 7 December 2026. App build 0.27. Detail and status live in `docs/PRD.md`.
+# NurseDose GH: build plan and to-do list
+Updated 9 December 2026. App build 0.27. Product detail and status live in `docs/PRD.md` (v4).
 
-## Release status
-- Build 0.27 is the newest. Upload the 0.26 and 0.27 files together if 0.26 is not live yet, and check the footer reads v0.27.
+## Where we are
+- **The MVP is complete.** Build 0.27 is live and matches the repository (checked 9 December 2026).
+- We have moved from the MVP to the **expansion**: V1.5 visual learning and reconstitution, then V2 Nursing and Pharmacy modes, then V2.5 interactive clinical learning and simulation.
+- A "day" below is one build session, not a calendar date. Each day ends with all tests passing and a list of changed files (folder path beside each). Days can move if review feedback comes in.
 
-## Done (what the app has now)
-- **Calculate:** dose calculator (Desired dose ÷ Dose on hand × Quantity, with ratio and proportion), weight-based dose and **Safe dose check**, **Child dose rules** (Young, Fried, Clark in pounds or kg, body surface area with BSA rule and dose per m²), **IV fluids** (7 jobs: ml/hr, drops/min from volume or from ml/hr, time from ml/hr or drops, volume given from ml/hr or drops, finish time), **Drug drips** (units, mg, mcg; per hour or minute; per kg; both directions), unit converter (metric, grains, household measures, cc, µL, °C and °F), mg and ml, hours and minutes, half-life
-- **Learn:** 14 lessons, 33 formulas, rounding rules, Sources screen (Ghana textbook and Garden City study guide)
-- **Practice:** 111 questions in 7 topics (70 approved), including 6 multi-step questions, levels, fresh numbers, Practise this lesson, Mastery, timed challenges, Exam mode with levels, answers to the nearest tenth accepted
-- **Progress:** streak, exam readiness, My progress, Saved items, My mistakes, mastered counts; all backed up to the account
-- **Platform:** offline app with reliable updates, accounts on Supabase, Student and Professional modes, onboarding and mascot, bottom tabs, chips, Me screen, Browse menu
+## V1.5 Visual learning and reconstitution (next, builds 0.28 to 0.31)
+| Day | Build | What gets built | Done when |
+|---|---|---|---|
+| 1 | 0.28 | **Reconstitution logic** (`js/reconstitute.js`): Strength after mixing = Amount of drug in the vial ÷ Final volume; Volume to draw up = Desired dose ÷ Strength after mixing; units g, mg, mcg, units; final volume from the label when the powder adds volume. Steps with a "why", a backwards check, ratio and proportion | Tests pass for every worked example |
+| 2 | 0.28 | **Reconstitution screen**: new Calculate chip, the student types the numbers from the label (the app never supplies a diluent, volume or dose), a "missing information" warning. "Which formula do I use?" learns the new paths | Works at 320 px, offline, both themes |
+| 3 | 0.29 | **Dilution logic and screen**: Stock strength × Stock volume = Final strength × Final volume, solved for whichever value is missing; percentages and ratio strengths; a part of the Convert or Reconstitution screen | Tests pass |
+| 4 | 0.29 | **Lessons 15 (Reconstitution) and 16 (Dilution)**, formulas, about 16 Draft questions in a new topic "Reconstitution and dilution" with fresh numbers and trap hints. Supabase update 004 (new topic) | Lessons render; questions pass the question checks |
+| 5 | 0.30 | **Training label drawings**: an SVG builder for fictional vials, ampoules, powders and diluents, always marked "Training only". Tap a part (name, strength, volume, diluent, expiry, batch) to see what it means | Labels readable on a small phone; text descriptions present |
+| 6 | 0.30 | **Syringe picture**: shows how far to fill for an answer (1, 3, 5, 10 and 20 ml syringes, insulin syringe in units). Added to the dose and reconstitution answers | Pictures match the answers in tests |
+| 7 | 0.31 | **Visual library**: new Learn chip "Visuals" with vials, ampoules, powders, syringes, giving sets and dosage forms; captions, text descriptions, review status. Stored in `data/visuals/` | Works offline; page stays light |
+| 8 | 0.31 | **Label-reading questions**: new question kind "label" (read the strength, the volume after mixing, the expiry) in Practice and Exam | Grader and tests updated |
+| 9 | 0.31 | **Safety checkpoints and review pack**: "stop and check" prompts in reconstitution answers; tutor and pharmacist review pack (PDF) for days 1 to 8; PRD and README updated | Pack sent; release checked on a real phone |
 
-### Build history
-- 0.27 (7 Dec): multi-step questions in Practice (answer part by part, each part checked; 6 questions from the study guide’s question types); half-life calculator (Half-life tab in Convert); °C and °F in the unit converter; 2 formulas; lesson 14; 6 more questions; finder covers half-life and temperature
-- 0.26 (7 Dec): "Which formula do I use?" problem solver: two questions (what it asks, what it gives) or a search box lead to the formula in full words, why it fits, what to watch out for, and a button that opens the right calculator already set to the job, plus the lesson. Ward note now points to Ghana’s Standard Treatment Guidelines
-- 0.25 (7 Dec): matched to the Garden City University College study guide: Fried, Clark kg ÷ 68, BSA, safe dose check, 4 more IV jobs, drug drips, grains and household measures, nearest-tenth marking, 9 formulas, lessons 10–13, 38 questions
-- 0.24 (6 Dec): Ghana textbook wording (Desired dose ÷ Dose on hand × Quantity); Young’s and Clark’s rules; lesson 9; child topic (database update 003)
-- 0.23: Calculate fix on phones (comma decimals), internet-first updates, file-failed notice
-- 0.22: review round 1 approved; formulas in full words
-- 0.21: exam levels, streak, exam readiness, account backup of saved items and mistakes (database update 002)
-- 0.20: ratio and proportion in every answer, Saved items, My mistakes
-- 0.19: levels, fresh numbers, lesson practice, Mastery, timed challenges; double-page fix
-- 0.18 and earlier: core calculators, lessons, question bank, Practice and Exam, progress, accounts, navigation
+**Carry-over (slot into any day with spare time):** saved items in Professional mode, WhatsApp result card, optional daily study reminder.
 
-## Next up (nothing blocking)
-1. Saved screen and stars for Professional mode
-2. WhatsApp result card (score and topic)
-3. Optional daily study reminder to keep the streak
-4. More multi-step questions once the tutor shares past questions
+## V2 Nursing and Pharmacy modes (builds 0.32 to 0.36)
+Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacist reviewer agrees.
+
+| Day | Build | What gets built |
+|---|---|---|
+| 10 | 0.32 | Tag every lesson, formula, question and visual with its **disciplines** (all current content: nursing; shared items: nursing and pharmacy). Filters read the tag. Nothing changes for users yet |
+| 11 | 0.32 | **Discipline picker** at onboarding and on the Me screen; **switcher** in the header; active discipline kept on the phone |
+| 12 | 0.33 | **Progress, saved items and mistakes per discipline** on the phone; existing data moved to Nursing without loss |
+| 13 | 0.33 | **Supabase update 005**: discipline memberships, active discipline, a discipline column on results and saved items, with row-level security; backup and merge per discipline |
+| 14 | 0.34 | **Pharmacy home and tabs** (its own layout, not a copy of Nursing) |
+| 15 | 0.34 | **Pharmacy calculations 1**: percentage strength (weight in volume, weight in weight, volume in volume), ratio strength, quantity to dispense; tests |
+| 16 | 0.35 | **Pharmacy calculations 2**: alligation, dilution and concentration for pharmacy; tests |
+| 17 | 0.35 | **Pharmacy lessons and Draft questions** (calculations, dosage forms, prescription reading, labelling, medication safety) |
+| 18 | 0.36 | Full switching test (nothing mixes, Nursing unchanged), pharmacist review pack, brand name decision, docs updated |
+
+## V2.5 Interactive Clinical Learning and Simulation (planned; days set when V2 is done)
+1. **Step engine** (`js/steps.js`), grown from the multi-step question code: scenario loading, steps, choices, ordering, numbers checked by the calculators, safety checkpoints, scoring, explained feedback, completion report. Multi-step questions move onto it.
+2. **Medication Preparation Lab**: the first full simulation (order, vial, label, equipment, steps, calculation, safety issues, report).
+3. Equipment identification and assembly.
+4. First aid, CPR and AED learning (instructor review required).
+5. Clinical decision scenarios and pharmacy dispensing simulations.
+
+## Later (V3 to V6+)
+- **V3:** virtual patients, branching scenarios, adaptive difficulty, weak-topic recommendations, AI tutor with human review
+- **V4:** Midwifery mode, Medical Laboratory Science, more nursing subjects (each with its own short PRD and reviewers)
+- **V5:** tutor and school tools
+- **V6+:** moderated community, careers, other West African countries
+- Also: sign-up profile, professional verification, delete-my-account button, achievements, privacy notice, premium plan and payments, pilot with real students
 
 ## Needs Ghana input (waiting for tutors, pharmacist and materials)
 - Tutor to review the Draft questions: child doses (c02–c04, c06–c08, c10, c11, c18–c20), safe dose (w11, w12), weight (w13, w14), IV and drips (v10, v12–v14, v17–v22), units (m09–m14, m16–m19), multi-step (x01–x06)
-- Confirm with the tutor: Clark’s rule with kg — divide by 68 (study guide) or change to pounds and divide by 150 (app shows both). Checked 7 December 2026: both versions are published (StatPearls gives pounds ÷ 150 and kg ÷ 68); Ghana’s Standard Treatment Guidelines (2017) do not use Clark’s rule at all — they give children’s doses per kg and a weight-for-age table
-- Estimated weight for age: the Standard Treatment Guidelines 2017 (Table 0-2) list average weights from newborn 3.5 kg to 12 years 39 kg. Could become an “estimated weight” helper after the tutor and pharmacist agree, with the reuse of the table checked
-- Tutor to check the automatic levels (what counts as easy, intermediate, difficult); a level can be set by hand per question
-- Ideal body weight and adjusted body weight helpers (formula to confirm), and the estimated-weight method for children and adults
-- Match question style, level and lesson order to Ghana class tests and the syllabus
-- Common drop factors and the drugs and strengths used on the wards
+- Clark's rule with kg: divide by 68 (study guide) or change to pounds and divide by 150 (app shows both). Ghana's Standard Treatment Guidelines (2017) do not use Clark's rule; they give children's doses per kg and a weight-for-age table
+- Estimated weight for age (STG 2017 Table 0-2), after tutor and pharmacist agree and reuse is checked
+- Automatic levels: what counts as easy, intermediate, difficult
+- Ideal and adjusted body weight helpers (formula to confirm)
+- Reconstitution: which medicines Ghana students meet most often in class, so the fictional training labels feel familiar (new)
+- A pharmacist reviewer for V2 Pharmacy content, and the pharmacy syllabus used in Ghana (new)
+- Question style, level and lesson order to match Ghana class tests; common drop factors; ward drugs and strengths
 - Midwifery calculators (for example expected delivery date), only if tutors want them
-- Short reference cards from the Ghana STG and Essential Medicines List, after clinician review and a check of the reuse rules
-- A "Formula, notes and source" panel on each calculator, once real Ghana sources are chosen
+- Reference cards from the Ghana STG and Essential Medicines List, after clinician review and a reuse check
 
 ## You do (Supabase dashboard, see `docs/supabase/README.md`)
 - Set the Site URL and Redirect URL to the live app address
 - Decide on email confirmation, and add a custom email (SMTP) provider
 - Move to a paid plan before a public launch
 
-## Later
-- Sign-up profile (profession, school or workplace, level) to personalise the home
-- Professional verification screen (council registration, approved by hand)
-- Delete-my-account button (needs a small server function)
-- Achievements (badges)
-- Privacy notice and data-protection advice for Ghana
-- Premium plan and payments
-- Pilot with a few real students, then measure
-- V3 and beyond: AI tutor, more nursing subjects, tutor and school tools, community
+## Build history
+- **9 Dec: MVP declared complete; PRD v4 (multi-discipline direction, new version numbers, ICLS), ARCHITECTURE.md and CONTENT_GOVERNANCE.md added**
+- 0.27 (7 Dec): multi-step questions, half-life calculator, °C and °F, lesson 14
+- 0.26 (7 Dec): "Which formula do I use?" problem solver
+- 0.25 (7 Dec): Garden City study guide match: Fried, Clark kg ÷ 68, BSA, safe dose check, more IV jobs, drug drips, grains and household measures, nearest-tenth marking
+- 0.24 (6 Dec): Ghana textbook wording; Young's and Clark's rules; child topic
+- 0.23: Calculate fix on phones, internet-first updates, file-failed notice
+- 0.22: review round 1 approved; formulas in full words
+- 0.21: exam levels, streak, exam readiness, account backup
+- 0.20: ratio and proportion, Saved items, My mistakes
+- 0.19: levels, fresh numbers, lesson practice, Mastery, timed challenges
+- 0.18 and earlier: core calculators, lessons, question bank, Practice and Exam, progress, accounts, navigation
 
 ## Removed (decided not needed)
 - A separate notation setting: replaced by showing both names everywhere
@@ -63,3 +87,5 @@ Updated 7 December 2026. App build 0.27. Detail and status live in `docs/PRD.md`
 - Home-screen shortcut cards: they repeated the tabs
 - Drug interaction checker and pill identifier: they need large licensed datasets and carry real patient risk
 - Copying any Medscape content: it is commercial, and based on US FDA approvals
+- Photographs or copies of real medicine labels: replaced by drawn fictional training labels (v4)
+- A full rewrite into a framework (React-style folders): the current plain HTML and JavaScript structure is kept (v4)
