@@ -3,7 +3,7 @@
 **Product line:** Learn. Calculate. Practise.
 **Direction:** One platform. Multiple disciplines. Connected healthcare learning.
 **Company:** Frameworks x+ (FWXplus). Powered by FWXplus.
-**Version:** v4, updated 9 December 2026. App build 0.27.4.
+**Version:** v4, updated 9 December 2026. App build 0.28.
 
 > **v4 changes:** the **MVP is complete** (section 4). NurseDose GH now grows from a nursing calculation app into a multi-discipline healthcare learning platform, in this order: visual learning and reconstitution (V1.5), then Nursing and Pharmacy modes (V2), then interactive clinical learning and simulation (V2.5). v4 adopts the new version numbers (section 5), which replace the v3 numbers. The detailed build plan, day by day, is in `docs/ROADMAP.md`. Status labels: **Done**, **Partly**, **Not started**.
 >
@@ -54,7 +54,8 @@ The v3 numbers (V2 exam preparation, V3 intelligent learning, V4 nursing platfor
 | Version | Theme | Contents | Status |
 |---|---|---|---|
 | **V1** | Nursing calculation foundation | Everything in section 4 and section 7, plus (build 0.27.4) saved items in Professional mode, sharing answers and scores on WhatsApp, and an optional daily study reminder. Still to do (small, any time): achievements, mock papers from licensed past questions | **Done** (achievements and mock papers Not started) |
-| **V1.5** | Visual learning and reconstitution | Reconstitution calculator and lesson, dilution calculator and lesson, drawn training labels (vials, ampoules, powders, diluents), tap-to-explain label reading, syringe fill picture, visual library, label-reading questions, safety checkpoints | **Next** |
+| **UI redesign** | Approved design system v1.0 (community-first, learning-balanced) | Design tokens and components (R1, done in 0.28), app shell with desktop sidebar and phone tabs Home · Calculate · Learn · Practice · Me (R2), Home dashboard (R3), learning screens in the new layout (R5, R6). Rules in `docs/DESIGN_SYSTEM.md`, plan in `docs/UI_REDESIGN_PLAN.md` | **In progress** |
+| **V1.5** | Visual learning and reconstitution | Reconstitution calculator and lesson, dilution calculator and lesson, drawn training labels (vials, ampoules, powders, diluents), tap-to-explain label reading, syringe fill picture, visual library, label-reading questions, safety checkpoints | After the redesign |
 | **V2** | Nursing and Pharmacy modes | One account, several disciplines, a discipline switcher, separate dashboards, progress, saved items and mistakes per discipline, shared calculators and lessons where they fit. Pharmacy first content: pharmaceutical calculations (percentage strength, ratio strength, alligation, mass and volume), dosage forms, dispensing basics, medication safety | Not started. Starts after V1.5, and pharmacy content starts only once a pharmacist reviewer agrees |
 | **V2.5** | Interactive Clinical Learning and Simulation (ICLS) | Shared step engine, then the **Medication Preparation Lab** as the first full simulation. Then equipment assembly, first aid, CPR and AED learning, clinical decision scenarios, dispensing simulations | Not started |
 | **V3** | Clinical scenario games and learning intelligence | Virtual patients, branching scenarios, scoring and feedback, adaptive difficulty, weak-topic recommendations. AI tutor and AI explanations, AI question drafts and question scanning, all with human review | Not started |
@@ -70,7 +71,7 @@ The v3 numbers (V2 exam preparation, V3 intelligent learning, V4 nursing platfor
 5. Every new discipline needs its own reviewers before its content is published.
 6. A feature is finished only when it works on a phone, offline where it should, is tested, is documented, and its content is reviewed.
 
-## 5A. V1.5 Visual learning and reconstitution (next)
+## 5A. V1.5 Visual learning and reconstitution (after the UI redesign)
 **Reconstitution** (a powder made into a liquid). Not yet in the app. Students learn what it is and why some medicines need it, read a drawn training label, find the diluent and the volume to add from the product information, work out the resulting strength and the volume to draw up, and spot missing or unsafe information.
 - Strength after mixing = Amount of drug in the vial ÷ Final volume. Where the label gives a final volume larger than the diluent added (the powder takes up space), the final volume from the label is used.
 - Volume to draw up = Desired dose ÷ Strength after mixing.
