@@ -1,40 +1,49 @@
 # NurseDose GH: build plan and to-do list
-Updated 9 December 2026. App build 0.27.4. Product detail and status live in `docs/PRD.md` (v4).
+Updated 10 December 2026. App build 0.28. Product detail and status live in `docs/PRD.md` (v4).
 
 ## Where we are
 - **The MVP is complete.** Build 0.27 is live and matches the repository (checked 9 December 2026).
-- We have moved from the MVP to the **expansion**: V1.5 visual learning and reconstitution, then V2 Nursing and Pharmacy modes, then V2.5 interactive clinical learning and simulation.
+- We have moved from the MVP to the **expansion**. First the **UI redesign** (approved design system v1.0, plan in `docs/UI_REDESIGN_PLAN.md`), then V1.5 visual learning and reconstitution, then V2 Nursing and Pharmacy modes, then V2.5 interactive clinical learning and simulation.
 - A "day" below is one build session, not a calendar date. Each day ends with all tests passing and a list of changed files (folder path beside each). Days can move if review feedback comes in.
 
-## V1.5 Visual learning and reconstitution (next, builds 0.28 to 0.31)
+## UI redesign (builds 0.28 to 0.31, approved 10 December 2026)
+| Phase | Build | What gets built | Status |
+|---|---|---|---|
+| R1 | 0.28 | **Design foundation**: `css/tokens.css` (navy, blue, white, restrained gold; light and dark; contrast tested), `css/base.css`, `css/components.css`, every screen restyled, `docs/DESIGN_SYSTEM.md` | **Done** |
+| R2 | 0.29 | **App shell**: desktop sidebar, top bar with search and account menu, mobile header, bottom tabs Home · Calculate · Learn · Practice · Me, tablet collapse, discipline selector (interface only) | Next |
+| R3 | 0.30 | **Home dashboard**: welcome with Dosi, quick access, continue learning, real progress, empty states | Planned |
+| R5 + R6 | 0.31 | **Learning screens in the new layout**, Simulation Lab "coming" state; full test at phone, tablet and desktop widths | Planned |
+| R4 | later | **NurseDose Connect** (feed, communities, Talk Spaces, Campus Connect, Exam Circles, messages): backend design and safety first, separate approval | Not started |
+
+## V1.5 Visual learning and reconstitution (after the redesign, builds 0.32 to 0.35)
 | Day | Build | What gets built | Done when |
 |---|---|---|---|
-| 1 | 0.28 | **Reconstitution logic** (`js/reconstitute.js`): Strength after mixing = Amount of drug in the vial ÷ Final volume; Volume to draw up = Desired dose ÷ Strength after mixing; units g, mg, mcg, units; final volume from the label when the powder adds volume. Steps with a "why", a backwards check, ratio and proportion | Tests pass for every worked example |
-| 2 | 0.28 | **Reconstitution screen**: new Calculate chip, the student types the numbers from the label (the app never supplies a diluent, volume or dose), a "missing information" warning. "Which formula do I use?" learns the new paths | Works at 320 px, offline, both themes |
-| 3 | 0.29 | **Dilution logic and screen**: Stock strength × Stock volume = Final strength × Final volume, solved for whichever value is missing; percentages and ratio strengths; a part of the Convert or Reconstitution screen | Tests pass |
-| 4 | 0.29 | **Lessons 15 (Reconstitution) and 16 (Dilution)**, formulas, about 16 Draft questions in a new topic "Reconstitution and dilution" with fresh numbers and trap hints. Supabase update 004 (new topic) | Lessons render; questions pass the question checks |
-| 5 | 0.30 | **Training label drawings**: an SVG builder for fictional vials, ampoules, powders and diluents, always marked "Training only". Tap a part (name, strength, volume, diluent, expiry, batch) to see what it means | Labels readable on a small phone; text descriptions present |
-| 6 | 0.30 | **Syringe picture**: shows how far to fill for an answer (1, 3, 5, 10 and 20 ml syringes, insulin syringe in units). Added to the dose and reconstitution answers | Pictures match the answers in tests |
-| 7 | 0.31 | **Visual library**: new Learn chip "Visuals" with vials, ampoules, powders, syringes, giving sets and dosage forms; captions, text descriptions, review status. Stored in `data/visuals/` | Works offline; page stays light |
-| 8 | 0.31 | **Label-reading questions**: new question kind "label" (read the strength, the volume after mixing, the expiry) in Practice and Exam | Grader and tests updated |
-| 9 | 0.31 | **Safety checkpoints and review pack**: "stop and check" prompts in reconstitution answers; tutor and pharmacist review pack (PDF) for days 1 to 8; PRD and README updated | Pack sent; release checked on a real phone |
+| 1 | 0.32 | **Reconstitution logic** (`js/reconstitute.js`): Strength after mixing = Amount of drug in the vial ÷ Final volume; Volume to draw up = Desired dose ÷ Strength after mixing; units g, mg, mcg, units; final volume from the label when the powder adds volume. Steps with a "why", a backwards check, ratio and proportion | Tests pass for every worked example |
+| 2 | 0.32 | **Reconstitution screen**: new Calculate chip, the student types the numbers from the label (the app never supplies a diluent, volume or dose), a "missing information" warning. "Which formula do I use?" learns the new paths | Works at 320 px, offline, both themes |
+| 3 | 0.33 | **Dilution logic and screen**: Stock strength × Stock volume = Final strength × Final volume, solved for whichever value is missing; percentages and ratio strengths; a part of the Convert or Reconstitution screen | Tests pass |
+| 4 | 0.33 | **Lessons 15 (Reconstitution) and 16 (Dilution)**, formulas, about 16 Draft questions in a new topic "Reconstitution and dilution" with fresh numbers and trap hints. Supabase update 004 (new topic) | Lessons render; questions pass the question checks |
+| 5 | 0.34 | **Training label drawings**: an SVG builder for fictional vials, ampoules, powders and diluents, always marked "Training only". Tap a part (name, strength, volume, diluent, expiry, batch) to see what it means | Labels readable on a small phone; text descriptions present |
+| 6 | 0.34 | **Syringe picture**: shows how far to fill for an answer (1, 3, 5, 10 and 20 ml syringes, insulin syringe in units). Added to the dose and reconstitution answers | Pictures match the answers in tests |
+| 7 | 0.35 | **Visual library**: new Learn chip "Visuals" with vials, ampoules, powders, syringes, giving sets and dosage forms; captions, text descriptions, review status. Stored in `data/visuals/` | Works offline; page stays light |
+| 8 | 0.35 | **Label-reading questions**: new question kind "label" (read the strength, the volume after mixing, the expiry) in Practice and Exam | Grader and tests updated |
+| 9 | 0.35 | **Safety checkpoints and review pack**: "stop and check" prompts in reconstitution answers; tutor and pharmacist review pack (PDF) for days 1 to 8; PRD and README updated | Pack sent; release checked on a real phone |
 
 **Carry-over: done in build 0.27.4** (saved items in Professional mode, WhatsApp sharing, optional daily study reminder). Still to slot in: achievements, mock papers (needs licensed past questions).
 
-## V2 Nursing and Pharmacy modes (builds 0.32 to 0.36)
+## V2 Nursing and Pharmacy modes (builds 0.36 to 0.40)
 Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacist reviewer agrees.
 
 | Day | Build | What gets built |
 |---|---|---|
-| 10 | 0.32 | Tag every lesson, formula, question and visual with its **disciplines** (all current content: nursing; shared items: nursing and pharmacy). Filters read the tag. Nothing changes for users yet |
-| 11 | 0.32 | **Discipline picker** at onboarding and on the Me screen; **switcher** in the header; active discipline kept on the phone |
-| 12 | 0.33 | **Progress, saved items and mistakes per discipline** on the phone; existing data moved to Nursing without loss |
-| 13 | 0.33 | **Supabase update 005**: discipline memberships, active discipline, a discipline column on results and saved items, with row-level security; backup and merge per discipline |
-| 14 | 0.34 | **Pharmacy home and tabs** (its own layout, not a copy of Nursing) |
-| 15 | 0.34 | **Pharmacy calculations 1**: percentage strength (weight in volume, weight in weight, volume in volume), ratio strength, quantity to dispense; tests |
-| 16 | 0.35 | **Pharmacy calculations 2**: alligation, dilution and concentration for pharmacy; tests |
-| 17 | 0.35 | **Pharmacy lessons and Draft questions** (calculations, dosage forms, prescription reading, labelling, medication safety) |
-| 18 | 0.36 | Full switching test (nothing mixes, Nursing unchanged), pharmacist review pack, brand name decision, docs updated |
+| 10 | 0.36 | Tag every lesson, formula, question and visual with its **disciplines** (all current content: nursing; shared items: nursing and pharmacy). Filters read the tag. Nothing changes for users yet |
+| 11 | 0.36 | **Discipline picker** at onboarding and on the Me screen; **switcher** in the header; active discipline kept on the phone |
+| 12 | 0.37 | **Progress, saved items and mistakes per discipline** on the phone; existing data moved to Nursing without loss |
+| 13 | 0.37 | **Supabase update 005**: discipline memberships, active discipline, a discipline column on results and saved items, with row-level security; backup and merge per discipline |
+| 14 | 0.38 | **Pharmacy home and tabs** (its own layout, not a copy of Nursing) |
+| 15 | 0.38 | **Pharmacy calculations 1**: percentage strength (weight in volume, weight in weight, volume in volume), ratio strength, quantity to dispense; tests |
+| 16 | 0.39 | **Pharmacy calculations 2**: alligation, dilution and concentration for pharmacy; tests |
+| 17 | 0.39 | **Pharmacy lessons and Draft questions** (calculations, dosage forms, prescription reading, labelling, medication safety) |
+| 18 | 0.40 | Full switching test (nothing mixes, Nursing unchanged), pharmacist review pack, brand name decision, docs updated |
 
 ## V2.5 Interactive Clinical Learning and Simulation (planned; days set when V2 is done)
 1. **Step engine** (`js/steps.js`), grown from the multi-step question code: scenario loading, steps, choices, ordering, numbers checked by the calculators, safety checkpoints, scoring, explained feedback, completion report. Multi-step questions move onto it.
@@ -68,6 +77,7 @@ Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacis
 - Move to a paid plan before a public launch
 
 ## Build history
+- 0.28 (10 Dec): design foundation (R1): design tokens, navy, blue and gold look, shared components, contrast tests, DESIGN_SYSTEM.md; unused files removed
 - 0.27.4 (9 Dec): Share on WhatsApp (calculator answers, practice and exam scores), optional daily study reminder (calendar event plus a note in the app), Saved in Professional mode
 - 0.27.1 to 0.27.3 (9 Dec): new logo and icons, navy and teal look, "Learn. Calculate. Practise."
 - **9 Dec: MVP declared complete; PRD v4 (multi-discipline direction, new version numbers, ICLS), ARCHITECTURE.md and CONTENT_GOVERNANCE.md added**

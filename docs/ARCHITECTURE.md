@@ -1,6 +1,6 @@
 # NurseDose GH: System Architecture
 
-**Version:** 1.0, 9 December 2026. Matches app build 0.27.
+**Version:** 1.1, 10 December 2026. Matches app build 0.28.
 **Purpose:** explain how the app is built today and how it grows into a multi-discipline platform without a rewrite.
 
 ---
@@ -21,6 +21,7 @@
 | Progress and saved items | `js/results.js`, `progress.js`, `saved.js`, `savedscreen.js` | Streak, readiness, topic accuracy, saved items, mistakes, stored on the phone |
 | Accounts and sync | `js/config.js` (publishable key only), `cloud.js`, `account.js` | Supabase over plain web requests; row-level security on every table |
 | Content | `data/lessons.json`, `formulas.json`, `sources.json`, `data/questions/*.json` | All teaching content as JSON, so content grows without new code |
+| Styling | `css/tokens.css`, `base.css`, `components.css`, `styles.css` | One set of design tokens (colours, type, spacing) for light and dark; rules in `docs/DESIGN_SYSTEM.md`, tested by `tests/tokens.test.js` |
 | Offline | `sw.js` (root) | Internet first for app files, saved copy offline; the version number goes up with each build |
 | Tests | `tests/*.test.js` | Run with Node: `for t in tests/*.test.js; do node $t; done` |
 
