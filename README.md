@@ -10,7 +10,7 @@ A mobile-first, offline-first web app (PWA) that teaches medication and drug cal
 
 Powered by FWXplus (Frameworks x+).
 
-**Build 0.27.4** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
+**Build 0.28** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
 
 ## What it does
 - **Which formula do I use?** answer two questions (or search) and the app names the formula and opens the right calculator.
@@ -45,11 +45,11 @@ The day-by-day build plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
 |---|---|
 | root | `index.html` (the app), `sw.js` (offline cache, must stay in the root), `manifest.json`, `.nojekyll`, `README.md` |
 | `js/` | Logic modules (calculator, iv, drip, weight, safedose, childdose, convert, grader, drills, results, saved, cloud) and screens. `config.js` holds the Supabase URL and the **publishable** key; the app needs it to load |
-| `css/` | `styles.css` |
+| `css/` | `tokens.css` (all colours and sizes), `base.css`, `components.css`, `styles.css` (screens). Rules in `docs/DESIGN_SYSTEM.md` |
 | `data/` | `formulas.json`, `lessons.json`, `sources.json`, and `questions/` (one file per topic) |
 | `icons/` | App icons and logo: `icon.svg` (app icon), `logo.svg` (full logo), PNG icons for phones (192, 512, maskable 512, iPhone 180) |
 | `tests/` | Automatic tests (run with Node) |
-| `docs/` | `PRD.md` (product requirements and status), `ROADMAP.md` (build plan and to-do list), `ARCHITECTURE.md` (how the app is built and how disciplines fit in), `CONTENT_GOVERNANCE.md` (how content is reviewed), `supabase/` (database setup and updates) |
+| `docs/` | `PRD.md` (product requirements and status), `ROADMAP.md` (build plan and to-do list), `ARCHITECTURE.md` (how the app is built and how disciplines fit in), `CONTENT_GOVERNANCE.md` (how content is reviewed), `DESIGN_SYSTEM.md` (colours, type, components), `UI_REDESIGN_PLAN.md` (redesign phases), `supabase/` (database setup and updates) |
 
 ## Run it
 - **Online:** turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
