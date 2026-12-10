@@ -1,0 +1,102 @@
+/* NurseDose GH - shared components: buttons, inputs, cards, chips, badges, tabs,
+   and the empty, error, loading and toast states. Screen-specific rules stay in css/styles.css. */
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit; font-weight: var(--weight-semibold);
+  min-height: 3rem; padding: 0 var(--space-4);
+  border-radius: var(--radius-button); cursor: pointer;
+}
+.primary, .btn-primary {
+  background: var(--color-primary); color: var(--color-on-primary);
+  border: 2px solid var(--color-primary);
+}
+.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.ghost, .btn-secondary {
+  background: var(--color-surface); color: var(--color-text-primary);
+  border: 2px solid var(--color-border);
+}
+.ghost:hover:not(:disabled), .btn-secondary:hover:not(:disabled) { border-color: var(--color-primary); }
+.btn-gold { background: var(--color-brand-gold); color: var(--color-on-gold); border: 2px solid var(--color-brand-gold); }
+.btn-danger { background: var(--color-surface); color: var(--color-danger-text); border: 2px solid var(--color-danger); }
+button:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Inputs ---------- */
+input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="search"],
+input[inputmode="decimal"], input[inputmode="numeric"], #fd-search, select, textarea {
+  width: 100%; min-height: 3rem; padding: var(--space-2) var(--space-3);
+  font: inherit; font-size: 1.1rem; color: var(--color-text-primary);
+  background: var(--color-surface); border: 2px solid var(--color-border-input); border-radius: var(--radius-input);
+}
+input[type="number"]:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="search"]:focus,
+input[inputmode="decimal"]:focus, input[inputmode="numeric"]:focus, #fd-search:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-primary);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--color-primary); }
+
+/* ---------- Cards ---------- */
+.card, .calc, .ref-card, .pm-card, .set-group, .set-profile, .ls-card, details.q, .pg-stat, .pg-where, .ex-confirm {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.card { padding: var(--space-5); }
+.card-soft { background: var(--color-surface-soft); border-color: transparent; box-shadow: none; }
+
+/* ---------- Chips (filters, section chips) ---------- */
+.chip {
+  min-height: var(--tap-min); padding: 0 var(--space-4);
+  background: var(--color-surface); color: var(--color-text-primary);
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-pill);
+  font-weight: var(--weight-semibold); font-size: var(--text-sm);
+}
+.chip[aria-pressed="true"], a.chip[aria-current="page"] {
+  background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: .25rem;
+  padding: .1rem .55rem; border-radius: var(--radius-pill);
+  font-size: var(--text-xs); font-weight: var(--weight-bold); line-height: 1.5;
+  background: var(--color-surface-soft); color: var(--color-heading);
+}
+.badge-gold { background: var(--color-brand-gold); color: var(--color-on-gold); }
+.badge-teal { background: transparent; color: var(--color-success-text); border: 1.5px solid currentColor; }
+.badge-danger { background: transparent; color: var(--color-danger-text); border: 1.5px solid currentColor; }
+.badge-count { min-width: 1.35rem; justify-content: center; background: var(--color-danger); color: #FFFFFF; }
+
+/* ---------- Tabs ---------- */
+.tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--color-border); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs [role="tab"] {
+  min-height: var(--tap-min); padding: 0 var(--space-3); background: transparent; border: 0; border-radius: 0;
+  border-bottom: 3px solid transparent; color: var(--color-text-secondary); font-weight: var(--weight-semibold); white-space: nowrap;
+}
+.tabs [role="tab"][aria-selected="true"] { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+/* ---------- States: empty, error, loading, toast ---------- */
+.empty-state, .error-state {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2);
+  padding: var(--space-6) var(--space-4); border-radius: var(--radius-card);
+  background: var(--color-surface); border: 1px dashed var(--color-border-input); color: var(--color-text-secondary);
+}
+.empty-state strong, .error-state strong { color: var(--color-heading); font-size: var(--text-lg); }
+.error-state { border: 1px solid var(--color-danger); background: var(--color-danger-tint); }
+.error-state strong { color: var(--color-danger-text); }
+
+.skeleton {
+  display: block; min-height: 1rem; border-radius: var(--radius-button);
+  background: linear-gradient(90deg, var(--color-border) 25%, var(--color-surface-soft) 50%, var(--color-border) 75%);
+  background-size: 200% 100%; animation: skeleton 1.2s ease-in-out infinite;
+}
+@keyframes skeleton { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(5rem + env(safe-area-inset-bottom)); z-index: 60;
+  transform: translateX(-50%); max-width: min(92vw, 28rem);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-button);
+  background: var(--color-primary-navy); color: #FFFFFF; box-shadow: var(--shadow-raised); font-weight: var(--weight-semibold);
+}
+@media (prefers-color-scheme: dark) { .toast { background: var(--color-surface-soft); color: var(--color-text-primary); } }

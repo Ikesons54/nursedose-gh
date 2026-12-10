@@ -1,0 +1,132 @@
+/* NurseDose GH - design tokens (Visual Design System v1.0).
+   The only file that defines colours, type sizes, spacing, corner rounding and shadows.
+   Light theme first, then dark (follows the phone setting).
+   Every colour pair used for text is checked for contrast by tests/tokens.test.js. */
+:root {
+  color-scheme: light dark;
+
+  /* Brand palette (spec 3.2) */
+  --color-primary-navy: #09264C;
+  --color-deep-navy: #061B36;
+  --color-primary-blue: #1769E0;
+  --color-bright-blue: #287CF0;
+  --color-light-blue: #EAF2FF;
+  --color-brand-gold: #F6C445;
+  --color-medical-teal: #12A889;
+  --color-accent-purple: #8055D9;
+  --color-danger: #D94343;
+  --color-warning: #D58B19;
+
+  /* Roles: what screens use */
+  --color-background: #F5F8FD;      /* page */
+  --color-surface: #FFFFFF;         /* cards, bars */
+  --color-surface-soft: #EAF2FF;    /* selected cards, soft panels */
+  --color-border: #E1E8F2;          /* dividers, card edges */
+  --color-border-input: #71839C;    /* input outlines: 3:1 against white */
+  --color-text-primary: #15243B;
+  --color-text-secondary: #5D6B82;  /* spec #65748B darkened slightly to pass 4.5:1 on the page */
+  --color-heading: #09264C;
+  --color-primary: #1769E0;         /* buttons, active states, links */
+  --color-primary-hover: #1259C4;
+  --color-on-primary: #FFFFFF;
+  --color-on-gold: #09264C;
+  --color-focus: #1769E0;
+  --color-success: #12A889;         /* fills and icons */
+  --color-success-text: #0B7F69;    /* teal text that passes 4.5:1 */
+  --color-danger-text: #B3261E;
+  --color-warning-text: #9A5B00;
+  --color-warning-bg: #FFF4D6;
+  --color-selected-bg: rgba(23, 105, 224, .10);
+  --color-selected-bg-strong: rgba(23, 105, 224, .16);
+  --color-gold-tint: rgba(246, 196, 69, .16);
+  --color-danger-tint: rgba(217, 67, 67, .08);
+  --color-scrim: rgba(6, 27, 54, .55);
+
+  /* Typography: the phone's own font (fast, offline, familiar) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-root: 17px;
+  --text-xs: .72rem;    /* small metadata */
+  --text-sm: .85rem;    /* supporting text */
+  --text-md: 1rem;      /* body */
+  --text-lg: 1.15rem;   /* card heading */
+  --text-xl: 1.35rem;   /* section heading */
+  --text-2xl: 1.75rem;  /* page title */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --line-height: 1.5;
+
+  /* Spacing (4 px steps at a 16 px root) */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Shape and depth */
+  --radius-card: 16px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(9, 38, 76, .06);
+  --shadow-raised: 0 8px 28px rgba(9, 38, 76, .12);
+
+  /* Layout */
+  --content-max: 34rem;
+  --tap-min: 2.75rem;
+
+  /* Breakpoints, for reference (CSS variables cannot be used inside media queries):
+     small phone 320-480, large phone 481-767, tablet 768-1023, desktop 1024-1439, wide 1440+ */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0B1F3A;
+    --color-surface: #10294A;
+    --color-surface-soft: #16345C;
+    --color-border: #22405F;
+    --color-border-input: #6A84A0;
+    --color-text-primary: #E8F0F6;
+    --color-text-secondary: #A6B8C6;
+    --color-heading: #CFE0FF;
+    --color-primary: #5B9BFF;
+    --color-primary-hover: #8DB8FF;
+    --color-on-primary: #061B36;
+    --color-focus: #8DB8FF;
+    --color-success: #3FD0B0;
+    --color-success-text: #3FD0B0;
+    --color-danger-text: #FF8A80;
+    --color-warning-text: #F2C14E;
+    --color-warning-bg: #3A2E0E;
+    --color-selected-bg: rgba(91, 155, 255, .16);
+    --color-selected-bg-strong: rgba(91, 155, 255, .24);
+    --color-gold-tint: rgba(246, 196, 69, .14);
+    --color-danger-tint: rgba(255, 138, 128, .10);
+    --color-scrim: rgba(0, 0, 0, .6);
+    --shadow-card: 0 4px 18px rgba(0, 0, 0, .25);
+    --shadow-raised: 0 8px 28px rgba(0, 0, 0, .4);
+  }
+}
+
+@media (min-width: 768px) {
+  :root { --font-size-root: 16px; }
+}
+
+/* Older names used across css/styles.css. They point at the tokens above, so the
+   whole app follows the design system. New code uses the --color-* names. */
+:root {
+  --green: var(--color-primary);
+  --green-dark: var(--color-primary-navy);
+  --teal: var(--color-success);
+  --gold: var(--color-brand-gold);
+  --paper: var(--color-background);
+  --card: var(--color-surface);
+  --ink: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --error: var(--color-danger-text);
+  --line: var(--color-border);
+  --warn-bg: var(--color-warning-bg);
+}
