@@ -70,6 +70,7 @@ Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacis
 - Question style, level and lesson order to match Ghana class tests; common drop factors; ward drugs and strengths
 - Midwifery calculators (for example expected delivery date), only if tutors want them
 - Reference cards from the Ghana STG and Essential Medicines List, after clinician review and a reuse check
+- Current reading lists with editions from Ghana nursing, midwifery, pharmacy and laboratory schools (the pasted list has old editions, for example Myles 2003), and the official Pharmacy Council practice standards document (new)
 
 ## You do (Supabase dashboard, see `docs/supabase/README.md`)
 - Set the Site URL and Redirect URL to the live app address
