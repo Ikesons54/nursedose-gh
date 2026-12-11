@@ -47,7 +47,7 @@
 
 **R3 (planned):** create `js/home.js`, `tests/home.test.js`; change `index.html`, `js/menu.js`, `js/app.js`, `js/progress.js` (read-only use of its numbers), `sw.js`.
 
-**R5 and R6 (built 11 December 2026):** changed `css/layout.css` (new "Learning screens" section at the end, so `css/styles.css` stays as it was; old colour names replaced), `index.html` (Simulation Lab screen, version 0.31), `js/menu.js` (Simulation Lab route, students, Learn tab), `js/intro.js` (Dosi on the Simulation Lab page), `sw.js` (v31), `tests/tokens.test.js` (two new contrast pairs), `tests/shell.test.js` (version); created `tests/learnlayout.test.js`. `js/mascot.js` needed no change. The calculation engine, learning logic, user data and content were not touched.
+**R5 and R6 (built 11 December 2026):** changed `css/layout.css` (new "Learning screens" section at the end, so `css/styles.css` stays as it was; old colour names replaced), `index.html` (Simulation Lab screen, version 0.31), `js/menu.js` (Simulation Lab route, students, Learn tab), `js/intro.js` (Dosi on the Simulation Lab page), `sw.js` (v31), `tests/tokens.test.js` (two new contrast pairs), `tests/shell.test.js` (version); created `tests/learnlayout.test.js`. On 12 December the About and safety page was updated to the v4 vision and safety points, and `js/discipline.js`, `js/intro.js` and `manifest.json` now say when each discipline is coming (service worker v31b). `js/mascot.js` needed no change. The calculation engine, learning logic, user data and content were not touched.
 
 **R6 checks:** all test files pass; every screen has one focusable title, a route and real links; the live app was checked at phone, tablet and desktop widths. Dark mode is covered by the contrast tests in both themes.
 

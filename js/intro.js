@@ -11,9 +11,9 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var ROLES = [
-    { value: 'student', title: 'Student', text: 'Nursing, medicine or pharmacy student. Includes practice mode and the question bank.' },
+    { value: 'student', title: 'Student', text: 'Nursing, midwifery or community health nursing student. Includes practice mode and the question bank.' },
     { value: 'professional', title: 'Nurse or doctor', text: 'Professional mode. Calculators, formulas and sources, without the practice screens.' },
-    { value: 'pharmacy', title: 'Pharmacy', text: 'Coming soon.', disabled: true }
+    { value: 'pharmacy', title: 'Pharmacy', text: 'Pharmacy mode is coming in version 2.', disabled: true }
   ];
 
   /* ---------- mode label in the header and menu ---------- */

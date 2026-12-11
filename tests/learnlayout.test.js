@@ -105,6 +105,25 @@ test('answers: right is teal, wrong is red, and each has a word, not colour alon
   assert.ok(/Correct/.test(words));
 });
 
+test('About and safety: the vision, the roadmap and every safety point are shown', () => {
+  const start = html.indexOf('data-view="about"');
+  const sec = html.slice(start, html.indexOf('</section>', start));
+  assert.ok(/One platform\. Multiple disciplines\. Connected healthcare learning\./.test(sec), 'no vision line');
+  ['Version 1.5', 'Version 2:', 'Version 2.5', 'Version 3', 'Version 4', 'Version 5'].forEach(v => assert.ok(sec.includes(v), 'roadmap misses ' + v));
+  // the original safety wording stays, word for word
+  assert.ok(sec.includes('This app is a study aid. Always check doses with your tutor and your hospital’s protocol before giving any medicine.'));
+  assert.ok(/never suggests a dose, a safe range, a diluent or a volume/.test(sec), 'no "you type the numbers" point');
+  assert.ok(/stores no patient information/.test(sec), 'no patient-data point');
+  assert.ok(/Training only/.test(sec), 'no training-label point');
+  assert.ok(/Three levels of learning/.test(sec) && /never proof of competence or a certificate/.test(sec), 'no three-levels note (PRD 5C)');
+});
+
+test('the discipline menu says when each discipline is coming', () => {
+  const src = read('js/discipline.js');
+  assert.ok(/pharmacy[^\n]*Coming in version 2'/.test(src));
+  assert.ok(/midwifery[^\n]*Coming in version 4'/.test(src));
+});
+
 test('the version shown in the app matches the service worker', () => {
   const sv = (sw.match(/nursedose-v(\d+)/) || [])[1];
   const shown = (html.match(/· v0\.(\d+)<\/span>/g) || []).map(x => x.match(/v0\.(\d+)/)[1]);

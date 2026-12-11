@@ -1,9 +1,8 @@
 /* NurseDose GH - service worker.
    Saves the app on the phone so it works without internet.
    Serves the saved copy straight away, then quietly updates it when online.
-   Change VERSION with every push: a new VERSION is how open apps (including ones on a home screen)
-   learn that an update is ready and refresh themselves (see js/pwa.js). */
-var VERSION = 'nursedose-v31-1';
+   To force everyone onto new files, change VERSION. */
+var VERSION = 'nursedose-v31b';
 var ASSETS = [
   './',
   'index.html',
