@@ -1,6 +1,6 @@
 # NurseDose GH: Design System
 
-**Version:** 1.0, build 0.28 (10 December 2026). Implements the approved *Visual Design System & UI Implementation Specification v1.0* (Concept B, community-first, learning-balanced).
+**Version:** 1.1, build 0.29 (11 December 2026). Implements the approved *Visual Design System & UI Implementation Specification v1.0* (Concept B, community-first, learning-balanced).
 
 ## 1. Files
 | File | What it holds | Rule |
@@ -9,8 +9,9 @@
 | `css/base.css` | Page basics: reset, typography, links, focus outline, screen-reader text, reduced motion | No screen-specific rules |
 | `css/components.css` | Shared parts: buttons, inputs, cards, chips, badges, tabs, empty, error, loading and toast states | Reuse these before writing new styles |
 | `css/styles.css` | Screen-specific layout only | Uses tokens; never sets its own colours |
+| `css/layout.css` | App shell: sidebar rail and full sidebar, top bar actions, search panel, pop-up menus | Uses tokens; loads last |
 
-The four files load in that order in `index.html`. Older names in `styles.css` (`--green`, `--paper`, `--ink`, `--muted`, `--line`, `--card`, `--gold`, `--error`) are aliases defined at the end of `tokens.css`. New code uses the `--color-*` names; the aliases are retired screen by screen.
+The five files load in that order in `index.html`. Older names in `styles.css` (`--green`, `--paper`, `--ink`, `--muted`, `--line`, `--card`, `--gold`, `--error`) are aliases defined at the end of `tokens.css`. New code uses the `--color-*` names; the aliases are retired screen by screen.
 
 ## 2. Colours
 | Token | Light | Dark | Use |
@@ -59,7 +60,7 @@ The four files load in that order in `index.html`. Older names in `styles.css` (
 | States | `.empty-state`, `.error-state`, `.skeleton` (loading), `.toast` |
 
 ## 6. Breakpoints
-Small phone 320 to 480 px · large phone 481 to 767 px · tablet 768 to 1023 px · desktop 1024 to 1439 px · wide 1440 px and up. Build 0.28 keeps the phone layout everywhere; the sidebar and columns arrive in phase R2.
+Small phone 320 to 480 px · large phone 481 to 767 px · tablet 768 to 1023 px · desktop 1024 to 1439 px · wide 1440 px and up. Build 0.29 (R2): phones use the header and bottom tabs; from 640 px a slim sidebar rail replaces the bottom tabs; from 1024 px the full sidebar shows and content widens to 48 rem. The rail starts at 640 px (not 768 px) so large phones in landscape get it too. Layout rules are in `css/layout.css`.
 
 ## 7. Dark mode
 The app already followed the phone's dark setting, so dark values are part of every token. Every text pair is tested at 4.5 to 1 and every outline at 3 to 1 in both themes (`tests/tokens.test.js`).

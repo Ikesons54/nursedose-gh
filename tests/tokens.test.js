@@ -88,23 +88,23 @@ test('the approved brand colours are kept', () => {
 
 test('every var(--name) used in the CSS is defined in tokens.css', () => {
   const defined = new Set(Object.keys(vars(tokens)));
-  ['base.css', 'components.css', 'styles.css', 'tokens.css'].forEach(file => {
+  ['base.css', 'components.css', 'styles.css', 'layout.css', 'tokens.css'].forEach(file => {
     const used = css(file).match(/var\(--[a-z0-9-]+/g) || [];
     used.forEach(u => assert.ok(defined.has(u.slice(4)), file + ' uses ' + u.slice(4) + ', which is not defined'));
   });
 });
 
 test('colours are only set in tokens.css', () => {
-  ['base.css', 'components.css', 'styles.css'].forEach(file => {
+  ['base.css', 'components.css', 'styles.css', 'layout.css'].forEach(file => {
     const src = css(file).replace(/\/\*[\s\S]*?\*\//g, '');
     const found = (src.match(/#[0-9A-Fa-f]{6}\b/g) || []).filter(h => h.toUpperCase() !== '#FFFFFF');
     assert.deepStrictEqual(found, [], file + ' sets its own colours: ' + found.join(', '));
   });
 });
 
-test('index.html loads the four stylesheets in order', () => {
+test('index.html loads the five stylesheets in order', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const order = ['css/tokens.css', 'css/base.css', 'css/components.css', 'css/styles.css'].map(f => html.indexOf(f));
+  const order = ['css/tokens.css', 'css/base.css', 'css/components.css', 'css/styles.css', 'css/layout.css'].map(f => html.indexOf(f));
   order.forEach(i => assert.ok(i > 0));
   assert.deepStrictEqual(order.slice().sort((a, b) => a - b), order);
 });
