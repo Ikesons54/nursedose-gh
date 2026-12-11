@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/layout.css">
   <script>try{var m=localStorage.getItem('nd_mode');document.documentElement.setAttribute('data-mode',m==='professional'?'professional':'student');if(sessionStorage.getItem('nd_splash'))document.documentElement.className+=' no-splash'}catch(e){document.documentElement.setAttribute('data-mode','student')}</script>
 </head>
 <body>
@@ -49,6 +50,15 @@
   </div>
   <div id="onboarding" class="ob" role="dialog" aria-modal="true" aria-labelledby="ob-title" hidden></div>
 
+  <aside id="sidebar" class="sidebar" aria-label="App sidebar">
+    <a class="side-brand" href="#calculator" aria-label="NurseDose GH home">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <span class="side-name">NurseDose GH</span>
+    </a>
+    <nav id="sidebar-nav" class="side-nav" aria-label="Main"></nav>
+    <p class="side-foot">Powered by FWXplus</p>
+  </aside>
+
   <header class="bar">
     <div class="top">
       <button id="menuBtn" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
@@ -56,6 +66,17 @@
       </button>
       <img class="app-logo" src="icons/icon.svg" alt="" width="36" height="36" style="display:block;width:2.2rem;height:2.2rem;flex:none">
       <span class="name">NurseDose GH</span>
+      <div class="top-actions">
+        <div class="pop-wrap">
+          <button id="disciplineBtn" class="pill-btn" type="button" aria-controls="disciplineMenu"></button>
+          <div id="disciplineMenu" class="popover" role="group" aria-label="Discipline" hidden></div>
+        </div>
+        <button id="searchBtn" class="icon-btn search-btn" type="button" aria-label="Search"></button>
+        <div class="pop-wrap account-wrap">
+          <button id="accountBtn" class="icon-btn" type="button" aria-label="Account menu" aria-controls="accountMenu"></button>
+          <div id="accountMenu" class="popover popover-end" role="group" aria-label="Account menu" hidden></div>
+        </div>
+      </div>
     </div>
     <nav id="tabchips" class="tab-chips" aria-label="Sections" hidden></nav>
   </header>
@@ -902,8 +923,8 @@
         <p>The formulas, lessons and practice questions were reviewed by a nursing tutor and a pharmacist (December 2026). New content shows a <strong>Draft</strong> label until it is reviewed.</p>
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
-      <p class="brand">Powered by FWXplus <span class="build">· v0.28</span></p>
-      <p class="muted">Version 0.28 (New look: navy, blue and gold design system)</p>
+      <p class="brand">Powered by FWXplus <span class="build">· v0.29</span></p>
+      <p class="muted">Version 0.29 (App shell: sidebar, search, Home tab, discipline menu)</p>
     </section>
   </main>
 
@@ -911,10 +932,11 @@
 
   <footer>
     <p class="note">For learning only. Always check doses with your tutor and your hospital’s protocol.</p>
-    <p class="brand">Powered by FWXplus <span class="build">· v0.28</span></p>
+    <p class="brand">Powered by FWXplus <span class="build">· v0.29</span></p>
   </footer>
 
   <script src="js/mode.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/config.js"></script>
   <script src="js/results.js"></script>
   <script src="js/saved.js"></script>
@@ -953,6 +975,9 @@
   <script src="js/account.js"></script>
   <script src="js/me.js"></script>
   <script src="js/menu.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/discipline.js"></script>
+  <script src="js/search.js"></script>
   <script src="js/intro.js"></script>
   <script src="js/pwa.js"></script>
 </body>
