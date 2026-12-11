@@ -22,7 +22,7 @@
   document.addEventListener('DOMContentLoaded', removeDoubles);
   var mode = NS.mode;
 
-  // Every screen. tab = which tab it belongs to (home holds Progress, Saved and Mistakes until the dashboard arrives in R3). chip = its label in the chips row.
+  // Every screen. tab = which tab it belongs to (home holds the dashboard, Progress, Saved and Mistakes). chip = its label in the chips row.
   // chipOf = a hidden route that lights up another route's chip. sub = a screen inside Me.
   var ROUTES = [
     { id: 'calculator', chip: 'Dose', view: 'calculator', tab: 'calc' },
@@ -48,6 +48,7 @@
     { id: 'practice-iv', view: 'practice', tab: 'practice', filter: 'iv', chipOf: 'practice', modes: ['student'] },
     { id: 'practice-child', view: 'practice', tab: 'practice', filter: 'child', chipOf: 'practice', modes: ['student'] },
 
+    { id: 'home', chip: 'Home', view: 'home', tab: 'home', modes: ['student'] },
     { id: 'progress', chip: 'Progress', view: 'progress', tab: 'home', modes: ['student'] },
     { id: 'saved', chip: 'Saved', view: 'saved', tab: 'home', modes: ['student'] },
     { id: 'mistakes', chip: 'Mistakes', view: 'mistakes', tab: 'home', modes: ['student'] },
@@ -90,7 +91,8 @@
   function allowed(x) { return mode.allowed(x, mode.get()); }
   function rebuildRoutes() {
     routes = {};
-    ROUTES.filter(allowed).forEach(function (r) { routes[r.id] = r; });
+    // a route needs its screen in index.html; skip it if an older cached page lacks it
+    ROUTES.filter(allowed).forEach(function (r) { if (document.querySelector('[data-view="' + r.view + '"]')) routes[r.id] = r; });
   }
   function tabsNow() { return TABS.filter(allowed); }
   function chipId(r) { return r.chipOf || r.id; }
@@ -221,10 +223,10 @@
   }
 
   /* ---------- showing a screen ---------- */
-  var HOOKS = { 'practice-mode': 'practice', exam: 'exam', lessons: 'lessons', finder: 'finderScreen', progress: 'progress', saved: 'savedScreen', mistakes: 'mistakesScreen', account: 'account', me: 'me' };
+  var HOOKS = { home: 'home', 'practice-mode': 'practice', exam: 'exam', lessons: 'lessons', finder: 'finderScreen', progress: 'progress', saved: 'savedScreen', mistakes: 'mistakesScreen', account: 'account', me: 'me' };
 
   function showRoute(id, force) {
-    var r = routes[id] || routes.calculator;
+    var r = routes[id] || routes.home || routes.calculator;
     if (r.id === currentId && !force) return;
     currentId = r.id;
     if (!r.sub && r.chip) lastInTab[r.tab] = r.id;
@@ -237,7 +239,7 @@
     markCurrent();
 
     var name = r.chip || ({ progress: 'My progress', me: 'Me', account: 'Account', sources: 'Sources', install: 'Install the app', about: 'About and safety' })[r.id] || '';
-    document.title = r.id === 'calculator' ? 'NurseDose GH' : name + ' | NurseDose GH';
+    document.title = (r.id === 'calculator' || r.id === 'home') ? 'NurseDose GH' : name + ' | NurseDose GH';
 
     if (r.filter && NS.questions) NS.questions.setFilter(r.filter);
     var hook = HOOKS[r.view];
@@ -281,7 +283,7 @@
   mode.onChange(function () {
     rebuildRoutes();
     buildTabbar();
-    if (routes[currentId]) showRoute(currentId, true); else go('calculator');
+    if (routes[currentId]) showRoute(currentId, true); else go(routes.home ? 'home' : 'calculator');
   });
 
   rebuildRoutes();

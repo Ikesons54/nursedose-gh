@@ -2,7 +2,7 @@
    Saves the app on the phone so it works without internet.
    Serves the saved copy straight away, then quietly updates it when online.
    To force everyone onto new files, change VERSION. */
-var VERSION = 'nursedose-v29';
+var VERSION = 'nursedose-v30';
 var ASSETS = [
   './',
   'index.html',
@@ -31,7 +31,7 @@ var ASSETS = [
   'js/exam.js',
   'js/lessons.js',
   'js/sources.js',
-  'js/progress.js', 'js/savedscreen.js',
+  'js/progress.js', 'js/home.js', 'js/savedscreen.js',
   'js/account.js',
   'js/me.js',
   'js/icons.js', 'js/menu.js', 'js/shell.js', 'js/discipline.js', 'js/search.js',
