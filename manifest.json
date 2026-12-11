@@ -1,7 +1,7 @@
 {
   "name": "NurseDose GH",
   "short_name": "NurseDose",
-  "description": "A mobile-first nursing education platform for Ghanaian nursing and midwifery students.",
+  "description": "A mobile-first healthcare learning platform for Ghana, starting with medication calculations for nursing and midwifery students.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

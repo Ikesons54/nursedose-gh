@@ -5,9 +5,9 @@
   var NS = window.NurseDose = window.NurseDose || {};
   var DISCIPLINES = [
     { id: 'nursing', label: 'Nursing', ready: true },
-    { id: 'pharmacy', label: 'Pharmacy', ready: false },
-    { id: 'midwifery', label: 'Midwifery', ready: false },
-    { id: 'laboratory', label: 'Laboratory', ready: false }
+    { id: 'pharmacy', label: 'Pharmacy', ready: false, when: 'Coming in version 2' },
+    { id: 'midwifery', label: 'Midwifery', ready: false, when: 'Coming in version 4' },
+    { id: 'laboratory', label: 'Laboratory', ready: false, when: 'Coming in version 4' }
   ];
   var btn = document.getElementById('disciplineBtn');
   var panel = document.getElementById('disciplineMenu');
@@ -34,7 +34,7 @@
     b.appendChild(name);
     var note = document.createElement('span');
     note.className = 'pop-note';
-    note.textContent = d.ready ? 'Selected' : 'Coming later';
+    note.textContent = d.ready ? 'Selected' : (d.when || 'Coming later');
     b.appendChild(note);
     panel.appendChild(b);
   });
