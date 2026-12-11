@@ -284,7 +284,8 @@
   mode.onChange(function () {
     rebuildRoutes();
     buildTabbar();
-    if (routes[currentId]) showRoute(currentId, true); else go(routes.home ? 'home' : 'calculator');
+    // Switching mode opens the new mode's landing screen: Home for a student, Calculate for a professional.
+    go(routes.home ? 'home' : 'calculator');
   });
 
   rebuildRoutes();
