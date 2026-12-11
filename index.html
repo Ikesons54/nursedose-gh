@@ -93,6 +93,12 @@
   </nav>
 
   <main>
+    <!-- Home dashboard (students) -->
+    <section id="view-home" data-view="home" hidden>
+      <h1 class="view-title" tabindex="-1">Home</h1>
+      <div id="home-root"></div>
+    </section>
+
     <!-- Me (settings list) -->
     <section id="view-me" data-view="me" hidden>
       <h1 class="view-title" tabindex="-1">Me</h1>
@@ -923,8 +929,8 @@
         <p>The formulas, lessons and practice questions were reviewed by a nursing tutor and a pharmacist (December 2026). New content shows a <strong>Draft</strong> label until it is reviewed.</p>
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
-      <p class="brand">Powered by FWXplus <span class="build">· v0.29</span></p>
-      <p class="muted">Version 0.29 (App shell: sidebar, search, Home tab, discipline menu)</p>
+      <p class="brand">Powered by FWXplus <span class="build">· v0.30</span></p>
+      <p class="muted">Version 0.30 (Home dashboard)</p>
     </section>
   </main>
 
@@ -932,7 +938,7 @@
 
   <footer>
     <p class="note">For learning only. Always check doses with your tutor and your hospital’s protocol.</p>
-    <p class="brand">Powered by FWXplus <span class="build">· v0.29</span></p>
+    <p class="brand">Powered by FWXplus <span class="build">· v0.30</span></p>
   </footer>
 
   <script src="js/mode.js"></script>
@@ -971,6 +977,7 @@
   <script src="js/formulas.js"></script>
   <script src="js/sources.js"></script>
   <script src="js/progress.js"></script>
+  <script src="js/home.js"></script>
   <script src="js/savedscreen.js"></script>
   <script src="js/account.js"></script>
   <script src="js/me.js"></script>
