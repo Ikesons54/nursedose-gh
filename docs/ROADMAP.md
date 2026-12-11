@@ -1,5 +1,5 @@
 # NurseDose GH: build plan and to-do list
-Updated 11 December 2026. App build 0.30. Product detail and status live in `docs/PRD.md` (v4).
+Updated 11 December 2026. App build 0.30; V1.5 Day 1 done. Product detail and status live in `docs/PRD.md` (v4).
 
 ## Where we are
 - **The MVP is complete.** Build 0.27 is live and matches the repository (checked 9 December 2026).
@@ -18,7 +18,7 @@ Updated 11 December 2026. App build 0.30. Product detail and status live in `doc
 ## V1.5 Visual learning and reconstitution (after the redesign, builds 0.32 to 0.35)
 | Day | Build | What gets built | Done when |
 |---|---|---|---|
-| 1 | 0.32 | **Reconstitution logic** (`js/reconstitute.js`): Strength after mixing = Amount of drug in the vial ÷ Final volume; Volume to draw up = Desired dose ÷ Strength after mixing; units g, mg, mcg, units; final volume from the label when the powder adds volume. Steps with a "why", a backwards check, ratio and proportion | Tests pass for every worked example |
+| 1 | 0.32 | **Reconstitution logic** (`js/reconstitute.js`): Strength after mixing = Amount of drug in the vial ÷ Final volume; Volume to draw up = Desired dose ÷ Strength after mixing; units g, mg, mcg, units; final volume from the label when the powder adds volume. Steps with a "why", a backwards check, ratio and proportion | Tests pass for every worked example. **Done 11 Dec** (`js/reconstitute.js`, `tests/reconstitute.test.js`, 18 checks; no screen yet) |
 | 2 | 0.32 | **Reconstitution screen**: new Calculate chip, the student types the numbers from the label (the app never supplies a diluent, volume or dose), a "missing information" warning. "Which formula do I use?" learns the new paths | Works at 320 px, offline, both themes |
 | 3 | 0.33 | **Dilution logic and screen**: Stock strength × Stock volume = Final strength × Final volume, solved for whichever value is missing; percentages and ratio strengths; a part of the Convert or Reconstitution screen | Tests pass |
 | 4 | 0.33 | **Lessons 15 (Reconstitution) and 16 (Dilution)**, formulas, about 16 Draft questions in a new topic "Reconstitution and dilution" with fresh numbers and trap hints. The new question kinds are added to `js/qkinds.js` and `js/drills.js`, so the topic gets Easy, Intermediate and Difficult levels, fresh numbers, timed challenges and Mastery mode, as the reviewers asked. Supabase update 004 (new topic) | Lessons render; questions pass the question checks; the topic works in every practice style |
@@ -78,6 +78,7 @@ Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacis
 - Move to a paid plan before a public launch
 
 ## Build history
+- 0.32 in progress (11 Dec): V1.5 Day 1, reconstitution logic and tests (not on screen until Day 2)
 - 0.30 (11 Dec): Home dashboard (R3): welcome, continue learning, quick access, real progress tiles with empty states; students open on Home
 - 0.29 (11 Dec): app shell (R2): desktop sidebar, slim rail on tablets, top bar with search, discipline menu (Nursing only, others shown as coming later) and account menu, Home tab replaces Progress tab, reference register added
 - 0.28 (10 Dec): design foundation (R1): design tokens, navy, blue and gold look, shared components, contrast tests, DESIGN_SYSTEM.md; unused files removed
