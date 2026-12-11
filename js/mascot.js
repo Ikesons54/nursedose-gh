@@ -1,5 +1,7 @@
 /* NurseDose GH - "Dosi", the app mascot. An original character drawn as SVG (no image files needed).
-   Moods: 'wave' (waves hello), 'calm' (just floats and blinks). */
+   Moods: 'wave' (waves hello), 'calm' (just floats and blinks).
+   Tap Dosi (every mascot except the opening splash; pass { tap: false } to turn it off) and Dosi reacts: a hop, a spin or a squish, and says a short study tip.
+   The tips never give a dose, a range or a diluent. Five quick taps make Dosi dizzy. */
 (function () {
   window.NurseDose = window.NurseDose || {};
   var count = 0;
@@ -27,12 +29,70 @@
 '</g></svg>';
   }
 
+  var TIPS = [
+    'Hi, I’m Dosi! Ready to practise?',
+    'Write the formula in words first.',
+    'Check your units before you calculate.',
+    'Slow and steady wins the exam.',
+    'Does your answer look sensible? Check it backwards.',
+    'Never guess a dose. Check your guideline or ask your tutor.',
+    'One small practice set a day adds up.',
+    'Tap me again!'
+  ];
+  var MOVES = ['hop', 'spin', 'squish'];
+
+  // Pure and testable: each tap returns { move, text }. Five taps within 3 seconds make Dosi dizzy.
+  function reactor() {
+    var n = 0, times = [];
+    return function tap(now) {
+      times.push(now);
+      while (times.length && now - times[0] > 3000) times.shift();
+      if (times.length >= 5) { times = []; return { move: 'dizzy', text: 'Whoa, I’m dizzy! Give me a second.' }; }
+      var r = { move: MOVES[n % MOVES.length], text: TIPS[n % TIPS.length] };
+      n++;
+      return r;
+    };
+  }
+
+  function makeTappable(container) {
+    var react = reactor(), bubble = null, hideTimer = null;
+    container.classList.add('tappable');
+    container.setAttribute('role', 'button');
+    container.setAttribute('tabindex', '0');
+    container.setAttribute('aria-label', 'Dosi. Tap for a study tip.');
+    function act() {
+      var r = react(Date.now());
+      var cls = 'react-' + r.move;
+      container.classList.remove('react-hop', 'react-spin', 'react-squish', 'react-dizzy');
+      void container.offsetWidth;                       // restart the animation
+      container.classList.add(cls);
+      if (!bubble) {
+        bubble = document.createElement('div');
+        bubble.className = 'mascot-bubble';
+        bubble.setAttribute('role', 'status');
+        container.appendChild(bubble);
+      }
+      bubble.textContent = r.text;
+      bubble.hidden = false;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { bubble.hidden = true; }, 3200);
+    }
+    container.addEventListener('click', act);
+    container.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); }
+    });
+    container.addEventListener('animationend', function (e) {
+      if (/^m-react/.test(e.animationName)) container.classList.remove('react-hop', 'react-spin', 'react-squish', 'react-dizzy');
+    });
+  }
+
   // Put the mascot inside a container. The markup is fixed text written above, never user input.
-  function mount(container, mood, sizeClass) {
+  function mount(container, mood, sizeClass, options) {
     if (!container) return;
     container.className = (container.className ? container.className + ' ' : '') + 'mascot ' + (mood === 'wave' ? 'wave ' : '') + (sizeClass || '');
     container.innerHTML = svg(mood);
+    if (!(options && options.tap === false) && sizeClass !== 'mascot-xl') makeTappable(container);   // tappable everywhere except the opening splash
   }
 
-  window.NurseDose.mascot = { svg: svg, mount: mount };
+  window.NurseDose.mascot = { svg: svg, mount: mount, reactor: reactor };
 })();
