@@ -33,7 +33,7 @@
 .pop-item:hover:not(:disabled) { background: var(--color-selected-bg); }
 .pop-item[aria-current="true"] { font-weight: 700; color: var(--color-primary); }
 .pop-item:disabled { color: var(--color-text-secondary); cursor: default; }
-.pop-note { font-size: .75rem; color: var(--color-text-secondary); }
+.pop-note { flex: none; font-size: .75rem; color: var(--color-text-secondary); white-space: nowrap; }
 
 /* very narrow phones: the logo stands in for the name so the buttons fit */
 @media (max-width: 479px) { .bar .name { display: none; } }
@@ -220,3 +220,13 @@ details.q[open] { border-color: var(--color-border-input); }
   #ls-list > .ls-card { margin-bottom: 0; height: 100%; }
   .sim-now { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- update bar (build 0.31.1) ---------- */
+.update-bar {
+  position: fixed; left: .75rem; right: .75rem; bottom: calc(4.75rem + env(safe-area-inset-bottom)); z-index: 45;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem; max-width: 30rem; margin: 0 auto;
+  padding: .6rem .6rem .6rem .9rem; background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-raised); color: var(--color-text-primary); font-size: .9rem;
+}
+.update-bar button { flex: none; min-height: 2.5rem; }
+@media (min-width: 640px) { .update-bar { bottom: 1rem; } }
