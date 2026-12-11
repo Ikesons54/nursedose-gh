@@ -22,7 +22,7 @@
   document.addEventListener('DOMContentLoaded', removeDoubles);
   var mode = NS.mode;
 
-  // Every screen. tab = which tab it belongs to. chip = its label in the chips row.
+  // Every screen. tab = which tab it belongs to (home holds Progress, Saved and Mistakes until the dashboard arrives in R3). chip = its label in the chips row.
   // chipOf = a hidden route that lights up another route's chip. sub = a screen inside Me.
   var ROUTES = [
     { id: 'calculator', chip: 'Dose', view: 'calculator', tab: 'calc' },
@@ -48,9 +48,9 @@
     { id: 'practice-iv', view: 'practice', tab: 'practice', filter: 'iv', chipOf: 'practice', modes: ['student'] },
     { id: 'practice-child', view: 'practice', tab: 'practice', filter: 'child', chipOf: 'practice', modes: ['student'] },
 
-    { id: 'progress', chip: 'Progress', view: 'progress', tab: 'progress', modes: ['student'] },
-    { id: 'saved', chip: 'Saved', view: 'saved', tab: 'progress', modes: ['student'] },
-    { id: 'mistakes', chip: 'Mistakes', view: 'mistakes', tab: 'progress', modes: ['student'] },
+    { id: 'progress', chip: 'Progress', view: 'progress', tab: 'home', modes: ['student'] },
+    { id: 'saved', chip: 'Saved', view: 'saved', tab: 'home', modes: ['student'] },
+    { id: 'mistakes', chip: 'Mistakes', view: 'mistakes', tab: 'home', modes: ['student'] },
 
     { id: 'me', view: 'me', tab: 'me' },
     { id: 'account', view: 'account', tab: 'me', sub: true },
@@ -60,20 +60,12 @@
   ];
 
   var TABS = [
+    { id: 'home', label: 'Home', icon: 'home', modes: ['student'] },
     { id: 'calc', label: 'Calculate', icon: 'calc' },
     { id: 'learn', label: 'Learn', labelPro: 'Reference', icon: 'book' },
     { id: 'practice', label: 'Practice', icon: 'check', modes: ['student'] },
-    { id: 'progress', label: 'Progress', icon: 'chart', modes: ['student'] },
     { id: 'me', label: 'Me', icon: 'person' }
   ];
-
-  var ICONS = {
-    calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
-    book: '<path d="M12 6c-1.5-1.2-3.7-2-6.5-2v14c2.8 0 5 .8 6.5 2 1.5-1.2 3.7-2 6.5-2V4c-2.8 0-5 .8-6.5 2zM12 6v14"/>',
-    check: '<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/>',
-    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-    person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.300 8 6.500"/>'
-  };
 
   var FORMULA_GROUPS = ['Doses', 'Units', 'IV fluids', 'Strengths'];
   var TOPICS = [
@@ -111,7 +103,7 @@
   }
 
   function svg(name) {
-    return '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
+    return NS.icons ? NS.icons.svg(name, 24) : '';   // icons.js loads first; blank if an old index.html is still cached
   }
 
   /* ---------- bottom tabs ---------- */
@@ -163,6 +155,7 @@
     // chip may scroll out of view on a narrow phone
     var on = chipsEl.querySelector('[aria-current]');
     if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* ignore */ } }
+    document.dispatchEvent(new Event('nd:nav'));   // the sidebar mirrors the tabs
   }
 
   /* ---------- the Browse drawer ---------- */
@@ -293,6 +286,12 @@
 
   rebuildRoutes();
   buildTabbar();
-  NS.nav = { go: go, closeDrawer: closeDrawer, current: function () { return currentId; } };
+  NS.nav = {
+    go: go, closeDrawer: closeDrawer, current: function () { return currentId; },
+    // screens a student or professional can open now (used by search)
+    routes: function () {
+      return ROUTES.filter(function (r) { return r.chip && routes[r.id]; }).map(function (r) { return { id: r.id, title: r.chip }; });
+    }
+  };
   showRoute(location.hash.slice(1), true);
 })();
