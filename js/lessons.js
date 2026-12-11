@@ -58,10 +58,10 @@
       var isDone = done.indexOf(l.id) !== -1;
       var card = el('button', 'ls-card' + (isDone ? ' done' : '') + (l.id === nextId ? ' next' : ''));
       card.type = 'button';
-      card.appendChild(el('span', 'ls-num', isDone ? '\u2713' : String(i + 1)));
+      card.appendChild(el('span', 'ls-num', isDone ? '✓' : String(i + 1)));
       var body = el('span', 'ls-body');
       body.appendChild(el('strong', null, l.title));
-      body.appendChild(el('span', 'ls-sub', l.minutes + ' min \u00B7 ' + l.summary));
+      body.appendChild(el('span', 'ls-sub', l.minutes + ' min · ' + l.summary));
       card.appendChild(body);
       card.appendChild(el('span', 'ls-tag', isDone ? 'Review' : (l.id === nextId ? 'Next up' : 'Start')));
       card.setAttribute('aria-label', 'Lesson ' + (i + 1) + ': ' + l.title + '. ' + (isDone ? 'Done. Review' : l.id === nextId ? 'Next up' : 'Start'));
@@ -188,7 +188,7 @@
     var total = current.pages.length;
     var page = current.pages[pageIdx];
 
-    readerEl.appendChild(button('\u2190 All lessons', 'ghost ls-back', function () { renderList(); window.scrollTo(0, 0); }));
+    readerEl.appendChild(button('← All lessons', 'ghost ls-back', function () { renderList(); window.scrollTo(0, 0); }));
 
     var title = el('h2', 'ls-title', current.title);
     title.tabIndex = -1;
@@ -267,7 +267,7 @@
     if (next) actions.appendChild(button('Next lesson: ' + next.title, 'ghost', function () { open(next.id); }));
     actions.appendChild(button('All lessons', 'ghost', function () { renderList(); window.scrollTo(0, 0); }));
     box.appendChild(actions);
-    box.appendChild(el('p', 'ob-fine', 'This app is a learning aid. Always follow the prescriber\u2019s order and your hospital\u2019s protocol.'));
+    box.appendChild(el('p', 'ob-fine', 'This app is a learning aid. Always follow the prescriber’s order and your hospital’s protocol.'));
     readerEl.appendChild(box);
     title.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -282,16 +282,18 @@
     onShow: onShow, open: open,
     doneCount: function () { var d = loadDone(); return lessons.filter(function (l) { return d.indexOf(l.id) !== -1; }).length || (lessons.length ? 0 : d.length); },
     total: function () { return lessons.length; },
-    list: function () { return lessons.slice(); }
+    list: function () { return lessons.slice(); },
+    next: function () { var d = loadDone(); return lessons.filter(function (l) { return d.indexOf(l.id) === -1; })[0] || null; }
   };
 
-  listEl.textContent = 'Loading lessons\u2026';
+  listEl.textContent = 'Loading lessons…';
   fetch('data/lessons.json').then(function (res) {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
   }).then(function (data) {
     lessons = data.lessons;
     renderList();
+    document.dispatchEvent(new Event('nd:lessons'));
   }).catch(function () {
     listEl.textContent = 'Could not load the lessons. Connect to the internet once, then they will work offline.';
   });
