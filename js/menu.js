@@ -229,6 +229,8 @@
   function showRoute(id, force) {
     var r = routes[id] || routes.home || routes.calculator;
     if (r.id === currentId && !force) return;
+    // a screen this mode cannot open (for example #sim-lab in Professional mode): show the fallback and fix the address
+    if (id && id !== r.id && history.replaceState) history.replaceState(null, '', '#' + r.id);
     currentId = r.id;
     if (!r.sub && r.chip) lastInTab[r.tab] = r.id;
     if (r.chipOf) lastInTab[r.tab] = r.chipOf;
