@@ -196,6 +196,7 @@
   var replay = document.getElementById('replayBtn');
   if (replay) replay.addEventListener('click', function () { open('all'); });
   NS.mascot.mount(document.getElementById('about-mascot'), 'calm', 'mascot-md');
+  NS.mascot.mount(document.getElementById('sim-mascot'), 'calm', 'mascot-md');   // Simulation Lab "coming" page (build 0.31)
 
   mode.onChange(paintMode);
   paintMode();
