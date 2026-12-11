@@ -12,7 +12,7 @@ Updated 11 December 2026. App build 0.31 (learning screens redesign, R5 and R6);
 | R1 | 0.28 | **Design foundation**: `css/tokens.css` (navy, blue, white, restrained gold; light and dark; contrast tested), `css/base.css`, `css/components.css`, every screen restyled, `docs/DESIGN_SYSTEM.md` | **Done** |
 | R2 | 0.29 | **App shell**: desktop sidebar, top bar with search and account menu, mobile header, bottom tabs Home · Calculate · Learn · Practice · Me, tablet collapse, discipline selector (interface only). The Home tab holds Progress, Saved and Mistakes until the dashboard arrives in R3 | **Done** |
 | R3 | 0.30 | **Home dashboard**: welcome with Dosi, quick access, continue learning, real progress, empty states. Students now open on Home | **Done** |
-| R5 + R6 | 0.31 | **Learning screens in the new layout**, Simulation Lab "coming" state; full test at phone, tablet and desktop widths | **Built 11 Dec**, waiting for approval (`css/layout.css`, `index.html`, `js/menu.js`, `js/intro.js`, `sw.js`, `tests/learnlayout.test.js`) |
+| R5 + R6 | 0.31 | **Learning screens in the new layout**, Simulation Lab "coming" state; full test at phone, tablet and desktop widths | **Built 11 Dec**, waiting for approval (`css/layout.css`, `index.html`, `js/menu.js`, `js/intro.js`, `js/discipline.js`, `manifest.json`, `sw.js`, `tests/learnlayout.test.js`); About and safety updated 12 Dec |
 | R4 | later | **NurseDose Connect** (feed, communities, Talk Spaces, Campus Connect, Exam Circles, messages): backend design and safety first, separate approval | Not started |
 
 ## V1.5 Visual learning and reconstitution (after the redesign, builds 0.32 to 0.35)
@@ -78,6 +78,7 @@ Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacis
 - Move to a paid plan before a public launch
 
 ## Build history
+- 0.31 update (12 Dec): About and safety page brought in line with the v4 vision (one platform, multiple disciplines; what is coming, version by version; safety points: you type the numbers, no patient data, training labels only, AI checked by people; three levels of learning), discipline menu and onboarding say when Pharmacy, Midwifery and Laboratory are coming, app description updated, service worker v31b
 - 0.31 (11 Dec): learning screens in the new layout (R5 and R6): one page-header style, practice and exam set-up in a card, teal for right answers and finished lessons, red for mistakes, lessons in two columns on desktop, softer "Which formula?" card, Simulation Lab "coming in version 2.5" page (Learn tab, students), old colour names retired from layout.css, new layout and contrast tests
 - 0.32 in progress (11 Dec): V1.5 Day 1, reconstitution logic and tests (not on screen until Day 2)
 - 0.30 (11 Dec): Home dashboard (R3): welcome, continue learning, quick access, real progress tiles with empty states; students open on Home
