@@ -20,7 +20,7 @@
   function paintMode() {
     var m = mode.get();
     if (modePill) modePill.hidden = m !== 'professional';
-    if (modeBtn) modeBtn.textContent = 'Mode: ' + (m === 'professional' ? 'Professional' : 'Student') + ' \u00B7 Change';
+    if (modeBtn) modeBtn.textContent = 'Mode: ' + (m === 'professional' ? 'Professional' : 'Student') + ' · Change';
   }
 
   /* ---------- opening animation ---------- */
@@ -77,7 +77,7 @@
     mode.setOnboarded();
     close();
     paintMode();
-    if (!single && NS.nav) NS.nav.go('calculator');
+    if (!single && NS.nav) NS.nav.go('home');   // students land on Home; Professional falls back to Dose
   }
 
   function render() {
@@ -97,7 +97,7 @@
     panel.appendChild(title);
 
     if (name === 'hello') {
-      title.textContent = 'Hi, I\u2019m Dosi!';
+      title.textContent = 'Hi, I’m Dosi!';
       panel.appendChild(el('p', 'ob-text', 'I help you get drug calculations right, one clear step at a time.'));
     } else if (name === 'inside') {
       title.textContent = 'Everything in one place';
@@ -130,7 +130,7 @@
       panel.appendChild(el('p', 'ob-fine', 'Your choice is not checked yet. Later, professional access will need verification.'));
     } else if (name === 'safety') {
       title.textContent = 'Before you start';
-      panel.appendChild(el('p', 'ob-text', 'NurseDose GH is a learning and checking aid. It does not replace the prescriber\u2019s order, your hospital\u2019s protocol or your tutor.'));
+      panel.appendChild(el('p', 'ob-text', 'NurseDose GH is a learning and checking aid. It does not replace the prescriber’s order, your hospital’s protocol or your tutor.'));
       var row = el('label', 'ob-check');
       var cb = el('input');
       cb.type = 'checkbox';

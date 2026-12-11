@@ -63,8 +63,8 @@ test('the layout has a rail at 640 px and a full sidebar at 1024 px', () => {
   assert.ok(/min-width:\s*640px/.test(css) && /min-width:\s*1024px/.test(css));
 });
 test('the footer and version agree', () => {
-  assert.ok(html.includes('v0.29'));
-  assert.ok(sw.includes('nursedose-v29'));
+  assert.ok(html.includes('v0.30'));
+  assert.ok(sw.includes('nursedose-v30'));
 });
 
 console.log('shell: ' + passed + ' tests passed');
