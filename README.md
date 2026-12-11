@@ -10,7 +10,7 @@ A mobile-first, offline-first web app (PWA) that teaches medication and drug cal
 
 Powered by FWXplus (Frameworks x+).
 
-**Build 0.29** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
+**Build 0.31** · Live on GitHub Pages: https://ikesons54.github.io/nursedose-gh/
 
 ## What it does
 - **Which formula do I use?** answer two questions (or search) and the app names the formula and opens the right calculator.

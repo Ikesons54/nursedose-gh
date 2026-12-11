@@ -34,10 +34,10 @@
 | Phase | Build | Contents | Status |
 |---|---|---|---|
 | R1 Design foundation | 0.28 | `css/tokens.css`, `css/base.css`, `css/components.css`; screens restyled to navy, blue and gold; `docs/DESIGN_SYSTEM.md`; `tests/tokens.test.js` (contrast and token checks) | **Done** |
-| R2 App shell | 0.29 | Desktop sidebar, top bar with search and account menu, mobile header, new bottom tabs, tablet collapse, discipline selector (interface only) | Next |
-| R3 Home dashboard | 0.30 | Home screen: welcome with Dosi, quick access, continue learning, real progress, honest empty states | Planned |
-| R5 Learning integration | 0.31 | Lessons, calculators, practice and exams in the new layout; Simulation Lab placeholder | Planned |
-| R6 Test and release | 0.31 | Phone, tablet and desktop widths, light and dark, accessibility, regression checks, docs | Planned |
+| R2 App shell | 0.29 | Desktop sidebar, top bar with search and account menu, mobile header, new bottom tabs, tablet collapse, discipline selector (interface only) | **Done** |
+| R3 Home dashboard | 0.30 | Home screen: welcome with Dosi, quick access, continue learning, real progress, honest empty states | **Done** |
+| R5 Learning integration | 0.31 | Lessons, calculators, practice and exams in the new layout; Simulation Lab placeholder | **Built 11 Dec**, waiting for approval |
+| R6 Test and release | 0.31 | Phone, tablet and desktop widths, light and dark, accessibility, regression checks, docs | **Built 11 Dec**, waiting for approval |
 | R4 NurseDose Connect | separate | Backend design first, then feed, communities, Talk Spaces, Campus Connect, Exam Circles, messages | Needs its own approval |
 
 ## 5. Files by phase
@@ -47,7 +47,9 @@
 
 **R3 (planned):** create `js/home.js`, `tests/home.test.js`; change `index.html`, `js/menu.js`, `js/app.js`, `js/progress.js` (read-only use of its numbers), `sw.js`.
 
-**R5 and R6 (planned):** `css/styles.css`, `js/intro.js`, `js/mascot.js`, documentation.
+**R5 and R6 (built 11 December 2026):** changed `css/layout.css` (new "Learning screens" section at the end, so `css/styles.css` stays as it was; old colour names replaced), `index.html` (Simulation Lab screen, version 0.31), `js/menu.js` (Simulation Lab route, students, Learn tab), `js/intro.js` (Dosi on the Simulation Lab page), `sw.js` (v31), `tests/tokens.test.js` (two new contrast pairs), `tests/shell.test.js` (version); created `tests/learnlayout.test.js`. `js/mascot.js` needed no change. The calculation engine, learning logic, user data and content were not touched.
+
+**R6 checks:** all test files pass; every screen has one focusable title, a route and real links; the live app was checked at phone, tablet and desktop widths. Dark mode is covered by the contrast tests in both themes.
 
 ## 6. Risks
 1. The social network has no backend; building it is a separate project (R4).

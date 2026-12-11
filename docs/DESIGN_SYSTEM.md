@@ -1,6 +1,6 @@
 # NurseDose GH: Design System
 
-**Version:** 1.1, build 0.29 (11 December 2026). Implements the approved *Visual Design System & UI Implementation Specification v1.0* (Concept B, community-first, learning-balanced).
+**Version:** 1.2, build 0.31 (11 December 2026). Implements the approved *Visual Design System & UI Implementation Specification v1.0* (Concept B, community-first, learning-balanced).
 
 ## 1. Files
 | File | What it holds | Rule |
@@ -11,7 +11,7 @@
 | `css/styles.css` | Screen-specific layout only | Uses tokens; never sets its own colours |
 | `css/layout.css` | App shell: sidebar rail and full sidebar, top bar actions, search panel, pop-up menus | Uses tokens; loads last |
 
-The five files load in that order in `index.html`. Older names in `styles.css` (`--green`, `--paper`, `--ink`, `--muted`, `--line`, `--card`, `--gold`, `--error`) are aliases defined at the end of `tokens.css`. New code uses the `--color-*` names; the aliases are retired screen by screen.
+The five files load in that order in `index.html`. The older names (`--green`, `--paper`, `--ink`, `--muted`, `--line`, `--card`, `--gold`, `--error`) are no longer used in `base.css`, `components.css` or `layout.css` (tested since build 0.31). They are still defined at the end of `tokens.css` for the older `styles.css` and inline styles in `js/me.js`. New code uses the `--color-*` names.
 
 ## 2. Colours
 | Token | Light | Dark | Use |
@@ -58,6 +58,14 @@ The five files load in that order in `index.html`. Older names in `styles.css` (
 | Badges | `.badge`, `.badge-gold`, `.badge-teal`, `.badge-danger`, `.badge-count` (real counts only) |
 | Tabs | `.tabs` with `[role="tab"]` and `aria-selected` |
 | States | `.empty-state`, `.error-state`, `.skeleton` (loading), `.toast` |
+
+## 5A. Learning screens (build 0.31)
+- **Page header:** every screen opens with one `h1` (`.view-title`, `--text-2xl`, bold) and one supporting line (`.muted`, up to 40 rem wide). The calculator's intro uses the same sizes.
+- **Set-up in a card:** Practice and Exam options sit in one card; each group has a small upper-case label with a divider; the summary ("10 questions from the bank") sits in a soft panel above Start.
+- **Answer colours:** right answers and finished lessons use teal (`--color-success`, text `--color-success-text`); mistakes use red (`--color-danger`, text `--color-danger-text`) on a light red tint; "close" uses gold on the warning background. A word always goes with the colour.
+- **Help card:** "Which formula?" is a soft panel (`--color-surface-soft`), not a dashed outline.
+- **Desktop:** lessons show in two columns from 1024 px.
+- **Coming features:** shown as an honest page with a gold "Coming in version 2.5" badge, Dosi, what it will include and links to what works now (the Simulation Lab). Never a dead link.
 
 ## 6. Breakpoints
 Small phone 320 to 480 px · large phone 481 to 767 px · tablet 768 to 1023 px · desktop 1024 to 1439 px · wide 1440 px and up. Build 0.29 (R2): phones use the header and bottom tabs; from 640 px a slim sidebar rail replaces the bottom tabs; from 1024 px the full sidebar shows and content widens to 48 rem. The rail starts at 640 px (not 768 px) so large phones in landscape get it too. Layout rules are in `css/layout.css`.

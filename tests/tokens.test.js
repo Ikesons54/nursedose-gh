@@ -53,7 +53,9 @@ const TEXT = [ // [foreground, background] pairs used for normal-size text: 4.5 
   ['--color-on-primary', '--color-primary'],
   ['--color-success-text', '--color-surface'], ['--color-danger-text', '--color-surface'],
   ['--color-warning-text', '--color-warning-bg'],
-  ['--color-text-primary', '--color-surface-soft'], ['--color-heading', '--color-surface-soft']
+  ['--color-text-primary', '--color-surface-soft'], ['--color-heading', '--color-surface-soft'],
+  ['--color-text-secondary', '--color-surface-soft'],   // "Which formula?" help card (0.31)
+  ['--color-on-primary', '--color-success-text']        // number on a finished lesson (0.31)
 ];
 const NON_TEXT = [ // borders and controls: 3 to 1
   ['--color-border-input', '--color-surface'], ['--color-focus', '--color-surface'], ['--color-focus', '--color-background']
