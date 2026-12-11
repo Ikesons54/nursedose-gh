@@ -15,6 +15,20 @@
     p.btn.setAttribute('aria-expanded', 'false');
     if (returnFocus) p.btn.focus();
   }
+  // How far (px) to slide a menu so it stays on screen with a small margin. Pure, so it can be tested.
+  function fitShift(left, right, viewport, margin) {
+    if (right > viewport - margin) return Math.max(margin - left, viewport - margin - right);
+    if (left < margin) return margin - left;
+    return 0;
+  }
+  function fit(panel) {
+    panel.style.transform = '';
+    panel.style.maxWidth = 'calc(100vw - 1rem)';
+    var r = panel.getBoundingClientRect();
+    var dx = fitShift(r.left, r.right, document.documentElement.clientWidth || window.innerWidth, 8);
+    if (dx) panel.style.transform = 'translateX(' + Math.round(dx) + 'px)';
+  }
+
   function attachPopover(btn, panel) {
     btn.setAttribute('aria-haspopup', 'true');
     btn.setAttribute('aria-expanded', 'false');
@@ -26,6 +40,7 @@
       panel.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
       openPop = { btn: btn, panel: panel };
+      fit(panel);                                  // never run past the edge of a phone screen
       var first = panel.querySelector('button:not([disabled]), a');
       if (first) first.focus();
     });
@@ -39,6 +54,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && openPop) closePop(true);
   });
+  window.addEventListener('resize', function () { if (openPop) fit(openPop.panel); });
 
   /* ---------- sidebar (mirrors the bottom tabs) ---------- */
   var sidebar = document.getElementById('sidebar');
@@ -82,6 +98,6 @@
     attachPopover(accBtn, accMenu);
   }
 
-  NS.shell = { attachPopover: attachPopover, closePopovers: function () { closePop(false); }, renderSidebar: renderSidebar, accountItems: ACCOUNT_ITEMS };
+  NS.shell = { attachPopover: attachPopover, fitShift: fitShift, closePopovers: function () { closePop(false); }, renderSidebar: renderSidebar, accountItems: ACCOUNT_ITEMS };
   renderSidebar();
 })();
