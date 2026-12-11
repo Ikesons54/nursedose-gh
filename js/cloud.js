@@ -17,6 +17,8 @@
       },
       now: function () { return Date.now(); },
       hash: function () { return root.location ? root.location.hash : ''; },
+      // Where the email links (confirm, new password) should open: this app, not the Supabase default.
+      appUrl: function () { var l = root.location; return l && /^https?:$/.test(l.protocol) ? l.origin + l.pathname : ''; },
       clearHash: function (h) { if (root.history && root.location) root.history.replaceState(null, '', h); }
     });
   }
@@ -32,7 +34,10 @@
     over_request_rate_limit: 'Too many tries. Please wait a few minutes and try again.',
     same_password: 'Choose a password that is different from your old one.',
     otp_expired: 'That link has expired. Please ask for a new one.',
-    signup_disabled: 'Sign-up is switched off right now.'
+    signup_disabled: 'Sign-up is switched off right now.',
+    email_address_not_authorized: 'We could not send the email to this address yet. Please try again later, or contact us.',
+    email_address_invalid: 'That email address does not look right. Check it and try again.',
+    validation_failed: 'Check your email and password and try again.'
   };
 
   // "#access_token=...&type=signup"  ->  { access_token, refresh_token, expires_in, type } or { error }
@@ -56,6 +61,7 @@
     var msg = data.msg || data.message || data.error_description;
     if (/invalid login/i.test(msg || '')) return FRIENDLY.invalid_credentials;
     if (/not confirmed/i.test(msg || '')) return FRIENDLY.email_not_confirmed;
+    if (/sending .*email|not authorized/i.test(msg || '')) return FRIENDLY.email_address_not_authorized;
     return 'Something went wrong. Please try again.';
   }
 
@@ -66,6 +72,12 @@
     var lastSync = null;
     var soonTimer = null;
     var pending = null;            // message from an email link (recovery / error)
+
+    // "?redirect_to=..." so the links in our emails come back to this app.
+    function back() {
+      var u = deps.appUrl ? deps.appUrl() : '';
+      return u ? '?redirect_to=' + encodeURIComponent(u) : '';
+    }
 
     function emit() { listeners.slice().forEach(function (cb) { cb(); }); }
     function onChange(cb) { listeners.push(cb); }
@@ -135,7 +147,7 @@
     function user() { var s = getSession(); return s ? s.user : null; }
 
     function signUp(email, password, displayName) {
-      return request('POST', '/auth/v1/signup', { body: { email: email, password: password, data: { display_name: String(displayName || '').slice(0, 60) } } }).then(function (r) {
+      return request('POST', '/auth/v1/signup' + back(), { body: { email: email, password: password, data: { display_name: String(displayName || '').slice(0, 60) } } }).then(function (r) {
         if (!r.ok) return { ok: false, error: r.error };
         if (r.data && r.data.access_token) {
           saveSession(r.data); emit();
@@ -160,7 +172,7 @@
       return request('POST', '/auth/v1/logout?scope=local', { token: s.access_token }).then(done, done);
     }
 
-    function resetPassword(email) { return request('POST', '/auth/v1/recover', { body: { email: email } }).then(function (r) { return r.ok ? { ok: true } : { ok: false, error: r.error }; }); }
+    function resetPassword(email) { return request('POST', '/auth/v1/recover' + back(), { body: { email: email } }).then(function (r) { return r.ok ? { ok: true } : { ok: false, error: r.error }; }); }
     function setPassword(password) { return authed('PUT', '/auth/v1/user', { body: { password: password } }).then(function (r) { return r.ok ? { ok: true } : { ok: false, error: r.error }; }); }
 
     /* ---------- profile ---------- */
