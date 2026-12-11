@@ -33,6 +33,9 @@ Draft → checked by tests (every worked example and every fresh-number version)
 - The app never supplies a dose, a safe range, a diluent or a volume. The student reads them from the label or reference and types them in.
 - Medicine-specific examples record: the medicine, its form, strength, the preparation details used, the country, the reference and the review date.
 - Never invent a medicine's preparation instructions. Never assume two products with the same ingredient are prepared the same way.
+- Two levels of source. Official Ghana sources (Standard Treatment Guidelines, Essential Medicines List, Nursing and Midwifery Council manuals, Ministry of Health and Pharmacy Council standards) decide what is correct. Textbooks are used only to check content and syllabus coverage. Text, tables and questions are never copied from either; we cite the title, edition and section only.
+- Every source is listed in `docs/REFERENCES.md` with its edition, role, reuse status and reviewer. UK subscription references (for example the British National Formulary) may be used by reviewers but never copied into the app.
+- Do not link to pirated copies, Scribd uploads, social media posts or preprints as if they were the official document.
 
 ## 6. Pictures and training labels
 - Every picture has a learning purpose, a source, the right to use it, a text description, correct labelling and a review status.
