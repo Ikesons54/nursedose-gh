@@ -667,6 +667,70 @@
       </section>
     </section>
 
+    <section id="view-dilute" data-view="dilute" hidden>
+      <h1 class="view-title" tabindex="-1">Dilute a liquid</h1>
+      <p class="muted">Make a weaker liquid from a stronger one by adding diluent. The amount of drug stays the same, so: Stock strength × Stock volume = Final strength × Final volume. Type three numbers and choose the one to find.</p>
+      <section class="calc" aria-labelledby="dl-title">
+        <h2 id="dl-title">Dilution</h2>
+        <p class="muted">This screen never supplies a strength, a volume or a diluent. You take them from the order, the label or the product information.</p>
+        <form id="dl-form" novalidate>
+          <fieldset class="seg">
+            <legend class="sr">What to find</legend>
+            <label><input type="radio" name="dlfind" value="stockVolume" checked><span>Volume of stock to use</span></label>
+            <label><input type="radio" name="dlfind" value="finalVolume"><span>Final volume</span></label>
+            <label><input type="radio" name="dlfind" value="finalStrength"><span>Final strength</span></label>
+            <label><input type="radio" name="dlfind" value="stockStrength"><span>Stock strength</span></label>
+          </fieldset>
+
+          <div class="field" id="dl-row-stockStrength">
+            <label for="dl-ss">Stock strength (the strong liquid, from the label)</label>
+            <div class="pair">
+              <input id="dl-ss" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50">
+              <select id="dl-su" aria-label="Unit of the stock strength"><option value="mg/ml">mg per ml</option><option value="g/ml">g per ml</option><option value="mcg/ml">mcg per ml</option><option value="units/ml">units per ml</option><option value="%">% (g in 100 ml)</option><option value="ratio">1 in … (ratio)</option></select>
+            </div>
+          </div>
+          <div class="field" id="dl-row-stockVolume">
+            <label for="dl-sv">Volume of stock to use (ml)</label>
+            <div class="pair single">
+              <input id="dl-sv" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2">
+              <span class="suffix">ml</span>
+            </div>
+          </div>
+          <div class="field" id="dl-row-finalStrength">
+            <label for="dl-fs">Final strength (the weaker liquid, from the order)</label>
+            <div class="pair">
+              <input id="dl-fs" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10">
+              <select id="dl-fu" aria-label="Unit of the final strength"><option value="mg/ml">mg per ml</option><option value="g/ml">g per ml</option><option value="mcg/ml">mcg per ml</option><option value="units/ml">units per ml</option><option value="%">% (g in 100 ml)</option><option value="ratio">1 in … (ratio)</option></select>
+            </div>
+          </div>
+          <div class="field" id="dl-row-finalVolume">
+            <label for="dl-fv">Final volume (ml)</label>
+            <div class="pair single">
+              <input id="dl-fv" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100">
+              <span class="suffix">ml</span>
+            </div>
+          </div>
+
+          <details class="opt">
+            <summary>Where do I find these numbers?</summary>
+            <ul class="tips">
+              <li><strong>Stock strength:</strong> on the label of the strong liquid, for example “50 mg per ml”, “10%” or “1 in 1000”.</li>
+              <li><strong>Final strength and final volume:</strong> from the order or the protocol.</li>
+              <li><strong>Which diluent to use:</strong> from the order, the label or the product information. Never guess it.</li>
+              <li><strong>Percentage:</strong> 1% means 1 g in 100 ml, which is 10 mg per ml. <strong>Ratio:</strong> 1 in 1000 means 1 g in 1000 ml, which is 1 mg per ml.</li>
+            </ul>
+          </details>
+
+          <div class="actions">
+            <button type="submit" class="primary">Calculate</button>
+            <button type="button" id="dl-clear" class="ghost">Clear</button>
+          </div>
+        </form>
+        <div id="dl-result" aria-live="polite"></div>
+        <p class="learn-note">Always check the label, the order and your working with your tutor, a pharmacist or your hospital’s protocol before you prepare any medicine.</p>
+      </section>
+    </section>
+
     <!-- Convert units -->
     <section id="view-convert" data-view="convert" hidden>
       <h1 class="view-title" tabindex="-1">Convert units</h1>
@@ -1039,8 +1103,8 @@
         <p class="muted">A simulation in this app is never proof of competence or a certificate, and it never replaces supervised practice on a manikin or on the ward. CPR and first aid content will be reviewed by a certified instructor first.</p>
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
-      <p class="brand">Powered by FWXplus <span class="build">· v0.32</span></p>
-      <p class="muted">Version 0.32 (Reconstitution)</p>
+      <p class="brand">Powered by FWXplus <span class="build">· v0.33</span></p>
+      <p class="muted">Build 0.33 (Dilution)</p>
     </section>
   </main>
 
@@ -1048,7 +1112,7 @@
 
   <footer>
     <p class="note">For learning only. Always check doses with your tutor and your hospital’s protocol.</p>
-    <p class="brand">Powered by FWXplus <span class="build">· v0.32</span></p>
+    <p class="brand">Powered by FWXplus <span class="build">· v0.33</span></p>
   </footer>
 
   <script src="js/mode.js"></script>
@@ -1066,6 +1130,7 @@
   <script src="js/weight.js"></script>
   <script src="js/convert.js"></script>
   <script src="js/reconstitute.js"></script>
+  <script src="js/dilute.js"></script>
   <script src="js/halflife.js"></script>
   <script src="js/qkinds.js"></script>
   <script src="js/drills.js"></script>
@@ -1084,6 +1149,7 @@
   <script src="js/finderscreen.js"></script>
   <script src="js/safescreen.js"></script>
   <script src="js/reconstitutescreen.js"></script>
+  <script src="js/dilutescreen.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/lessons.js"></script>
   <script src="js/formulas.js"></script>
