@@ -6,7 +6,7 @@ const path = require('path');
 const { gradeAnswer } = require('../js/grader.js');
 
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'lessons.json'), 'utf8'));
-const ROUTES = ['calculator', 'iv', 'weight', 'child', 'convert', 'practice-mode', 'practice-syrups', 'practice-iv', 'practice-mgml', 'practice-weight', 'exam'];
+const ROUTES = ['calculator', 'iv', 'weight', 'child', 'convert', 'practice-mode', 'practice-syrups', 'practice-iv', 'practice-mgml', 'practice-weight', 'exam', 'reconstitute', 'dilute'];
 const TYPES = ['idea', 'example', 'mistakes', 'check'];
 const ids = new Set();
 let ok = 0, bad = 0, checks = 0;
@@ -23,7 +23,7 @@ data.lessons.forEach(l => {
     assert.ok(['draft', 'approved'].includes(l.status), 'bad status');
     assert.ok(ROUTES.includes(l.try.route) && ROUTES.includes(l.practise.route), 'bad route');
     assert.ok(l.try.label && l.practise.label, 'missing button label');
-    if (l.practise.category) assert.ok(['all', 'tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'].includes(l.practise.category), 'bad practice category');
+    if (l.practise.category) assert.ok(['all', 'tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child', 'recon'].includes(l.practise.category), 'bad practice category');
     if (l.practise.category) assert.strictEqual(l.practise.route, 'practice-mode', 'a practice category needs the practice-mode route');
     assert.ok(l.pages.length >= 4 && l.pages.length <= 8, 'a lesson should have 4 to 8 pages');
     assert.ok(l.pages[l.pages.length - 1].type === 'check', 'last page should be Check yourself');

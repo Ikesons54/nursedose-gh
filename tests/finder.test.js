@@ -35,8 +35,7 @@ test('every result names a formula in full words and opens a real screen', () =>
     if (r.open.route === 'child') assert.ok(RULES.includes(r.open.part), id + ' bad rule');
     if (r.open.route === 'weight') assert.ok(['dose', 'safe'].includes(r.open.part), id + ' bad weight part');
     if (r.open.route === 'convert') assert.ok(['mgml', 'units', 'time', 'half'].includes(r.open.tab), id + ' bad tab');
-    if (r.lesson) assert.ok(lessons.includes(r.lesson), id + ' lesson missing ' + r.lesson);   // reconstitution and dilution have no lesson until Day 4
-    else assert.ok(['mix', 'dilute'].includes(a.key), id + ' needs a lesson');
+    assert.ok(r.lesson && lessons.includes(r.lesson), id + ' lesson missing ' + r.lesson);
   }));
 });
 
