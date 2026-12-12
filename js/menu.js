@@ -31,6 +31,7 @@
     { id: 'child', chip: 'Child', view: 'child', tab: 'calc' },
     { id: 'iv', chip: 'IV', view: 'iv', tab: 'calc' },
     { id: 'reconstitute', chip: 'Reconstitute', view: 'reconstitute', tab: 'calc' },
+    { id: 'dilute', chip: 'Dilute', view: 'dilute', tab: 'calc' },
     { id: 'convert', chip: 'Convert', view: 'convert', tab: 'calc' },
 
     { id: 'lessons', chip: 'Lessons', view: 'lessons', tab: 'learn', modes: ['student'] },
