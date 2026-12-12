@@ -44,6 +44,23 @@
     if (r.extra) card.appendChild(el('span', 'give-extra', r.extra));
     container.appendChild(card);
     container.appendChild(el('p', 'learn-note', 'Learning aid only. Check with your tutor.'));
+    var pic = syringeFor(r);
+    if (pic) {
+      var fig = el('figure', 'syr-fig');
+      fig.style.margin = '1rem 0';
+      if (pic.ok) {
+        var holder = el('div', 'syr-holder');
+        holder.style.maxWidth = '26rem';
+        holder.innerHTML = pic.svg;
+        var svg = holder.firstChild;
+        if (svg && svg.style) { svg.style.display = 'block'; svg.style.width = '100%'; svg.style.height = 'auto'; }
+        fig.appendChild(holder);
+        fig.appendChild(el('figcaption', 'muted', pic.text + ' This only draws the answer above. Use the syringe your ward uses.'));
+      } else {
+        fig.appendChild(el('figcaption', 'muted', pic.reason));
+      }
+      container.appendChild(fig);
+    }
 
     if (r.warnings.length) {
       var warn = el('div', 'msg warn');
@@ -74,6 +91,18 @@
       var shareBar = share.bar(function () { return share.resultText(r, title); });
       if (shareBar) container.appendChild(shareBar);
     }
+  }
+  // Which answers get a syringe picture: liquid doses (ml), the volume to draw up after mixing a powder, the volume of stock in a dilution,
+  // and insulin in units when a mixed liquid is exactly 100 units in each ml (so the answer reads in units on an insulin syringe).
+  function syringeFor(r) {
+    var S = window.NurseDose.syringe;
+    if (!S) return null;
+    if (r.find === 'volume' && r.workUnit === 'units' && Math.abs(r.strength - 100) < 1e-9) return S.forUnits(Number((r.answer * 100).toFixed(2)));
+    var ml = null;
+    if (r.syringeMl != null) ml = r.syringeMl;
+    else if (r.unit === 'ml' && !r.label) ml = r.answer;
+    else if (r.find === 'volume' || r.find === 'stockVolume') ml = r.answer;
+    return ml == null ? null : S.forMl(ml);
   }
   var CALC_VIEWS = ['calculator', 'weight', 'child', 'iv', 'reconstitute', 'dilute', 'convert'];
 
