@@ -30,6 +30,7 @@
     { id: 'weight', chip: 'Weight', view: 'weight', tab: 'calc' },
     { id: 'child', chip: 'Child', view: 'child', tab: 'calc' },
     { id: 'iv', chip: 'IV', view: 'iv', tab: 'calc' },
+    { id: 'reconstitute', chip: 'Reconstitute', view: 'reconstitute', tab: 'calc' },
     { id: 'convert', chip: 'Convert', view: 'convert', tab: 'calc' },
 
     { id: 'lessons', chip: 'Lessons', view: 'lessons', tab: 'learn', modes: ['student'] },
