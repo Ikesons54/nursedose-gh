@@ -40,3 +40,7 @@ update public.profiles set plan = 'premium', premium_until = '2027-12-31' where 
 ## 003_child_category.sql (applied 6 December 2026)
 
 - Lets saved scores use the new `child` topic (Young's and Clark's rules).
+
+## 004_recon_category.sql (applied 12 December 2026)
+
+- Lets saved scores use the new `recon` topic (Reconstitution and dilution, build 0.33). Only widens the allowed list; no rows change.

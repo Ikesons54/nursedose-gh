@@ -122,7 +122,7 @@ test('Streak counts days in a row, and is kept until the end of today', () => {
   assert.strictEqual(R.streak(NOW).best, 1);
 });
 
-test('Readiness: average of the 6 topics, untried topics count 0, mixed sets use their topics', () => {
+test('Readiness: average of the reviewed topics, untried topics count 0, mixed sets use their topics', () => {
   R.mergeRemote([
     row('t1', 0, 'tablets', 10, 10),
     row('m1', 1, 'all', 7, 10, { syrups: [3, 4], iv: [4, 6] }),
@@ -145,6 +145,14 @@ test('Readiness uses only the last 3 sets per topic', () => {
 test('Topic scores are cleaned and kept', () => {
   const rec = R.add({ kind: 'practice', category: 'all', total: 4, correct: 2, topics: { tablets: [1, 2], iv: [1, 2], bogus: [1, 1], weight: [5, 2] } });
   assert.deepStrictEqual(rec.topics, { tablets: [1, 2], iv: [1, 2] });
+});
+
+test('A Draft topic (recon) is saved and backed up, but kept out of exam readiness', () => {
+  assert.ok(R.add({ kind: 'practice', category: 'recon', total: 10, correct: 2 }), 'recon score not saved');
+  assert.ok(!R.TOPICS.includes('recon'));
+  const r = R.readiness();
+  assert.strictEqual(r.tried, 0);
+  assert.ok(!('recon' in r.topics));
 });
 
 console.log('\n' + passed + ' passed');
