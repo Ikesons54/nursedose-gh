@@ -1,5 +1,5 @@
 # NurseDose GH: build plan and to-do list
-Updated 11 December 2026. App build 0.31 (learning screens redesign, R5 and R6); V1.5 Day 1 done. Product detail and status live in `docs/PRD.md` (v4).
+Updated 12 December 2026. App build 0.31.1 (learning screens redesign, R5 and R6, with automatic updates); V1.5 Day 1 done. Product detail and status live in `docs/PRD.md` (v4).
 
 ## Where we are
 - **The MVP is complete.** Build 0.27 is live and matches the repository (checked 9 December 2026).
@@ -78,6 +78,7 @@ Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacis
 - Move to a paid plan before a public launch
 
 ## Build history
+- 0.31.1 (12 Dec): discipline menu stays on screen on phones; open and home-screen apps check for updates and refresh themselves (never mid-exam or mid-practice; a Refresh bar appears instead); switching mode opens Home (student) or Calculate (professional); screens a mode cannot open fix the address. Every push must change VERSION in `sw.js`
 - 0.31 update (12 Dec): About and safety page brought in line with the v4 vision (one platform, multiple disciplines; what is coming, version by version; safety points: you type the numbers, no patient data, training labels only, AI checked by people; three levels of learning), discipline menu and onboarding say when Pharmacy, Midwifery and Laboratory are coming, app description updated, service worker v31b
 - 0.31 (11 Dec): learning screens in the new layout (R5 and R6): one page-header style, practice and exam set-up in a card, teal for right answers and finished lessons, red for mistakes, lessons in two columns on desktop, softer "Which formula?" card, Simulation Lab "coming in version 2.5" page (Learn tab, students), old colour names retired from layout.css, new layout and contrast tests
 - 0.32 in progress (11 Dec): V1.5 Day 1, reconstitution logic and tests (not on screen until Day 2)
