@@ -151,12 +151,12 @@
           result: { title: 'Volume to draw up after mixing', formula: 'Strength after mixing = Amount of drug in the vial ÷ Final volume, then Volume to draw up = Desired dose ÷ Strength after mixing',
             why: 'The powder is spread through all the liquid, so first find how much drug is in each ml, then how many ml hold the ordered dose.',
             watch: 'Use the final volume from the label when it gives one. The powder takes up space, so it can be more than the diluent you add. Take the diluent and its volume from the label or the product information, never from memory.',
-            open: { route: 'reconstitute' } } },
+            open: { route: 'reconstitute' }, lesson: 'l15' } },
         { key: 'strength', label: 'The amount of drug in the vial and the diluent or final volume from the label', example: 'The vial holds 1 g. After mixing the label says 10 ml.',
           result: { title: 'Strength after mixing', formula: 'Strength after mixing = Amount of drug in the vial ÷ Final volume',
             why: 'You want to know how much drug is in each ml of the mixed liquid.',
             watch: 'Change g to mg first if you want mg per ml (1 g = 1000 mg). Use the final volume from the label when it gives one.',
-            open: { route: 'reconstitute' } } }
+            open: { route: 'reconstitute' }, lesson: 'l15' } }
       ]
     },
     {
@@ -167,12 +167,12 @@
             also: 'Diluent to add = Final volume − Stock volume',
             why: 'The amount of drug stays the same when you add diluent. Only the liquid around it increases.',
             watch: 'Write both strengths the same way first. A percentage is grams in 100 ml (1% = 10 mg per ml). A ratio 1 in 1000 is 1 mg per ml. Take the diluent from the order or the label, never from memory.',
-            open: { route: 'dilute' } } },
+            open: { route: 'dilute' }, lesson: 'l16' } },
         { key: 'finalstrength', label: 'The strength of the strong liquid, the volume of it used and the final volume', example: '2 ml of 500 mg per ml made up to 10 ml.',
           result: { title: 'Final strength after dilution', formula: 'Final strength = Stock strength × Stock volume ÷ Final volume',
             why: 'The same amount of drug is now spread through more liquid, so each ml holds less.',
             watch: 'The final volume is the whole liquid, not only the diluent added.',
-            open: { route: 'dilute' } } }
+            open: { route: 'dilute' }, lesson: 'l16' } }
       ]
     },
     {
