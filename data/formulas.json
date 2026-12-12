@@ -850,6 +850,84 @@
       "tip": "To °C: take away 32 first.",
       "status": "approved",
       "link": "convert"
+    },
+    {
+      "id": "f34",
+      "category": "Strengths",
+      "title": "Strength after mixing (reconstitution)",
+      "formula": "Strength after mixing = Amount of drug in the vial ÷ Final volume",
+      "meaning": "How much drug is in each ml once a powder is mixed with its diluent. Take every number from the label.",
+      "keywords": "reconstitution reconstitute powder vial diluent mix strength after mixing final volume displacement",
+      "example": {
+        "question": "A vial holds 1 g. Add 3.4 ml of diluent to give a final volume of 4 ml.",
+        "steps": [
+          "1 g = 1000 mg",
+          "1000 ÷ 4 = 250 mg per ml"
+        ],
+        "answer": "250 mg per ml"
+      },
+      "checks": [
+        {
+          "expr": "1000/4",
+          "result": 250
+        }
+      ],
+      "tip": "Use the final volume on the label when it gives one; the powder takes up space.",
+      "status": "draft",
+      "link": "reconstitute"
+    },
+    {
+      "id": "f35",
+      "category": "Doses",
+      "title": "Volume to draw up after mixing",
+      "formula": "Volume to draw up = Desired dose ÷ Strength after mixing",
+      "meaning": "How many ml of the mixed liquid hold the ordered dose.",
+      "keywords": "reconstitution draw up volume powder vial desired dose",
+      "example": {
+        "question": "The order is 750 mg. The strength after mixing is 250 mg per ml.",
+        "steps": [
+          "750 ÷ 250 = 3"
+        ],
+        "answer": "3 ml"
+      },
+      "checks": [
+        {
+          "expr": "750/250",
+          "result": 3
+        }
+      ],
+      "tip": "Same as Desired dose ÷ Dose on hand × Quantity, with the vial amount as the dose on hand and the final volume as the quantity.",
+      "status": "draft",
+      "link": "reconstitute"
+    },
+    {
+      "id": "f36",
+      "category": "Strengths",
+      "title": "Dilution",
+      "formula": "Stock strength × Stock volume = Final strength × Final volume",
+      "meaning": "The amount of drug stays the same when diluent is added, so either side gives the same amount. Rearrange it for the value you need.",
+      "keywords": "dilution dilute stock strength final strength volume percentage ratio 1 in 1000 weaker",
+      "example": {
+        "question": "The stock is 50 mg per ml. Make 100 ml of 10 mg per ml.",
+        "steps": [
+          "Stock volume = 10 × 100 ÷ 50 = 20 ml",
+          "Diluent to add = 100 − 20 = 80 ml"
+        ],
+        "answer": "20 ml of stock, 80 ml of diluent"
+      },
+      "checks": [
+        {
+          "expr": "10*100/50",
+          "result": 20
+        },
+        {
+          "expr": "100-20",
+          "result": 80
+        }
+      ],
+      "tip": "Write both strengths the same way first: 1% = 10 mg per ml, 1 in 1000 = 1 mg per ml.",
+      "status": "draft",
+      "link": "dilute"
     }
   ]
 }

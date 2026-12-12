@@ -1606,6 +1606,259 @@
       ]
     },
     {
+      "id": "l15",
+      "title": "Reconstitution: mixing a powder",
+      "minutes": 5,
+      "summary": "Find the strength after mixing, then the volume to draw up.",
+      "try": {
+        "label": "Open Reconstitute",
+        "route": "reconstitute"
+      },
+      "practise": {
+        "label": "Practise reconstitution and dilution",
+        "route": "practice-mode",
+        "category": "recon"
+      },
+      "pages": [
+        {
+          "type": "idea",
+          "title": "What reconstitution is",
+          "text": "Some medicines come as a dry powder in a vial. Before use, a liquid called a diluent is added so the powder dissolves. The drug is then spread through all the liquid in the vial.",
+          "points": [
+            "Every number comes from the label, the product information or the order: the amount of drug in the vial, which diluent, how much to add, and sometimes the final volume",
+            "Never guess the diluent or its volume",
+            "This app never supplies them; you type them in"
+          ]
+        },
+        {
+          "type": "idea",
+          "title": "Two formulas, in order",
+          "text": "First find how much drug is in each ml. Then find how many ml hold the ordered dose.",
+          "points": [
+            "Strength after mixing = Amount of drug in the vial ÷ Final volume",
+            "Volume to draw up = Desired dose ÷ Strength after mixing",
+            "Make the units match first (g to mg, mg to mcg)"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example 1",
+          "question": "The order is 250 mg. The vial holds 500 mg of powder. The label says to add 10 ml of diluent.",
+          "steps": [
+            "Strength after mixing = 500 mg ÷ 10 ml = 50 mg per ml",
+            "Volume to draw up = 250 mg ÷ 50 mg per ml = 5 ml",
+            "Check: half the dose in the vial, so half the volume"
+          ],
+          "answer": "5 ml",
+          "checks": [
+            {
+              "expr": "500/10",
+              "result": 50
+            },
+            {
+              "expr": "250/50",
+              "result": 5
+            }
+          ]
+        },
+        {
+          "type": "idea",
+          "title": "When the powder takes up space",
+          "text": "Some powders add to the volume when they dissolve. The label then gives a final volume that is a little more than the diluent added. Use the final volume from the label, because the drug is spread through all of it.",
+          "points": [
+            "Diluent added: 3.4 ml, final volume on the label: 4 ml → use 4 ml",
+            "No final volume on the label → use the diluent volume"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example 2: final volume on the label",
+          "question": "The order is 750 mg. The vial holds 1 g. Add 3.4 ml of diluent to give a final volume of 4 ml.",
+          "steps": [
+            "1 g = 1000 mg",
+            "Strength after mixing = 1000 mg ÷ 4 ml = 250 mg per ml",
+            "Volume to draw up = 750 mg ÷ 250 mg per ml = 3 ml"
+          ],
+          "answer": "3 ml",
+          "checks": [
+            {
+              "expr": "1000/4",
+              "result": 250
+            },
+            {
+              "expr": "750/250",
+              "result": 3
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "title": "Common mistakes",
+          "items": [
+            "Using the diluent volume when the label gives a different final volume.",
+            "Forgetting to change g to mg before dividing.",
+            "Dividing the vial amount by the dose instead of the dose by the strength.",
+            "Taking the diluent or its volume from memory instead of the label."
+          ]
+        },
+        {
+          "type": "check",
+          "title": "Check yourself",
+          "items": [
+            {
+              "text": "The vial holds 500 mg. Add 5 ml of diluent. What is the strength after mixing in mg per ml?",
+              "unit": "mg per ml",
+              "expected": 100,
+              "expr": "500/5",
+              "hint": "500 ÷ 5."
+            },
+            {
+              "text": "The order is 200 mg. The vial holds 500 mg. Add 9.6 ml to give a final volume of 10 ml. How many ml do you draw up?",
+              "unit": "ml",
+              "expected": 4,
+              "expr": "200/(500/10)",
+              "hint": "Use the final volume: 500 ÷ 10 = 50 mg per ml, then 200 ÷ 50."
+            },
+            {
+              "text": "The order is 500 mg. The vial holds 1 g. Add 4 ml of diluent. How many ml do you draw up?",
+              "unit": "ml",
+              "expected": 2,
+              "expr": "500/(1000/4)",
+              "hint": "1 g = 1000 mg. 1000 ÷ 4 = 250 mg per ml."
+            }
+          ]
+        }
+      ],
+      "status": "draft",
+      "set": {
+        "kinds": [
+          "recon"
+        ]
+      }
+    },
+    {
+      "id": "l16",
+      "title": "Dilution: making a weaker liquid",
+      "minutes": 5,
+      "summary": "Use one balance to find any missing strength or volume.",
+      "try": {
+        "label": "Open Dilute",
+        "route": "dilute"
+      },
+      "practise": {
+        "label": "Practise reconstitution and dilution",
+        "route": "practice-mode",
+        "category": "recon"
+      },
+      "pages": [
+        {
+          "type": "idea",
+          "title": "The amount of drug stays the same",
+          "text": "When you add diluent to a liquid, the drug does not change. Only the liquid around it increases, so each ml holds less. That gives one balance:",
+          "points": [
+            "Stock strength × Stock volume = Final strength × Final volume",
+            "Three numbers are known; you find the fourth",
+            "Diluent to add = Final volume − Stock volume"
+          ]
+        },
+        {
+          "type": "idea",
+          "title": "Write both strengths the same way",
+          "text": "The two strengths must be in the same form before you use them.",
+          "points": [
+            "A percentage is grams in 100 ml: 1% = 1 g in 100 ml = 10 mg per ml",
+            "A ratio 1 in 1000 is 1 g in 1000 ml = 1 mg per ml",
+            "1 mg = 1000 mcg, so 250 mcg per ml = 0.25 mg per ml"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example 1: how much stock",
+          "question": "The stock is 50 mg per ml. Make 100 ml of 10 mg per ml.",
+          "steps": [
+            "Stock volume = Final strength × Final volume ÷ Stock strength",
+            "10 × 100 ÷ 50 = 20 ml of stock",
+            "Diluent to add = 100 − 20 = 80 ml"
+          ],
+          "answer": "20 ml of stock and 80 ml of diluent",
+          "checks": [
+            {
+              "expr": "10*100/50",
+              "result": 20
+            },
+            {
+              "expr": "100-20",
+              "result": 80
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Example 2: a percentage",
+          "question": "1 ml of a 10% solution is made up to 20 ml. What is the final strength?",
+          "steps": [
+            "Final strength = Stock strength × Stock volume ÷ Final volume",
+            "10% × 1 ÷ 20 = 0.5%",
+            "Check: 0.5% is 5 mg per ml; 5 × 20 = 100 mg, the same as 1 ml of 10% (100 mg)"
+          ],
+          "answer": "0.5%",
+          "checks": [
+            {
+              "expr": "10*1/20",
+              "result": 0.5
+            },
+            {
+              "expr": "5*20",
+              "result": 100
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "title": "Common mistakes",
+          "items": [
+            "Treating 2% as 2 mg per ml (it is 20 mg per ml).",
+            "Giving the diluent volume when the question asks for the stock volume.",
+            "Mixing mg and mcg per ml without changing one of them.",
+            "Getting a final strength stronger than the stock: a dilution always makes a liquid weaker."
+          ]
+        },
+        {
+          "type": "check",
+          "title": "Check yourself",
+          "items": [
+            {
+              "text": "You have 5 ml of 100 mg per ml and dilute it to 20 mg per ml. What is the final volume?",
+              "unit": "ml",
+              "expected": 25,
+              "expr": "100*5/20",
+              "hint": "100 × 5 ÷ 20."
+            },
+            {
+              "text": "The stock is 2%. How many ml of stock make 50 ml of 10 mg per ml?",
+              "unit": "ml",
+              "expected": 25,
+              "expr": "10*50/20",
+              "hint": "2% = 20 mg per ml. Then 10 × 50 ÷ 20."
+            },
+            {
+              "text": "The stock is 50 mg per ml. You need 100 ml of 10 mg per ml. How much diluent do you add?",
+              "unit": "ml",
+              "expected": 80,
+              "expr": "100-10*100/50",
+              "hint": "Stock: 10 × 100 ÷ 50 = 20 ml. Diluent: 100 − 20."
+            }
+          ]
+        }
+      ],
+      "status": "draft",
+      "set": {
+        "kinds": [
+          "dilute"
+        ]
+      }
+    },
+    {
       "id": "l8",
       "title": "Does the answer make sense?",
       "minutes": 3,
