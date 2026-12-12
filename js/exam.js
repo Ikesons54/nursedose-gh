@@ -16,7 +16,8 @@
     { key: 'weight', label: 'Weight-based', count: 8 },
     { key: 'mgml', label: 'mg and ml', count: 8 },
     { key: 'child', label: 'Child dose rules', count: 8 },
-    { key: 'iv', label: 'IV and time', count: 8 }
+    { key: 'iv', label: 'IV and time', count: 8 },
+    { key: 'recon', label: 'Reconstitution and dilution', count: 8 }
   ];
 
   var setupEl = document.getElementById('ex-setup');
@@ -131,7 +132,7 @@
 
     var n = bank.length ? examSize(category) : 0;
     var secs = logic.totalSeconds(n);
-    var info = el('p', 'ex-info', n ? n + ' questions \u00B7 ' + minutesText(secs) : 'Loading questions\u2026');
+    var info = el('p', 'ex-info', n ? n + ' questions · ' + minutesText(secs) : 'Loading questions…');
     setupEl.appendChild(info);
 
     var rules = el('ul', 'ex-rules');
@@ -140,12 +141,14 @@
     });
     setupEl.appendChild(rules);
 
-    var start = el('button', 'primary install-btn', n ? 'Start exam' : 'Loading\u2026');
+    var start = el('button', 'primary install-btn', n ? 'Start exam' : 'Loading…');
     start.type = 'button';
     start.disabled = !n;
     start.addEventListener('click', function () { begin(category); });
     setupEl.appendChild(start);
-    setupEl.appendChild(el('p', 'muted pm-note', 'Questions reviewed by a nursing tutor and a pharmacist.'));
+    setupEl.appendChild(el('p', 'muted pm-note', category === 'recon'
+      ? 'Draft questions: waiting for review by a nursing tutor and a pharmacist.'
+      : 'Questions reviewed by a nursing tutor and a pharmacist.'));
   }
 
   function begin(cat) {
@@ -404,7 +407,7 @@
     if (types.length > 1) {
       resultsEl.appendChild(el('h2', 'pm-label', 'By type'));
       var dl = el('dl', 'steps');
-      var names = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time' };
+      var names = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time', child: 'Child dose rules', recon: 'Reconstitution and dilution' };
       types.forEach(function (k) {
         var row = el('div');
         row.appendChild(el('dt', null, names[k] || k));
