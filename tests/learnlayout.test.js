@@ -32,7 +32,7 @@ test('the routes were read from js/menu.js', () => {
 
 test('Learn chips for students: Lessons, Formulas, Reference, Simulation Lab', () => {
   const learn = routes.filter(r => r.tab === 'learn' && r.chip && (!r.modes || r.modes.includes('student'))).map(r => r.chip);
-  assert.deepStrictEqual(learn, ['Lessons', 'Formulas', 'Reference', 'Simulation Lab']);
+  assert.deepStrictEqual(learn, ['Lessons', 'Formulas', 'Reference', 'Labels', 'Simulation Lab']);
 });
 
 test('the Simulation Lab is for students only and has its own screen', () => {
