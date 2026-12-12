@@ -987,6 +987,31 @@
     </section>
 
     <!-- Simulation Lab (coming in V2.5; nothing here works yet) -->
+    <section id="view-labels" data-view="labels" hidden>
+      <h1 class="view-title" tabindex="-1">Training labels</h1>
+      <p class="muted">Learn to read a medicine label before you calculate. These are made-up drawings. Tap any part of a label to see what it means and what to check.</p>
+      <section class="calc" aria-labelledby="lb-title">
+        <h2 id="lb-title">Read a label</h2>
+        <p class="muted">Every label here is marked TRAINING ONLY. The names and numbers are invented for practice. This screen never gives a dose, a safe range, a diluent or a volume for real care.</p>
+        <form id="lb-form" novalidate>
+          <fieldset class="seg">
+            <legend class="sr">Kind of container</legend>
+            <label><input type="radio" name="lbkind" value="vial" checked><span>Liquid vial</span></label>
+            <label><input type="radio" name="lbkind" value="ampoule"><span>Ampoule</span></label>
+            <label><input type="radio" name="lbkind" value="powder"><span>Powder vial</span></label>
+            <label><input type="radio" name="lbkind" value="diluent"><span>Diluent</span></label>
+          </fieldset>
+        </form>
+        <div id="lb-stage" class="lb-stage"></div>
+        <div id="lb-panel" class="lb-panel" aria-live="polite"></div>
+        <div class="lb-actions"><button type="button" id="lb-next" class="ghost">Show another example</button></div>
+        <details class="example">
+          <summary>Read this label as text</summary>
+          <p id="lb-text"></p>
+        </details>
+      </section>
+    </section>
+
     <section id="view-sim-lab" data-view="sim-lab" hidden>
       <h1 class="view-title" tabindex="-1">Simulation Lab</h1>
       <p class="muted">Practise clinical tasks step by step in made-up, safe scenarios.</p>
@@ -1103,8 +1128,8 @@
         <p class="muted">A simulation in this app is never proof of competence or a certificate, and it never replaces supervised practice on a manikin or on the ward. CPR and first aid content will be reviewed by a certified instructor first.</p>
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
-      <p class="brand">Powered by FWXplus <span class="build">· v0.33</span></p>
-      <p class="muted">Build 0.33 (Dilution)</p>
+      <p class="brand">Powered by FWXplus <span class="build">· v0.34</span></p>
+      <p class="muted">Build 0.34 (Training labels)</p>
     </section>
   </main>
 
@@ -1112,7 +1137,7 @@
 
   <footer>
     <p class="note">For learning only. Always check doses with your tutor and your hospital’s protocol.</p>
-    <p class="brand">Powered by FWXplus <span class="build">· v0.33</span></p>
+    <p class="brand">Powered by FWXplus <span class="build">· v0.34</span></p>
   </footer>
 
   <script src="js/mode.js"></script>
@@ -1150,6 +1175,8 @@
   <script src="js/safescreen.js"></script>
   <script src="js/reconstitutescreen.js"></script>
   <script src="js/dilutescreen.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/labelscreen.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/lessons.js"></script>
   <script src="js/formulas.js"></script>
