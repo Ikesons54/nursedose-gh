@@ -1,18 +1,20 @@
 /* NurseDose GH - question kinds. Every practice or exam question has a kind:
-     dose (default)  weight  mgml  unit  time  iv  child  safe  drip  halflife  arith  multi
+     dose (default)  weight  mgml  unit  time  iv  child  safe  drip  halflife  recon  dilute  arith  multi
+   recon  = reconstitution: a powder in a vial mixed with a diluent (js/reconstitute.js)
+   dilute = dilution: a weaker liquid made from a stronger one (js/dilute.js)
    arith  = one worked sum (used inside multi-step questions), e.g. "50 × 22 ÷ 4"
    multi  = a question in parts (a), (b), (c); each part is a question of another kind
    This file knows how to show the text, name the answer unit, and solve each kind.
    Works in the browser and in Node. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./calculator.js'), require('./weight.js'), require('./convert.js'), require('./iv.js'), require('./childdose.js'), require('./safedose.js'), require('./drip.js'), require('./halflife.js'));
+    module.exports = factory(require('./calculator.js'), require('./weight.js'), require('./convert.js'), require('./iv.js'), require('./childdose.js'), require('./safedose.js'), require('./drip.js'), require('./halflife.js'), require('./reconstitute.js'), require('./dilute.js'));
   } else {
     root.NurseDose = root.NurseDose || {};
     var N = root.NurseDose;
-    root.NurseDose.qkinds = factory(N.calculator, N.weight, N.convert, N.iv, N.childdose, N.safedose, N.drip, N.halflife);
+    root.NurseDose.qkinds = factory(N.calculator, N.weight, N.convert, N.iv, N.childdose, N.safedose, N.drip, N.halflife, N.reconstitute, N.dilute);
   }
-}(typeof self !== 'undefined' ? self : this, function (calc, weight, convert, iv, child, safe, drip, halflife) {
+}(typeof self !== 'undefined' ? self : this, function (calc, weight, convert, iv, child, safe, drip, halflife, recon, dilute) {
 
   var LETTERS = 'abcdefgh';
   function kindOf(q) { return q.kind || 'dose'; }
@@ -101,6 +103,8 @@
       case 'safe': return safe.checkSafeDose(q.input);
       case 'drip': return drip.calculateDrip(q.input);
       case 'halflife': return halflife.calculateHalfLife(q.input);
+      case 'recon': return recon ? recon.calculateReconstitution(q.input) : { ok: false, errors: ['The reconstitution tool has not loaded.'] };
+      case 'dilute': return dilute ? dilute.calculateDilution(q.input) : { ok: false, errors: ['The dilution tool has not loaded.'] };
       case 'arith': return arith(q);
       case 'multi': return multi(q);
       default: return calc.calculateDose(q);
@@ -122,7 +126,7 @@
   function tool(q) {
     var k = kindOf(q);
     if (k === 'multi') return tool(q.parts[q.parts.length - 1]);
-    return { dose: 'calculator', weight: 'weight', mgml: 'convert', unit: 'convert', time: 'convert', iv: 'iv', child: 'child', safe: 'weight', drip: 'iv', halflife: 'convert', arith: 'calculator' }[k];
+    return { dose: 'calculator', weight: 'weight', mgml: 'convert', unit: 'convert', time: 'convert', iv: 'iv', child: 'child', safe: 'weight', drip: 'iv', halflife: 'convert', recon: 'reconstitute', dilute: 'dilute', arith: 'calculator' }[k];
   }
 
   return { kindOf: kindOf, text: text, unit: unit, solve: solve, solvedNumber: solvedNumber, tool: tool, parts: parts, partQuestion: partQuestion, LETTERS: LETTERS };

@@ -1,0 +1,433 @@
+{
+  "category": "recon",
+  "questions": [
+    {
+      "id": "r01",
+      "drug": "Drug A",
+      "kind": "recon",
+      "level": "easy",
+      "text": "The order is 250 mg of drug A. The vial holds 500 mg of powder. The label says to add 10 ml of diluent. How many ml do you draw up?",
+      "unit": "ml",
+      "expected": 5,
+      "input": {
+        "vialAmount": 500,
+        "vialUnit": "mg",
+        "diluentVolume": 10,
+        "desiredDose": 250,
+        "desiredUnit": "mg"
+      },
+      "traps": [
+        {
+          "value": 0.5,
+          "reason": "volume",
+          "hint": "You divided the dose by the vial amount but did not multiply by the volume. 250 ÷ 500 × 10."
+        },
+        {
+          "value": 20,
+          "reason": "inverted",
+          "hint": "You divided the wrong way round. The desired dose goes on top: 250 ÷ 50 mg per ml."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r02",
+      "drug": "Drug B",
+      "kind": "recon",
+      "level": "easy",
+      "text": "The order is 500 mg of drug B. The vial holds 1 g of powder. The label says to add 4 ml of diluent. How many ml do you draw up?",
+      "unit": "ml",
+      "expected": 2,
+      "input": {
+        "vialAmount": 1,
+        "vialUnit": "g",
+        "diluentVolume": 4,
+        "desiredDose": 500,
+        "desiredUnit": "mg"
+      },
+      "traps": [
+        {
+          "value": 2000,
+          "reason": "units",
+          "hint": "Change 1 g to 1000 mg first, so both amounts are in mg."
+        },
+        {
+          "value": 0.5,
+          "reason": "volume",
+          "hint": "Multiply by the final volume too: 500 ÷ 1000 × 4."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r03",
+      "drug": "Drug C",
+      "kind": "recon",
+      "level": "intermediate",
+      "text": "The order is 750 mg of drug C. The vial holds 1 g of powder. The label says to add 3.4 ml of diluent, which gives a final volume of 4 ml. How many ml do you draw up?",
+      "unit": "ml",
+      "expected": 3,
+      "input": {
+        "vialAmount": 1,
+        "vialUnit": "g",
+        "diluentVolume": 3.4,
+        "finalVolume": 4,
+        "desiredDose": 750,
+        "desiredUnit": "mg"
+      },
+      "traps": [
+        {
+          "value": 2.55,
+          "reason": "displacement",
+          "hint": "You used the 3.4 ml of diluent. The powder takes up space, so use the final volume on the label: 4 ml."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r04",
+      "drug": "Drug D",
+      "kind": "recon",
+      "level": "intermediate",
+      "text": "The order is 200 mg of drug D. The vial holds 500 mg of powder. The label says to add 9.6 ml of diluent, which gives a final volume of 10 ml. How many ml do you draw up?",
+      "unit": "ml",
+      "expected": 4,
+      "input": {
+        "vialAmount": 500,
+        "vialUnit": "mg",
+        "diluentVolume": 9.6,
+        "finalVolume": 10,
+        "desiredDose": 200,
+        "desiredUnit": "mg"
+      },
+      "traps": [
+        {
+          "value": 3.84,
+          "reason": "displacement",
+          "hint": "Use the final volume (10 ml), not the diluent added (9.6 ml). The drug is spread through all 10 ml."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r05",
+      "drug": "Drug E",
+      "kind": "recon",
+      "level": "easy",
+      "text": "The vial holds 500 mg of drug E as a powder. The label says to add 5 ml of diluent. What is the strength after mixing in mg per ml?",
+      "unit": "mg per ml",
+      "expected": 100,
+      "input": {
+        "vialAmount": 500,
+        "vialUnit": "mg",
+        "diluentVolume": 5
+      },
+      "traps": [
+        {
+          "value": 0.01,
+          "reason": "inverted",
+          "hint": "Strength after mixing = Amount of drug in the vial ÷ Final volume: 500 ÷ 5."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r06",
+      "drug": "Drug F",
+      "kind": "recon",
+      "level": "intermediate",
+      "text": "The order is 4,000 units of drug F. The vial holds 10,000 units of powder. The label says to add 5 ml of diluent. How many ml do you draw up?",
+      "unit": "ml",
+      "expected": 2,
+      "input": {
+        "vialAmount": 10000,
+        "vialUnit": "units",
+        "diluentVolume": 5,
+        "desiredDose": 4000,
+        "desiredUnit": "units"
+      },
+      "traps": [
+        {
+          "value": 0.4,
+          "reason": "volume",
+          "hint": "Multiply by the volume too: 4000 ÷ 10000 × 5."
+        },
+        {
+          "value": 12.5,
+          "reason": "inverted",
+          "hint": "The desired dose goes on top: 4000 ÷ 2000 units per ml."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r07",
+      "drug": "Drug G",
+      "kind": "recon",
+      "level": "difficult",
+      "text": "The order is 350 mg of drug G. The vial holds 1 g of powder. The label says to add 6.6 ml of diluent, which gives a final volume of 7 ml. How many ml do you draw up? Round to 2 decimal places.",
+      "unit": "ml",
+      "expected": 2.45,
+      "input": {
+        "vialAmount": 1,
+        "vialUnit": "g",
+        "diluentVolume": 6.6,
+        "finalVolume": 7,
+        "desiredDose": 350,
+        "desiredUnit": "mg"
+      },
+      "traps": [
+        {
+          "value": 2.31,
+          "reason": "displacement",
+          "hint": "Use the final volume on the label (7 ml), not the 6.6 ml of diluent."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r08",
+      "drug": "Drug H",
+      "kind": "recon",
+      "level": "difficult",
+      "text": "The order is 750 mcg of drug H. The vial holds 5 mg of powder. The label says to add 2 ml of diluent. How many ml do you draw up?",
+      "unit": "ml",
+      "expected": 0.3,
+      "input": {
+        "vialAmount": 5,
+        "vialUnit": "mg",
+        "diluentVolume": 2,
+        "desiredDose": 750,
+        "desiredUnit": "mcg"
+      },
+      "traps": [
+        {
+          "value": 300,
+          "reason": "units",
+          "hint": "Make the units match first: 5 mg = 5000 mcg, so the strength is 2500 mcg per ml."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r09",
+      "drug": "Drug J",
+      "kind": "recon",
+      "level": "intermediate",
+      "text": "The order is 0.1 g of drug J. The vial holds 250 mg of powder. The label says to add 5 ml of diluent. How many ml do you draw up?",
+      "unit": "ml",
+      "expected": 2,
+      "input": {
+        "vialAmount": 250,
+        "vialUnit": "mg",
+        "diluentVolume": 5,
+        "desiredDose": 0.1,
+        "desiredUnit": "g"
+      },
+      "traps": [
+        {
+          "value": 0.002,
+          "reason": "units",
+          "hint": "Change 0.1 g to 100 mg first."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r10",
+      "drug": "Drug K",
+      "kind": "dilute",
+      "level": "easy",
+      "text": "The stock drug K is 50 mg per ml. How many ml of stock do you need to make 100 ml of 10 mg per ml?",
+      "unit": "ml",
+      "expected": 20,
+      "input": {
+        "find": "stockVolume",
+        "stockStrength": 50,
+        "stockUnit": "mg/ml",
+        "finalStrength": 10,
+        "finalUnit": "mg/ml",
+        "finalVolume": 100
+      },
+      "traps": [
+        {
+          "value": 500,
+          "reason": "inverted",
+          "hint": "Stock volume = Final strength × Final volume ÷ Stock strength: 10 × 100 ÷ 50."
+        },
+        {
+          "value": 80,
+          "reason": "diluent",
+          "hint": "80 ml is the diluent to add. The question asks for the stock."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r11",
+      "drug": "Drug L",
+      "kind": "dilute",
+      "level": "easy",
+      "text": "You have 5 ml of drug L 100 mg per ml. You dilute it to 20 mg per ml. What is the final volume in ml?",
+      "unit": "ml",
+      "expected": 25,
+      "input": {
+        "find": "finalVolume",
+        "stockStrength": 100,
+        "stockUnit": "mg/ml",
+        "stockVolume": 5,
+        "finalStrength": 20,
+        "finalUnit": "mg/ml"
+      },
+      "traps": [
+        {
+          "value": 1,
+          "reason": "inverted",
+          "hint": "Final volume = Stock strength × Stock volume ÷ Final strength: 100 × 5 ÷ 20."
+        },
+        {
+          "value": 20,
+          "reason": "diluent",
+          "hint": "20 ml is the diluent added. The final volume includes the 5 ml of stock."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r12",
+      "drug": "Drug M",
+      "kind": "dilute",
+      "level": "intermediate",
+      "text": "1 ml of drug M 10% is made up to 20 ml with diluent. What is the final strength in %?",
+      "unit": "%",
+      "expected": 0.5,
+      "input": {
+        "find": "finalStrength",
+        "stockStrength": 10,
+        "stockUnit": "%",
+        "stockVolume": 1,
+        "finalUnit": "%",
+        "finalVolume": 20
+      },
+      "traps": [
+        {
+          "value": 200,
+          "reason": "inverted",
+          "hint": "Final strength = Stock strength × Stock volume ÷ Final volume: 10 × 1 ÷ 20."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r13",
+      "drug": "Drug N",
+      "kind": "dilute",
+      "level": "intermediate",
+      "text": "The stock drug N is 2%. How many ml of stock do you need to make 50 ml of 10 mg per ml?",
+      "unit": "ml",
+      "expected": 25,
+      "input": {
+        "find": "stockVolume",
+        "stockStrength": 2,
+        "stockUnit": "%",
+        "finalStrength": 10,
+        "finalUnit": "mg/ml",
+        "finalVolume": 50
+      },
+      "traps": [
+        {
+          "value": 250,
+          "reason": "percent",
+          "hint": "2% is not 2 mg per ml. A percentage is grams in 100 ml: 2% = 20 mg per ml."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r14",
+      "drug": "Drug P",
+      "kind": "dilute",
+      "level": "difficult",
+      "text": "You have 1 ml of drug P 1 in 1000. You dilute it to 1 in 10,000. What is the final volume in ml?",
+      "unit": "ml",
+      "expected": 10,
+      "input": {
+        "find": "finalVolume",
+        "stockStrength": 1000,
+        "stockUnit": "ratio",
+        "stockVolume": 1,
+        "finalStrength": 10000,
+        "finalUnit": "ratio"
+      },
+      "traps": [
+        {
+          "value": 0.1,
+          "reason": "ratio",
+          "hint": "1 in 10,000 is weaker than 1 in 1000, so the final volume must be bigger than 1 ml. 1 in 1000 = 1 mg per ml, 1 in 10,000 = 0.1 mg per ml."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r15",
+      "drug": "Drug Q",
+      "kind": "dilute",
+      "level": "difficult",
+      "text": "The stock drug Q is 5 mg per ml. How many ml of stock do you need to make 20 ml of 250 mcg per ml?",
+      "unit": "ml",
+      "expected": 1,
+      "input": {
+        "find": "stockVolume",
+        "stockStrength": 5,
+        "stockUnit": "mg/ml",
+        "finalStrength": 250,
+        "finalUnit": "mcg/ml",
+        "finalVolume": 20
+      },
+      "traps": [
+        {
+          "value": 1000,
+          "reason": "units",
+          "hint": "Write both strengths the same way: 250 mcg per ml = 0.25 mg per ml."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "r16",
+      "drug": "Drug R",
+      "kind": "multi",
+      "level": "difficult",
+      "status": "draft",
+      "unit": "mg per ml",
+      "text": "A vial holds 1000 mg of drug R as a powder. The label says to add 10 ml of diluent.",
+      "parts": [
+        {
+          "ask": "What is the strength after mixing in mg per ml?",
+          "kind": "recon",
+          "unit": "mg per ml",
+          "input": {
+            "vialAmount": 1000,
+            "vialUnit": "mg",
+            "diluentVolume": 10
+          }
+        },
+        {
+          "ask": "You take 2 ml of the mixed liquid and make it up to 20 ml with diluent. What is the final strength in mg per ml?",
+          "kind": "dilute",
+          "unit": "mg per ml",
+          "input": {
+            "find": "finalStrength",
+            "stockStrength": 100,
+            "stockUnit": "mg/ml",
+            "stockVolume": 2,
+            "finalUnit": "mg/ml",
+            "finalVolume": 20
+          }
+        }
+      ],
+      "expected": 10,
+      "traps": []
+    }
+  ]
+}
