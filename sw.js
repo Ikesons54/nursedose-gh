@@ -3,7 +3,7 @@
    Serves the saved copy straight away, then quietly updates it when online.
    Change VERSION with every push: a new VERSION is how open apps (including ones on a home screen)
    learn that an update is ready and refresh themselves (see js/pwa.js). */
-var VERSION = 'nursedose-v34';
+var VERSION = 'nursedose-v34b';
 var ASSETS = [
   './',
   'index.html',
@@ -17,7 +17,7 @@ var ASSETS = [
   'js/calculator.js',
   'js/iv.js', 'js/childdose.js', 'js/safedose.js', 'js/drip.js',
   'js/weight.js',
-  'js/convert.js', 'js/reconstitute.js', 'js/dilute.js',
+  'js/convert.js', 'js/reconstitute.js', 'js/dilute.js', 'js/syringe.js',
   'js/halflife.js', 'js/qkinds.js', 'js/drills.js',
   'js/grader.js',
   'js/examlogic.js',
