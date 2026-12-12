@@ -5,7 +5,7 @@ const path = require('path');
 const { gradeAnswer, parseAnswer } = require('../js/grader.js');
 
 const bank = {};
-['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'].forEach(f => {
+['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child', 'recon'].forEach(f => {
   JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'questions', f + '.json'), 'utf8'))
     .questions.forEach(q => { bank[q.id] = q; });
 });

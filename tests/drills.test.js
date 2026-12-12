@@ -9,7 +9,7 @@ const grader = require('../js/grader.js');
 
 const dir = path.join(__dirname, '..', 'data', 'questions');
 const bank = [];
-['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'].forEach(f => {
+['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child', 'recon'].forEach(f => {
   const d = JSON.parse(fs.readFileSync(path.join(dir, f + '.json'), 'utf8'));
   d.questions.forEach(q => { q.category = d.category; bank.push(q); });
 });
@@ -31,9 +31,12 @@ test('a level written in the data wins', () => {
   assert.strictEqual(drills.levelOf(Object.assign({}, bank[0], { level: 'difficult' })), 'difficult');
 });
 
-test('fresh numbers: every question, every level, 20 tries each (multi-step questions stay as written)', () => {
+// A reconstitution question that only reads the label (strength after mixing) has nothing that may change:
+// the vial amount and the volumes are the label's, never invented. It stays as written, like multi-step questions.
+const labelOnly = q => kinds.kindOf(q) === 'recon' && q.input.desiredDose === undefined;
+test('fresh numbers: every question, every level, 20 tries each (multi-step and label-only questions stay as written)', () => {
   const rand = seeded(7);
-  bank.filter(q => kinds.kindOf(q) !== 'multi').forEach(q => drills.LEVELS.forEach(lv => {
+  bank.filter(q => kinds.kindOf(q) !== 'multi' && !labelOnly(q)).forEach(q => drills.LEVELS.forEach(lv => {
     let made = 0;
     for (let i = 0; i < 20; i++) {
       const v = drills.variant(q, lv, rand);
@@ -53,6 +56,8 @@ test('fresh numbers: every question, every level, 20 tries each (multi-step ques
       if (kinds.unit(v) === 'tablets') assert.ok(v.expected % 0.5 === 0 && v.expected <= 4, v.id + ' odd tablets ' + v.expected);
       if (kinds.kindOf(q) === 'weight') assert.strictEqual(v.input.dosePerKg, q.input.dosePerKg, 'dose per kg must not change');
       if (kinds.kindOf(q) === 'dose') { assert.strictEqual(v.stock, q.stock); assert.strictEqual(v.stockUnit, q.stockUnit); }
+      if (kinds.kindOf(q) === 'recon') ['vialAmount', 'vialUnit', 'diluentVolume', 'finalVolume'].forEach(k => assert.strictEqual(v.input[k], q.input[k], v.id + ' changed the label: ' + k));
+      if (kinds.kindOf(q) === 'dilute') { assert.strictEqual(v.input.stockStrength, q.input.stockStrength, v.id + ' changed the stock strength'); assert.strictEqual(v.input.stockUnit, q.input.stockUnit); }
     }
     assert.ok(made > 0, 'no fresh question for ' + q.id + ' at ' + lv);
   }));
@@ -60,7 +65,7 @@ test('fresh numbers: every question, every level, 20 tries each (multi-step ques
 
 test('makeSet gives the count asked, at the level asked, with no repeats', () => {
   const rand = seeded(11);
-  ['all', 'tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'].forEach(cat => {
+  ['all', 'tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child', 'recon'].forEach(cat => {
     drills.LEVELS.concat(['any']).forEach(lv => {
       [false, true].forEach(fresh => {
         const set = drills.makeSet({ bank, category: cat, level: lv, count: 10, fresh, rand });
@@ -117,7 +122,7 @@ test('mastery: wrong twice in a row still needs two rights after', () => {
 });
 
 test('timed challenges have a time for every topic', () => {
-  ['all', 'tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'].forEach(c => assert.ok(drills.timedSeconds(c) >= 60));
+  ['all', 'tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child', 'recon'].forEach(c => assert.ok(drills.timedSeconds(c) >= 60));
 });
 
 console.log(passed + ' passed');
