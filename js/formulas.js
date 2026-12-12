@@ -58,7 +58,9 @@
       calculator: ['Open the calculator', 'calculator'],
       iv: ['Open the IV calculator', 'iv'],
       weight: ['Open the weight-based calculator', 'weight'],
-      convert: ['Open the converter', 'convert']
+      convert: ['Open the converter', 'convert'],
+      reconstitute: ['Open Reconstitute', 'reconstitute'],
+      dilute: ['Open Dilute', 'dilute']
     };
     if (f.link && LINKS[f.link]) {
       var b = el('button', 'ghost fl-go', LINKS[f.link][0]);

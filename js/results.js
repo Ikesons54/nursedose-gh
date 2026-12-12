@@ -11,7 +11,7 @@
   var KEY = 'nd_results';
   var MAX = 100;
   var KINDS = ['exam', 'practice'];
-  var CATEGORIES = ['all', 'tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'];
+  var CATEGORIES = ['all', 'tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child', 'recon'];
   var memory = [];
   var listeners = [];
 
@@ -164,9 +164,12 @@
   }
 
   /* ---------- exam readiness ---------- */
-  // For each topic (7, with child dose rules): your accuracy over the last 3 sets that included it, in the last
-  // 30 days. Topics you have not tried count as 0. Readiness is the average of the 6.
-  var TOPICS = CATEGORIES.slice(1);
+  // For each reviewed topic: your accuracy over the last 3 sets that included it, in the last 30 days.
+  // Topics you have not tried count as 0. Readiness is the average over TOPICS.
+  // A topic whose questions are all still Draft (recon, added in build 0.33) is saved and shown like any
+  // other, but joins readiness once a tutor approves it.
+  var DRAFT_TOPICS = ['recon'];
+  var TOPICS = CATEGORIES.slice(1).filter(function (t) { return DRAFT_TOPICS.indexOf(t) === -1; });
   function readiness(now) {
     now = now ? new Date(now).getTime() : Date.now();
     var since = now - 30 * 86400000;
