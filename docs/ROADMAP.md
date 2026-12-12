@@ -1,5 +1,5 @@
 # NurseDose GH: build plan and to-do list
-Updated 12 December 2026. App build 0.31.1 (learning screens redesign, R5 and R6, with automatic updates); V1.5 Day 1 done. Product detail and status live in `docs/PRD.md` (v4).
+Updated 12 December 2026. App build 0.32 (Reconstitute screen); V1.5 Days 1 and 2 done. Product detail and status live in `docs/PRD.md` (v4).
 
 ## Where we are
 - **The MVP is complete.** Build 0.27 is live and matches the repository (checked 9 December 2026).
@@ -19,7 +19,7 @@ Updated 12 December 2026. App build 0.31.1 (learning screens redesign, R5 and R6
 | Day | Build | What gets built | Done when |
 |---|---|---|---|
 | 1 | 0.32 | **Reconstitution logic** (`js/reconstitute.js`): Strength after mixing = Amount of drug in the vial ÷ Final volume; Volume to draw up = Desired dose ÷ Strength after mixing; units g, mg, mcg, units; final volume from the label when the powder adds volume. Steps with a "why", a backwards check, ratio and proportion | Tests pass for every worked example. **Done 11 Dec** (`js/reconstitute.js`, `tests/reconstitute.test.js`, 18 checks; no screen yet) |
-| 2 | 0.32 | **Reconstitution screen**: new Calculate chip, the student types the numbers from the label (the app never supplies a diluent, volume or dose), a "missing information" warning. "Which formula do I use?" learns the new paths | Works at 320 px, offline, both themes |
+| 2 | 0.32 | **Reconstitution screen**: new Calculate chip, the student types the numbers from the label (the app never supplies a diluent, volume or dose), a "missing information" warning. "Which formula do I use?" learns the new paths | Works at 320 px, offline, both themes. **Done 12 Dec** (`js/reconstitutescreen.js`, `tests/reconscreen.test.js`; Reconstitute chip in Calculate, share button, "Which formula?" path) |
 | 3 | 0.33 | **Dilution logic and screen**: Stock strength × Stock volume = Final strength × Final volume, solved for whichever value is missing; percentages and ratio strengths; a part of the Convert or Reconstitution screen | Tests pass |
 | 4 | 0.33 | **Lessons 15 (Reconstitution) and 16 (Dilution)**, formulas, about 16 Draft questions in a new topic "Reconstitution and dilution" with fresh numbers and trap hints. The new question kinds are added to `js/qkinds.js` and `js/drills.js`, so the topic gets Easy, Intermediate and Difficult levels, fresh numbers, timed challenges and Mastery mode, as the reviewers asked. Supabase update 004 (new topic) | Lessons render; questions pass the question checks; the topic works in every practice style |
 | 5 | 0.34 | **Training label drawings**: an SVG builder for fictional vials, ampoules, powders and diluents, always marked "Training only". Tap a part (name, strength, volume, diluent, expiry, batch) to see what it means | Labels readable on a small phone; text descriptions present |
@@ -78,10 +78,10 @@ Starts after V1.5. Pharmacy content (days 15 to 18) starts only once a pharmacis
 - Move to a paid plan before a public launch
 
 ## Build history
+- 0.32 (12 Dec): V1.5 Days 1 and 2. Reconstitute screen in the Calculate tab: the student types the vial amount, the diluent or final volume and the ordered dose; the answer shows the volume to draw up and the strength after mixing, with steps, warnings and a share button. "Which formula do I use?" has a new path for powders. The app never supplies a diluent, volume or dose. Service worker v32
 - 0.31.1 (12 Dec): discipline menu stays on screen on phones; open and home-screen apps check for updates and refresh themselves (never mid-exam or mid-practice; a Refresh bar appears instead); switching mode opens Home (student) or Calculate (professional); screens a mode cannot open fix the address. Every push must change VERSION in `sw.js`
 - 0.31 update (12 Dec): About and safety page brought in line with the v4 vision (one platform, multiple disciplines; what is coming, version by version; safety points: you type the numbers, no patient data, training labels only, AI checked by people; three levels of learning), discipline menu and onboarding say when Pharmacy, Midwifery and Laboratory are coming, app description updated, service worker v31b
 - 0.31 (11 Dec): learning screens in the new layout (R5 and R6): one page-header style, practice and exam set-up in a card, teal for right answers and finished lessons, red for mistakes, lessons in two columns on desktop, softer "Which formula?" card, Simulation Lab "coming in version 2.5" page (Learn tab, students), old colour names retired from layout.css, new layout and contrast tests
-- 0.32 in progress (11 Dec): V1.5 Day 1, reconstitution logic and tests (not on screen until Day 2)
 - 0.30 (11 Dec): Home dashboard (R3): welcome, continue learning, quick access, real progress tiles with empty states; students open on Home
 - 0.29 (11 Dec): app shell (R2): desktop sidebar, slim rail on tablets, top bar with search, discipline menu (Nursing only, others shown as coming later) and account menu, Home tab replaces Progress tab, reference register added
 - 0.28 (10 Dec): design foundation (R1): design tokens, navy, blue and gold look, shared components, contrast tests, DESIGN_SYSTEM.md; unused files removed
