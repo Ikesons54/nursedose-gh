@@ -75,7 +75,7 @@
       if (shareBar) container.appendChild(shareBar);
     }
   }
-  var CALC_VIEWS = ['calculator', 'weight', 'child', 'iv', 'reconstitute', 'convert'];
+  var CALC_VIEWS = ['calculator', 'weight', 'child', 'iv', 'reconstitute', 'dilute', 'convert'];
 
   // Accepts 2.5, 2,5 and spaces. Empty counts as 0 (as before); the calculator then explains what to type.
   function readNumber(v) {
