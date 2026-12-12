@@ -12,9 +12,10 @@
     { key: 'weight', label: 'Weight-based' },
     { key: 'mgml', label: 'mg and ml' },
     { key: 'child', label: 'Child dose rules' },
-    { key: 'iv', label: 'IV and time' }
+    { key: 'iv', label: 'IV and time' },
+    { key: 'recon', label: 'Reconstitution and dilution' }
   ];
-  var FILES = ['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child'];
+  var FILES = ['tablets', 'syrups', 'injections', 'weight', 'mgml', 'iv', 'child', 'recon'];
 
   var chipsEl = document.getElementById('chips');
   var listEl = document.getElementById('qlist');
