@@ -100,3 +100,18 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--color-primary)
   background: var(--color-primary-navy); color: #FFFFFF; box-shadow: var(--shadow-raised); font-weight: var(--weight-semibold);
 }
 @media (prefers-color-scheme: dark) { .toast { background: var(--color-surface-soft); color: var(--color-text-primary); } }
+
+/* Training labels (build 0.34): the drawing is a picture of a made-up label; each part is a tap target. */
+.lb-stage { max-width: 24rem; margin: 0 auto 1rem; }
+.lb-svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.lb-hit { fill: transparent; stroke: transparent; }
+.lb-part { cursor: pointer; }
+.lb-part:hover .lb-hit { fill: var(--color-selected-bg); }
+.lb-part.is-on .lb-hit { fill: var(--color-selected-bg-strong); stroke: var(--color-primary); stroke-width: 2; }
+.lb-part:focus { outline: none; }
+.lb-part:focus-visible .lb-hit { stroke: var(--color-primary); stroke-width: 3; }
+.lb-panel { border: 2px solid var(--color-border); border-left: 6px solid var(--color-primary); border-radius: 12px; padding: .75rem 1rem; margin-bottom: 1rem; background: var(--color-surface); }
+.lb-panel h3 { margin: 0 0 .25rem; font-size: var(--text-lg); }
+.lb-panel p { margin: .25rem 0; }
+.lb-panel .lb-read { font-weight: 700; }
+.lb-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
