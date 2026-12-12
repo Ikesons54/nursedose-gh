@@ -145,6 +145,21 @@
       ]
     },
     {
+      key: 'mix', label: 'A powder that must be mixed with a diluent (reconstitution)', icon: 'beaker',
+      gives: [
+        { key: 'volume', label: 'The ordered dose, the amount of drug in the vial and the diluent or final volume from the label', example: 'Ordered: 250 mg. The vial holds 500 mg. After mixing the label says 5 ml.',
+          result: { title: 'Volume to draw up after mixing', formula: 'Strength after mixing = Amount of drug in the vial ÷ Final volume, then Volume to draw up = Desired dose ÷ Strength after mixing',
+            why: 'The powder is spread through all the liquid, so first find how much drug is in each ml, then how many ml hold the ordered dose.',
+            watch: 'Use the final volume from the label when it gives one. The powder takes up space, so it can be more than the diluent you add. Take the diluent and its volume from the label or the product information, never from memory.',
+            open: { route: 'reconstitute' } } },
+        { key: 'strength', label: 'The amount of drug in the vial and the diluent or final volume from the label', example: 'The vial holds 1 g. After mixing the label says 10 ml.',
+          result: { title: 'Strength after mixing', formula: 'Strength after mixing = Amount of drug in the vial ÷ Final volume',
+            why: 'You want to know how much drug is in each ml of the mixed liquid.',
+            watch: 'Change g to mg first if you want mg per ml (1 g = 1000 mg). Use the final volume from the label when it gives one.',
+            open: { route: 'reconstitute' } } }
+      ]
+    },
+    {
       key: 'convert', label: 'Change one unit to another', icon: 'swap',
       gives: [
         { key: 'mass', label: 'Weights or volumes (g, mg, mcg, kg, pounds, grains, L, ml, spoons, ounces)', example: 'Change 0.5 g to mg.',
