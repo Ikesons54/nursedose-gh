@@ -25,7 +25,8 @@
     { key: 'weight', label: 'Weight-based' },
     { key: 'mgml', label: 'mg and ml' },
     { key: 'iv', label: 'IV and time' },
-    { key: 'child', label: 'Child dose rules' }
+    { key: 'child', label: 'Child dose rules' },
+    { key: 'recon', label: 'Reconstitution and dilution' }
   ];
   var LEVELS = [
     { key: 'any', label: 'Any level' },
@@ -38,7 +39,7 @@
     { key: 'mastery', label: 'Mastery', about: 'A wrong answer comes back a little later. Get it right twice to master it.' },
     { key: 'timed', label: 'Timed challenge', about: 'Answer as many as you can before the time runs out. Fresh numbers every time.' }
   ];
-  var NAMES = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time', child: 'Child dose rules' };
+  var NAMES = { tablets: 'Tablets', syrups: 'Syrups', injections: 'Injections', weight: 'Weight-based', mgml: 'mg and ml', iv: 'IV and time', child: 'Child dose rules', recon: 'Reconstitution and dilution' };
 
   var setupEl = document.getElementById('pm-setup');
   var quizEl = document.getElementById('pm-quiz');
@@ -150,7 +151,9 @@
     start.addEventListener('click', startChosen);
     setupEl.appendChild(start);
 
-    setupEl.appendChild(el('p', 'muted pm-note', 'Questions reviewed by a nursing tutor and a pharmacist. Fresh-number questions keep the medicine, its strength and its dose per kg from a question in the bank.'));
+    setupEl.appendChild(el('p', 'muted pm-note', choice.category === 'recon'
+      ? 'Draft questions: waiting for review by a nursing tutor and a pharmacist. Fresh-number questions keep the vial label and the stock strength from a question in the bank.'
+      : 'Questions reviewed by a nursing tutor and a pharmacist. Fresh-number questions keep the medicine, its strength and its dose per kg from a question in the bank.'));
   }
 
   function startChosen() {
@@ -234,7 +237,7 @@
       card.appendChild(el('p', 'q-text', q.text));
       (session.partResults || []).forEach(function (pr, n) {
         var done = el('p', 'pm-part-done ' + (pr.status === 'correct' ? 'ok' : 'no'));
-        done.textContent = (pr.status === 'correct' ? '\u2713 ' : '\u2717 ') + '(' + kinds().LETTERS[n] + ') ' + pr.ask + ' ' + pr.answer;
+        done.textContent = (pr.status === 'correct' ? '✓ ' : '✗ ') + '(' + kinds().LETTERS[n] + ') ' + pr.ask + ' ' + pr.answer;
         card.appendChild(done);
       });
       card.appendChild(el('p', 'q-text pm-part-ask', '(' + kinds().LETTERS[pIdx] + ') ' + pq.text));
