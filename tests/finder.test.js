@@ -9,7 +9,7 @@ const lessons = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'l
 let passed = 0;
 function test(name, fn) { try { fn(); passed++; } catch (e) { console.log('FAIL  ' + name + '\n  ' + e.message); process.exitCode = 1; } }
 
-const ROUTES = ['calculator', 'weight', 'child', 'iv', 'reconstitute', 'convert'];
+const ROUTES = ['calculator', 'weight', 'child', 'iv', 'reconstitute', 'dilute', 'convert'];
 const IV_MODES = [...html.matchAll(/<option value="(\w+)">/g)].map(m => m[1]);
 const RULES = ['young', 'fried', 'clark', 'bsa'];
 
@@ -35,8 +35,8 @@ test('every result names a formula in full words and opens a real screen', () =>
     if (r.open.route === 'child') assert.ok(RULES.includes(r.open.part), id + ' bad rule');
     if (r.open.route === 'weight') assert.ok(['dose', 'safe'].includes(r.open.part), id + ' bad weight part');
     if (r.open.route === 'convert') assert.ok(['mgml', 'units', 'time', 'half'].includes(r.open.tab), id + ' bad tab');
-    if (r.lesson) assert.ok(lessons.includes(r.lesson), id + ' lesson missing ' + r.lesson);   // reconstitution has no lesson until Day 4
-    else assert.strictEqual(a.key, 'mix', id + ' needs a lesson');
+    if (r.lesson) assert.ok(lessons.includes(r.lesson), id + ' lesson missing ' + r.lesson);   // reconstitution and dilution have no lesson until Day 4
+    else assert.ok(['mix', 'dilute'].includes(a.key), id + ' needs a lesson');
   }));
 });
 

@@ -160,6 +160,22 @@
       ]
     },
     {
+      key: 'dilute', label: 'Make a weaker liquid from a stronger one (dilution)', icon: 'beaker',
+      gives: [
+        { key: 'stockvolume', label: 'The strength of the strong liquid, the strength wanted and the final volume', example: 'Stock: 50 mg per ml. Make 100 ml of 10 mg per ml.',
+          result: { title: 'Volume of stock to use', formula: 'Stock strength × Stock volume = Final strength × Final volume, so Stock volume = Final strength × Final volume ÷ Stock strength',
+            also: 'Diluent to add = Final volume − Stock volume',
+            why: 'The amount of drug stays the same when you add diluent. Only the liquid around it increases.',
+            watch: 'Write both strengths the same way first. A percentage is grams in 100 ml (1% = 10 mg per ml). A ratio 1 in 1000 is 1 mg per ml. Take the diluent from the order or the label, never from memory.',
+            open: { route: 'dilute' } } },
+        { key: 'finalstrength', label: 'The strength of the strong liquid, the volume of it used and the final volume', example: '2 ml of 500 mg per ml made up to 10 ml.',
+          result: { title: 'Final strength after dilution', formula: 'Final strength = Stock strength × Stock volume ÷ Final volume',
+            why: 'The same amount of drug is now spread through more liquid, so each ml holds less.',
+            watch: 'The final volume is the whole liquid, not only the diluent added.',
+            open: { route: 'dilute' } } }
+      ]
+    },
+    {
       key: 'convert', label: 'Change one unit to another', icon: 'swap',
       gives: [
         { key: 'mass', label: 'Weights or volumes (g, mg, mcg, kg, pounds, grains, L, ml, spoons, ounces)', example: 'Change 0.5 g to mg.',

@@ -129,7 +129,7 @@ test('the version shown in the app matches the service worker', () => {
   const shown = (html.match(/· v0\.(\d+)<\/span>/g) || []).map(x => x.match(/v0\.(\d+)/)[1]);
   assert.ok(shown.length >= 2, 'build label missing');
   shown.forEach(v => assert.strictEqual(v, sv, 'app says 0.' + v + ', service worker says v' + sv));
-  assert.ok(html.includes('Version 0.' + sv + ' '), 'About screen version does not match');
+  assert.ok(html.includes('Build 0.' + sv + ' '), 'About screen version does not match');
 });
 
 console.log('learnlayout: ' + passed + ' tests passed');
