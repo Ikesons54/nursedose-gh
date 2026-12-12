@@ -603,6 +603,70 @@
       </section>
     </section>
 
+    <!-- Reconstitute a powder (build 0.32) -->
+    <section id="view-reconstitute" data-view="reconstitute" hidden>
+      <h1 class="view-title" tabindex="-1">Reconstitute a powder</h1>
+      <p class="muted">Some medicines come as a dry powder in a vial. A diluent is added to turn the powder into a liquid. Type the numbers from the label or the product information.</p>
+      <section class="calc" aria-labelledby="rc-title">
+        <h2 id="rc-title">Strength after mixing and volume to draw up</h2>
+        <p class="muted">This screen never supplies the diluent, the volume or the dose. You take them from the label, the drug reference or the order.</p>
+        <form id="rc-form" novalidate>
+          <fieldset class="seg">
+            <legend class="sr">What to find</legend>
+            <label><input type="radio" name="rcfind" value="volume" checked><span>Volume to draw up</span></label>
+            <label><input type="radio" name="rcfind" value="strength"><span>Strength after mixing</span></label>
+          </fieldset>
+
+          <div class="field">
+            <label for="rc-vial">Amount of drug in the vial (on the label)</label>
+            <div class="pair">
+              <input id="rc-vial" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500">
+              <select id="rc-vunit" aria-label="Unit of the drug in the vial"><option value="mg">mg</option><option value="g">g</option><option value="mcg">mcg</option><option value="units">units</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rc-diluent">Diluent to add (ml, from the label)</label>
+            <div class="pair single">
+              <input id="rc-diluent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10">
+              <span class="suffix">ml</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rc-final">Final volume after mixing (ml, if the label gives it)</label>
+            <div class="pair single">
+              <input id="rc-final" type="text" inputmode="decimal" autocomplete="off" placeholder="optional">
+              <span class="suffix">ml</span>
+            </div>
+            <p class="muted">Some powders take up space, so the final volume can be more than the diluent added. If the label gives a final volume, use it.</p>
+          </div>
+          <div class="field" id="rc-desired-row">
+            <label for="rc-desired">Desired dose (from the order)</label>
+            <div class="pair">
+              <input id="rc-desired" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 250">
+              <select id="rc-dunit" aria-label="Unit of the desired dose"><option value="mg">mg</option><option value="g">g</option><option value="mcg">mcg</option><option value="units">units</option></select>
+            </div>
+          </div>
+
+          <details class="opt">
+            <summary>Where do I find these numbers?</summary>
+            <ul class="tips">
+              <li><strong>Amount of drug in the vial:</strong> on the vial label, for example “500 mg”.</li>
+              <li><strong>Diluent and how much to add:</strong> in the product information, or in your hospital’s drug reference. Never guess it.</li>
+              <li><strong>Final volume after mixing:</strong> some labels give it. If yours does, use it instead of the diluent volume.</li>
+              <li><strong>Desired dose:</strong> from the doctor’s order.</li>
+            </ul>
+          </details>
+
+          <div class="actions">
+            <button type="submit" class="primary">Calculate</button>
+            <button type="button" id="rc-clear" class="ghost">Clear</button>
+          </div>
+        </form>
+        <div id="rc-result" aria-live="polite"></div>
+        <p class="learn-note">Always check the label, the order and your working with your tutor, a pharmacist or your hospital’s protocol before you prepare any medicine.</p>
+      </section>
+    </section>
+
     <!-- Convert units -->
     <section id="view-convert" data-view="convert" hidden>
       <h1 class="view-title" tabindex="-1">Convert units</h1>
@@ -975,8 +1039,8 @@
         <p class="muted">A simulation in this app is never proof of competence or a certificate, and it never replaces supervised practice on a manikin or on the ward. CPR and first aid content will be reviewed by a certified instructor first.</p>
       </div>
       <button id="replayBtn" class="ghost install-btn" type="button">Replay the intro</button>
-      <p class="brand">Powered by FWXplus <span class="build">· v0.31</span></p>
-      <p class="muted">Version 0.31 (Learning screens, About and safety updated)</p>
+      <p class="brand">Powered by FWXplus <span class="build">· v0.32</span></p>
+      <p class="muted">Version 0.32 (Reconstitution)</p>
     </section>
   </main>
 
@@ -984,7 +1048,7 @@
 
   <footer>
     <p class="note">For learning only. Always check doses with your tutor and your hospital’s protocol.</p>
-    <p class="brand">Powered by FWXplus <span class="build">· v0.31</span></p>
+    <p class="brand">Powered by FWXplus <span class="build">· v0.32</span></p>
   </footer>
 
   <script src="js/mode.js"></script>
@@ -1001,6 +1065,7 @@
   <script src="js/drip.js"></script>
   <script src="js/weight.js"></script>
   <script src="js/convert.js"></script>
+  <script src="js/reconstitute.js"></script>
   <script src="js/halflife.js"></script>
   <script src="js/qkinds.js"></script>
   <script src="js/drills.js"></script>
@@ -1018,6 +1083,7 @@
   <script src="js/finder.js"></script>
   <script src="js/finderscreen.js"></script>
   <script src="js/safescreen.js"></script>
+  <script src="js/reconstitutescreen.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/lessons.js"></script>
   <script src="js/formulas.js"></script>
