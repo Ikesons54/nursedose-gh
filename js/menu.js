@@ -50,6 +50,7 @@
     { id: 'practice-mgml', view: 'practice', tab: 'practice', filter: 'mgml', chipOf: 'practice', modes: ['student'] },
     { id: 'practice-iv', view: 'practice', tab: 'practice', filter: 'iv', chipOf: 'practice', modes: ['student'] },
     { id: 'practice-child', view: 'practice', tab: 'practice', filter: 'child', chipOf: 'practice', modes: ['student'] },
+    { id: 'practice-recon', view: 'practice', tab: 'practice', filter: 'recon', chipOf: 'practice', modes: ['student'] },
 
     { id: 'home', chip: 'Home', view: 'home', tab: 'home', modes: ['student'] },
     { id: 'progress', chip: 'Progress', view: 'progress', tab: 'home', modes: ['student'] },
@@ -74,7 +75,8 @@
   var FORMULA_GROUPS = ['Doses', 'Units', 'IV fluids', 'Strengths'];
   var TOPICS = [
     ['practice', 'All questions'], ['practice-tablets', 'Tablets'], ['practice-syrups', 'Syrups'], ['practice-injections', 'Injections'],
-    ['practice-weight', 'Weight-based'], ['practice-mgml', 'mg and ml'], ['practice-iv', 'IV and time'], ['practice-child', 'Child dose rules']
+    ['practice-weight', 'Weight-based'], ['practice-mgml', 'mg and ml'], ['practice-iv', 'IV and time'], ['practice-child', 'Child dose rules'],
+    ['practice-recon', 'Reconstitution and dilution']
   ];
 
   var drawer = document.getElementById('drawer');
