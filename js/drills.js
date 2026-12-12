@@ -6,7 +6,7 @@
      lessonSet(bank, spec) a short set for the end of a lesson
      mastery*             wrong answers come back until they are right twice
    Fresh-number questions keep the medicine, its stock strength and its dose per kg from a
-   question in the bank. Only the ordered amount, the weight, the volume or the time changes,
+   question in the bank (for reconstitution and dilution: the vial label and the stock strength). Only the ordered amount, the weight, the volume or the time changes,
    so the app never invents a new dose rule. Works in the browser and in Node. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -60,6 +60,14 @@
     } else if (k === 'drip') {
       s = 1;
       if (inp.perKg || inp.drugUnit !== inp.doseUnit) s++;
+    } else if (k === 'recon') {
+      if (inp.desiredUnit && inp.desiredUnit !== inp.vialUnit) s++;
+      if (inp.finalVolume && inp.diluentVolume && inp.finalVolume !== inp.diluentVolume) s++;
+      if (!exactTo(ans, 1)) s++;
+    } else if (k === 'dilute') {
+      if (inp.stockUnit !== inp.finalUnit || ['%', 'ratio'].indexOf(inp.stockUnit) !== -1) s++;
+      if (inp.find === 'finalStrength' || inp.find === 'stockStrength') s++;
+      if (!exactTo(ans, 0)) s++;
     } else if (k === 'child') {
       if (inp.rule === 'bsa') s++;
       if (inp.rule === 'clark' && inp.weightUnit === 'kg') s++;
@@ -323,7 +331,7 @@
       if (level !== 'easy' && exactTo(q.input.value, 0) && (bi.from === 'hours' || bi.from === 'minutes')) continue;
       var done = finish(base, q, level, Math.floor(rand() * 1e6));
       if (!done || !exactTo(done.expected, 2)) continue;
-      var NICE = { gr: 'grains', ul: 'microlitres (\u00B5L)', tsp: 'teaspoons', tbsp: 'tablespoons', oz: 'ounces', cup: 'cups', l: 'L', c: '\u00B0C', f: '\u00B0F' };
+      var NICE = { gr: 'grains', ul: 'microlitres (µL)', tsp: 'teaspoons', tbsp: 'tablespoons', oz: 'ounces', cup: 'cups', l: 'L', c: '°C', f: '°F' };
       done.text = 'Change ' + fmt(tries[i]) + ' ' + (NICE[bi.from] || bi.from) + ' to ' + (NICE[bi.to] || bi.to) + '.';
       return done;
     }
@@ -357,7 +365,7 @@
       if (m === bi.ageMonths) continue;
       var a = m / 150 * bi.adultDose;
       if (level === 'easy' && !exactTo(a, 0)) continue;
-      q.text = 'A baby is ' + m + (m === 1 ? ' month' : ' months') + ' old and needs ' + base.drug.toLowerCase() + '. The average adult dose is ' + fmt(bi.adultDose) + ' ' + bi.unit + '. Use Fried\u2019s rule. How many ' + bi.unit + '?' + (exactTo(a, 2) ? '' : ' Round to 2 decimal places.');
+      q.text = 'A baby is ' + m + (m === 1 ? ' month' : ' months') + ' old and needs ' + base.drug.toLowerCase() + '. The average adult dose is ' + fmt(bi.adultDose) + ' ' + bi.unit + '. Use Fried’s rule. How many ' + bi.unit + '?' + (exactTo(a, 2) ? '' : ' Round to 2 decimal places.');
       var done = finish(base, q, level, Math.floor(rand() * 1e6));
       if (done) return done;
     }
@@ -374,11 +382,11 @@
       var r = kinds.solve(q);
       if (!r.ok) continue;
       if (level === 'easy' && !exactTo(r.answer, 1)) continue;
-      var who = known ? 'A child has a BSA of ' + fmt(v) + ' m\u00B2.'
+      var who = known ? 'A child has a BSA of ' + fmt(v) + ' m².'
         : 'A patient weighs ' + fmt(v) + (inp.weightUnit === 'lb' ? ' pounds' : ' kg') + ' and is ' +
           (inp.heightUnit === 'ftin' ? inp.feet + ' feet ' + inp.inches + ' inches' : fmt(inp.height) + (inp.heightUnit === 'in' ? ' inches' : inp.heightUnit === 'm' ? ' m' : ' cm')) + ' tall.';
-      var ask = inp.use === 'bsaOnly' ? ' What is the BSA in m\u00B2?'
-        : inp.use === 'perM2' ? ' The order is ' + fmt(inp.dosePerM2) + ' ' + inp.unit + ' per m\u00B2. What dose in ' + inp.unit + '? (Round the BSA to 2 decimal places first.)'
+      var ask = inp.use === 'bsaOnly' ? ' What is the BSA in m²?'
+        : inp.use === 'perM2' ? ' The order is ' + fmt(inp.dosePerM2) + ' ' + inp.unit + ' per m². What dose in ' + inp.unit + '? (Round the BSA to 2 decimal places first.)'
           : ' The average adult dose is ' + fmt(inp.adultDose) + ' ' + inp.unit + '. Use the BSA rule. How many ' + inp.unit + '?' + (known ? '' : ' (Round the BSA to 2 decimal places first.)');
       q.text = who + ask + (inp.use !== 'bsaOnly' && !exactTo(r.answer, 1) ? ' Round to 2 decimal places.' : '');
       var done = finish(base, q, level, Math.floor(rand() * 1e6));
@@ -405,7 +413,7 @@
       var exact = exactTo(a, 1);
       var who = young ? (v === 8 || v === 11 ? 'An ' : 'A ') + fmt(v) + '-year-old child needs ' + base.drug.toLowerCase()
         : 'A child weighs ' + fmt(v) + (inp.weightUnit === 'kg' ? ' kg' : ' pounds') + ' and needs ' + base.drug.toLowerCase();
-      q.text = who + '. The adult dose is ' + fmt(inp.adultDose) + ' ' + inp.unit + '. Using ' + (young ? 'Young' : 'Clark') + '\u2019s rule' + (!young && inp.weightUnit === 'kg' ? ' (kg version)' : '') + ', what is the child\u2019s dose?' + (exactTo(a, 2) ? '' : ' Round to 2 decimal places.');
+      q.text = who + '. The adult dose is ' + fmt(inp.adultDose) + ' ' + inp.unit + '. Using ' + (young ? 'Young' : 'Clark') + '’s rule' + (!young && inp.weightUnit === 'kg' ? ' (kg version)' : '') + ', what is the child’s dose?' + (exactTo(a, 2) ? '' : ' Round to 2 decimal places.');
       var done = finish(base, q, level, Math.floor(rand() * 1e6));
       if (done) return done;
     }
@@ -509,12 +517,104 @@
     return null;
   }
 
+  /* ---------- reconstitution and dilution ---------- */
+  // The vial label (amount in the vial, diluent, final volume) and the stock strength never change:
+  // only the order (desired dose, final strength) and the volumes the student is asked about change.
+  var MASS_MCG = { g: 1000000, mg: 1000, mcg: 1 };
+  function fmtc(n) { var p = fmt(n).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }   // 4,000 like the bank
+  function lowerFirst(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
+  function roundNote(ans) { return exactTo(ans, 2) ? '' : ' Round to 2 decimal places.'; }
+  function levelOk(level, ans) {
+    if (level === 'easy') return exactTo(ans * 2, 0);
+    if (level === 'intermediate') return exactTo(ans, 1);
+    return true;
+  }
+  function reconVariant(base, level, rand) {
+    var bi = base.input;
+    if (bi.desiredDose === undefined) return null;   // "find the strength" comes only from the label
+    var fr = [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9, 1];
+    var tries = [];
+    fr.forEach(function (f) {
+      var units = bi.vialUnit === 'units' ? ['units'] : level === 'easy' ? [bi.vialUnit] : ['mg', 'g', 'mcg'];
+      units.forEach(function (u) { tries.push([f, u]); });
+    });
+    tries = shuffle(tries, rand);
+    for (var i = 0; i < tries.length; i++) {
+      var f = tries[i][0], u = tries[i][1];
+      var dose = u === bi.vialUnit || u === 'units' ? bi.vialAmount * f : bi.vialAmount * f * MASS_MCG[bi.vialUnit] / MASS_MCG[u];
+      dose = round(dose, 6);
+      if (decimals(dose) > 3 || dose >= 100000) continue;
+      var q = clone(base), inp = q.input;
+      inp.desiredDose = dose; inp.desiredUnit = u;
+      if (sameNumbers(inp, bi)) continue;
+      if (level === 'difficult' && u === bi.vialUnit && f !== 1 && decimals(dose) === 0 && rand() < 0.5) continue;
+      var r = kinds.solve(q);
+      if (!r.ok || !levelOk(level, r.answer)) continue;
+      var lbl = 'The label says to add ' + fmtc(bi.diluentVolume) + ' ml of diluent' +
+        (bi.finalVolume && bi.finalVolume !== bi.diluentVolume ? ', which gives a final volume of ' + fmtc(bi.finalVolume) + ' ml.' : '.');
+      q.text = 'The order is ' + fmtc(dose) + ' ' + u + ' of ' + lowerFirst(base.drug) + '. The vial holds ' + fmtc(bi.vialAmount) + ' ' + bi.vialUnit +
+        ' of powder. ' + lbl + ' How many ml do you draw up?' + roundNote(r.answer);
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+
+  var STRENGTH = {
+    'mg/ml': { to: function (v) { return v; }, from: function (x) { return x; }, text: function (v) { return fmtc(v) + ' mg per ml'; } },
+    'g/ml': { to: function (v) { return v * 1000; }, from: function (x) { return x / 1000; }, text: function (v) { return fmtc(v) + ' g per ml'; } },
+    'mcg/ml': { to: function (v) { return v / 1000; }, from: function (x) { return x * 1000; }, text: function (v) { return fmtc(v) + ' mcg per ml'; } },
+    'units/ml': { to: function (v) { return v; }, from: function (x) { return x; }, text: function (v) { return fmtc(v) + ' units per ml'; } },
+    '%': { to: function (v) { return v * 10; }, from: function (x) { return x / 10; }, text: function (v) { return fmtc(v) + '%'; } },
+    'ratio': { to: function (v) { return 1000 / v; }, from: function (x) { return 1000 / x; }, text: function (v) { return '1 in ' + fmtc(v); } }
+  };
+  function tidyStrength(v, unit) { return unit === 'ratio' ? exactTo(v, 0) : decimals(v) <= 4; }
+  function diluteVariant(base, level, rand) {
+    var bi = base.input, find = bi.find;
+    var su = STRENGTH[bi.stockUnit], fu = STRENGTH[bi.finalUnit];
+    if (!su || !fu || find === 'stockStrength') return null;
+    var s1 = su.to(bi.stockStrength);
+    var fracs = [0.5, 0.25, 0.2, 0.1, 0.05, 0.04, 0.02, 0.01];
+    var vols = [10, 20, 25, 50, 100, 200, 250, 500];
+    var stockVols = [0.5, 1, 2, 2.5, 4, 5, 10];
+    var tries = [];
+    if (find === 'stockVolume') fracs.forEach(function (f) { vols.forEach(function (v) { tries.push({ f: f, v2: v }); }); });
+    else if (find === 'finalVolume') fracs.forEach(function (f) { stockVols.forEach(function (v) { tries.push({ f: f, v1: v }); }); });
+    else stockVols.forEach(function (v1) { vols.forEach(function (v2) { if (v2 > v1) tries.push({ v1: v1, v2: v2 }); }); });
+    tries = shuffle(tries, rand);
+    var drug = lowerFirst(base.drug), stockText = su.text(bi.stockStrength);
+    for (var i = 0; i < tries.length; i++) {
+      var c = tries[i], q = clone(base), inp = q.input;
+      if (c.f) {
+        var fs = round(fu.from(s1 * c.f), 6);
+        if (!tidyStrength(fs, bi.finalUnit)) continue;
+        inp.finalStrength = fs;
+      }
+      if (c.v1) inp.stockVolume = c.v1;
+      if (c.v2) inp.finalVolume = c.v2;
+      if (sameNumbers(inp, bi)) continue;
+      var r = kinds.solve(q);
+      if (!r.ok || !levelOk(level, r.answer)) continue;
+      if (find === 'finalStrength' && !tidyStrength(r.answer, bi.finalUnit)) continue;
+      if (find === 'stockVolume') {
+        q.text = 'The stock ' + drug + ' is ' + stockText + '. How many ml of stock do you need to make ' + fmtc(inp.finalVolume) + ' ml of ' + fu.text(inp.finalStrength) + '?' + roundNote(r.answer);
+      } else if (find === 'finalVolume') {
+        q.text = 'You have ' + fmtc(inp.stockVolume) + ' ml of ' + drug + ' ' + stockText + '. You dilute it to ' + fu.text(inp.finalStrength) + '. What is the final volume in ml?' + roundNote(r.answer);
+      } else {
+        q.text = fmtc(inp.stockVolume) + ' ml of ' + drug + ' ' + stockText + ' is made up to ' + fmtc(inp.finalVolume) + ' ml with diluent. What is the final strength in ' + base.unit + '?';
+      }
+      var done = finish(base, q, level, Math.floor(rand() * 1e6));
+      if (done) return done;
+    }
+    return null;
+  }
+
   function variant(base, level, rand) {
     rand = rand || Math.random;
     level = LEVELS.indexOf(level) !== -1 ? level : levelOf(base);
     var k = kinds.kindOf(base);
     if (k === 'time' && base.input.mode !== 'toDecimal') return null;
-    var fn = { dose: doseVariant, weight: weightVariant, mgml: mgmlVariant, iv: ['rate', 'drops', 'time'].indexOf(base.input && base.input.mode) !== -1 ? ivVariant : ivMoreVariant, unit: unitVariant, time: timeVariant, child: childVariant, safe: safeVariant, drip: dripVariant, halflife: halflifeVariant }[k];
+    var fn = { dose: doseVariant, weight: weightVariant, mgml: mgmlVariant, iv: ['rate', 'drops', 'time'].indexOf(base.input && base.input.mode) !== -1 ? ivVariant : ivMoreVariant, unit: unitVariant, time: timeVariant, child: childVariant, safe: safeVariant, drip: dripVariant, halflife: halflifeVariant, recon: reconVariant, dilute: diluteVariant }[k];
     if (!fn) return null;
     var out = fn(base, level, rand);
     // Some questions cannot be made harder or easier with sensible numbers (for example a bag
@@ -618,7 +718,7 @@
   function masteryFinished(st) { return st.queue.length === 0; }
 
   /* ---------- timed challenges ---------- */
-  var TIMED_SECONDS = { all: 180, tablets: 120, syrups: 150, injections: 150, weight: 180, mgml: 150, iv: 180, child: 150 };
+  var TIMED_SECONDS = { all: 180, tablets: 120, syrups: 150, injections: 150, weight: 180, mgml: 150, iv: 180, child: 150, recon: 180 };
   function timedSeconds(cat) { return TIMED_SECONDS[cat] || 180; }
 
   return {
